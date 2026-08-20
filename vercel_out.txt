@@ -1,0 +1,54 @@
+Retrieving projectÔÇª
+Deploying linos-projects-2ecb5097/factory-app
+Uploading [--------------------] (0.0B/12.6KB)
+Uploading [==================--] (11.7KB/12.6KB)
+Uploading [====================] (12.6KB/12.6KB)
+Inspect: https://vercel.com/linos-projects-2ecb5097/factory-app/AZngiXyM4tGiHe3NdWYFLZpt1MYz [2s]
+Production: https://factory-bbxhxmnn0-linos-projects-2ecb5097.vercel.app [2s]
+Building...
+Building...
+Building: Running build in Washington, D.C., USA (East) ÔÇô iad1
+Building: Build machine configuration: 2 cores, 8 GB
+Building: Retrieving list of deployment files...
+Building: Downloading 47 deployment files...
+Building: Restored build cache from previous deployment (9FYZVnjNjBCrdbtBywP3kebCX8Nv)
+Building: Running "vercel build"
+Building: Vercel CLI 50.38.2
+Building: Installing dependencies...
+Building: up to date in 1s
+Building: 140 packages are looking for funding
+Building: run `npm fund` for details
+Building: > factory-app@1.7.1 build
+Building: > tsc -b && vite build
+Building: vite v7.3.1 building client environment for production...
+Building: transforming...
+Building: Ô£ô 487 modules transformed.
+Building: rendering chunks...
+Building: computing gzip size...
+Building: dist/registerSW.js                    0.13 kB
+Building: dist/manifest.webmanifest             0.49 kB
+Building: dist/index.html                       1.49 kB Ôöé gzip:   0.74 kB
+Building: dist/assets/index-CmL1vPcV.css       35.08 kB Ôöé gzip:   6.40 kB
+Building: dist/assets/imageUtils-6MNY6Wxc.js    0.49 kB Ôöé gzip:   0.34 kB
+Building: dist/assets/index-spBuHqB6.js       575.78 kB Ôöé gzip: 169.72 kB
+Building: (!) Some chunks are larger than 500 kB after minification. Consider:
+Building: - Using dynamic import() to code-split the application
+Building: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+Building: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Building: Ô£ô built in 2.92s
+Building: PWA v1.2.0
+Building: mode      generateSW
+Building: precache  8 entries (598.60 KiB)
+Building: files generated
+Building: dist/sw.js
+Building: dist/workbox-8c29f6e4.js
+Building: Build Completed in /vercel/output [10s]
+Building: Deploying outputs...
+[2K[1A[2K[GProduction: https://factory-bbxhxmnn0-linos-projects-2ecb5097.vercel.app [19s]
+Completing...
+Aliased: https://factory-app-gules.vercel.app [19s]
+
+Common next commands:
+- `vercel inspect factory-bbxhxmnn0-linos-projects-2ecb5097.vercel.app --logs`
+- `vercel redeploy factory-bbxhxmnn0-linos-projects-2ecb5097.vercel.app`
+https://factory-bbxhxmnn0-linos-projects-2ecb5097.vercel.app

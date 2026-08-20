@@ -10,6 +10,7 @@ const List = lazy(() => import('./pages/List'));
 const Edit = lazy(() => import('./pages/Edit'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Analyzer = lazy(() => import('./pages/Analyzer'));
+const FaultLibrary = lazy(() => import('./pages/FaultLibrary'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -57,7 +58,8 @@ function AppContent() {
     { path: '/', label: 'INÍCIO', icon: 'home_app_logo' },
     { path: '/produtos', label: 'PRODUTOS', icon: 'inventory_2' },
     { path: '/novo', label: 'NOVO', icon: 'add', isFab: true },
-    { path: '/analisador', label: 'ANÁLISE', icon: 'history' },
+    { path: '/analisador', label: 'ANÁLISE', icon: 'query_stats' },
+    { path: '/biblioteca', label: 'FALHAS', icon: 'menu_book' },
     { path: '/ajustes', label: 'AJUSTES', icon: 'settings' }
   ];
 
@@ -135,6 +137,7 @@ function AppContent() {
               <Route path="/novo" element={<React.Suspense fallback={<LoadingScreen />}><Form /></React.Suspense>} />
               <Route path="/produto/:id" element={<React.Suspense fallback={<LoadingScreen />}><Edit /></React.Suspense>} />
               <Route path="/analisador" element={<React.Suspense fallback={<LoadingScreen />}><Analyzer /></React.Suspense>} />
+              <Route path="/biblioteca" element={<React.Suspense fallback={<LoadingScreen />}><FaultLibrary /></React.Suspense>} />
               <Route path="/ajustes" element={<React.Suspense fallback={<LoadingScreen />}><Settings /></React.Suspense>} />
             </Routes>
           </motion.div>
@@ -175,7 +178,7 @@ function AppContent() {
                                     : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500'
                             }`}
                         >
-                            {item.icon === 'history' ? 'query_stats' : item.icon}
+                            {item.icon}
                         </span>
                     </div>
                     <span 

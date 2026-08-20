@@ -64,13 +64,19 @@ export function ProductFormFields({
       </div>
 
       <div className="card-premium p-4 space-y-4">
+        {/* Velocidade legada preservada */}
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Velocidade Atual</label>
+          <input readOnly={!isDeveloper} type="text" name="speed" value={formData.speed || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+        </div>
+
         <div className="grid grid-cols-2 gap-4">
           <div className="col-span-1">
-            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Velocidade Nominal</label>
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Vel. Nominal</label>
             <input readOnly={!isDeveloper} type="text" name="nominalSpeed" value={formData.nominalSpeed || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
           </div>
           <div className="col-span-1">
-            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Velocidade Máx.</label>
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Vel. Máx. Rodou</label>
             <input readOnly={!isDeveloper} type="text" name="maxSpeed" value={formData.maxSpeed || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
           </div>
         </div>
@@ -81,7 +87,7 @@ export function ProductFormFields({
             <input readOnly={!isDeveloper} type="text" name="repetition" value={formData.repetition || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
           </div>
           <div className="col-span-1">
-            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Alinhamento</label>
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Ângulo</label>
             <select disabled={!isDeveloper} name="alignment" value={formData.alignment || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
               <option value="">SELECIONE...</option>
               <option value="ABERTO">ABERTO</option>

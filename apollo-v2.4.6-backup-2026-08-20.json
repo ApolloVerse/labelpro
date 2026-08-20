@@ -1,0 +1,3030 @@
+[
+  {
+    "name": "F SKOL 1 L VBI 025",
+    "speed": "246",
+    "repetition": "56",
+    "perimeter": "850",
+    "cut": "-319",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "5b2beac0-8289-4fdd-b824-d96ced1ae94a",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/2a50d157-ba24-4231-a9a2-f7971d7ba259.jpeg",
+    "createdAt": 1770662145000,
+    "updatedAt": 1786839682968,
+    "id": "09741311-f441-4e95-a32d-0b7733806f63",
+    "sequence": 0
+  },
+  {
+    "name": "N STELLA PURE GOLD 600 ML",
+    "speed": "203",
+    "repetition": "55",
+    "perimeter": "693",
+    "cut": "-186.7",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "7ffc3ffe-9352-4b5f-a65f-c7fe3f9acbd7",
+        "date": "13/08/26, 14:43",
+        "text": "RODANDO COM PALETE MENOR",
+        "timestamp": 1786642982032
+      },
+      {
+        "id": "8a45cff4-b9b5-482a-ac43-055b30e04764",
+        "date": "14/08/26, 20:55",
+        "text": "RODANDO 203 , POREM O NOMINAL É 170",
+        "timestamp": 1786751714502
+      }
+    ],
+    "image": "",
+    "createdAt": 1786642983722,
+    "updatedAt": 1786751716495,
+    "id": "30033c65-134e-406e-8813-54f4e65feabc",
+    "sequence": 1
+  },
+  {
+    "name": "F AP 600 429",
+    "speed": "243",
+    "repetition": "80",
+    "perimeter": "914",
+    "cut": "-373.3",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "108aa4aa-2988-45bc-bdd9-488be514905f",
+        "text": "CORTE ANTES -278.6 AGORA 368",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f4417b4d-1e00-4d15-8e89-27680a6ba421",
+        "text": "CORTE ANTERIOR 277.4",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "ad374f99-997e-43cc-916d-0435f03f033d",
+        "text": "BOBINAS SEM DESCANSO RODANDO DEVAGAR ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "049585c5-a8ec-4c05-826b-1c020f37fc32",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "ea5047a6-9ffa-4902-b32c-3ebf02274b6b",
+        "date": "17/04/26, 01:09",
+        "text": "RODANDO DEVAGAR ATE 230 MAIS QUEBROU O ROLAMENTO DO ROLO DE BORRACHA LADO ROTOMEC SEGUNDA VEZ",
+        "timestamp": 1776398999669
+      },
+      {
+        "id": "769df011-6d54-47dd-882e-d92bada17942",
+        "date": "20/04/26, 16:16",
+        "text": "CHEGUEI ATRASADO 16HORAS LUCIANO DEIXOU PRO ED A FACA SEM AJUSTAR RASGANDO LADO ROTOMEC  DEIXOU A MAQUINA SALVA EM 257 MAIS NAO BATE NADA NAO DA PRA ENTENDER",
+        "timestamp": 1776712593470
+      },
+      {
+        "id": "2fee5fec-425e-415f-a24a-df5f2f758ade",
+        "date": "04/06/26, 22:18",
+        "text": "RODANDO 243 PORQUE NAO DA PRA FICAR SE MATANDO",
+        "timestamp": 1780622302614
+      },
+      {
+        "id": "7734b555-1e53-43e7-bc21-44018ff2cccd",
+        "date": "07/07/26, 20:33",
+        "text": "RODANDO 243 DEPOIS DO PCM E TROCA DA FACA POR MIM",
+        "timestamp": 1783467223359
+      },
+      {
+        "id": "105b85b0-02f5-40f9-9497-bf0804def8df",
+        "date": "12/08/26, 15:00",
+        "text": "CORTE ANTERIOR 374.1",
+        "timestamp": 1786557658234
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/898cbf37-2cbb-40ec-995d-ea431bc09540.jpeg",
+    "createdAt": 1766036273000,
+    "updatedAt": 1786557659897,
+    "id": "da9f6b04-e68d-475f-b0b2-43fff65d417d",
+    "sequence": 2
+  },
+  {
+    "name": "F SPATEN 600",
+    "speed": "249",
+    "repetition": "80",
+    "perimeter": "914",
+    "cut": "-372.4",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "601b7ef3-43e8-4492-9e7b-a11b89a01010",
+        "text": "-366 COM O SENSOR VIRADO LADO ROTOMEC",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "e7987f63-799c-47d9-83c4-aec23187c94c",
+        "text": "MESA ESTÁ TORTA FAZENDO ENROSCAMENTOS DEVIDO A ALTURA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "53211e7d-f7e1-45a2-9623-653e080a9c0d",
+        "text": "CORTE ANTERIOR: 372",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "e3fa0dc2-6e9f-4fe7-a9e6-9f656d6741d8",
+        "date": "16/06/26, 19:40",
+        "text": "SE DEIXAR O AR DA MESA ALTO A PILHA FICA BOA SE ABAIXAR FICA UMA MERDA",
+        "timestamp": 1781649638163
+      },
+      {
+        "id": "81d669c2-9c88-410c-a45a-4cbaaea0caf1",
+        "date": "11/08/26, 14:47",
+        "text": "ANTES CORTE -373.7",
+        "timestamp": 1786470468526
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/f6ac8add-f264-492c-b02f-6f99c61fc211.jpeg",
+    "createdAt": 1772041390000,
+    "updatedAt": 1786494367970,
+    "id": "c7153242-843d-4ece-ad96-a6f4f114c90a",
+    "sequence": 3
+  },
+  {
+    "name": "F BOHEMIA 300 429 OBSOLETO",
+    "speed": "200",
+    "repetition": "154",
+    "perimeter": "910",
+    "cut": "-368.1",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "5029b90f-e66a-45ca-b874-5bfb340daa8f",
+        "date": "11/08/26, 14:47",
+        "text": "REDEI DEVAGAR PORQUE O SETUP FOI NO FINAL DO TURNO E NAO DAVA PRA RODAR MUITO",
+        "timestamp": 1786470420899
+      }
+    ],
+    "image": "",
+    "createdAt": 1777935624895,
+    "updatedAt": 1786494361065,
+    "id": "6f8bac59-d375-4956-8195-c5fced97320a",
+    "sequence": 4
+  },
+  {
+    "name": "F ORIGINAL 600 NIV 024",
+    "speed": "246",
+    "repetition": "80",
+    "perimeter": "914",
+    "cut": "-373.6",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "7661f75e-3deb-4307-88ee-ac3e3c382310",
+        "text": "ANTES 255 DEPOIS 235 CABAÇO TROCOU A FACA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "a52f35ed-56c7-4396-a68f-2a3ecc241713",
+        "text": "AJUSTEI A FACA DEPOIS QUE O NEI TROCOU DE BOA , 255 SEM PROBLEMAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "5ac981e9-ed86-413f-9ba8-c9db4501635c",
+        "text": "VOLTA DO PCM ANTES DAS MINHAS FÉRIAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "9154c6b6-3b36-43d1-ba47-e92a322acd4a",
+        "text": "ANGULO PARAFUSO DA FRENTE QUASE NO MEIO CIMA E ROLO AUXILIAR UM POUCO BAIXO MAIS NEM TANTO , ROLO SEGUNDO AUXILIAR LADO CERUTTI UM POUCO MAIS BAIXO QUE O LADO ROTOMEC AÍ AS FOLHAS NÃO DOBRAM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "1cd317c5-ed75-4fa8-b83b-a0f92f9ba4c5",
+        "text": "DOBRANDO FOLHAS LADO CERRUTI ROLO AUXILIAR TODO LEVANTADO E ÂNGULO PARAFUSO PRIMEIRO MAIS ALTO QUE O MEIO PAROU DE DOBRAR FOLHAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "a15ab407-3f5f-46f6-b02f-791658c07276",
+        "text": "ANTES -277.6 AGORA - 368",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "4c15b345-c174-440a-bc15-10c0c77d9339",
+        "text": "ROLO DO ACRÍLICO SEM ENCOSTAR ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d23a7f0b-4d5c-4504-97a7-231e4a0aed02",
+        "text": "FOLHAS JOGANDO PARA O LADO CERUTTI E MUITOS ENROSCAMENTOS SEGUIDOS AO SUBIR VELOCIDADE DEPOIS DE 180 ,AJUSTE DA FACA E ROLO AUXILIAR DEIXEI UM POUCO MAIS BAIXO MAIS NEM TANTO E MELHOROU ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f7b3f551-fb08-4cac-b890-13680ffbddec",
+        "date": "25/04/26, 15:23",
+        "text": "MUITOS PROBLEMAS ONTEM SENSOR COMECOU A PERDER O CORTE AS 19HORAS CHAMEI OS TEC NADA NO GRUPO TIVE QUE RODAR A FIRMA TODA DUAS VEZES PRA ACHAR O LOUCO E AINDA FALOU QUE E DO ACAB ENTAO BLZ,MAIS DE 3 HS PRA ARRUMAR UM PROBLEMA QUE O EDREDOM ARRUMOU EM 10 MIN",
+        "timestamp": 1777141381607
+      },
+      {
+        "id": "243af3b8-61f1-43fc-a8ea-4d830b615947",
+        "date": "29/06/26, 20:57",
+        "text": ".",
+        "timestamp": 1782777421053
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/201aa483-820f-4ff9-804c-faeb533fcb0a.jpeg",
+    "createdAt": 1772482358000,
+    "updatedAt": 1786146545046,
+    "id": "75dd03c8-1b1d-4702-b2bb-95014d46d985",
+    "sequence": 5
+  },
+  {
+    "name": "F STELLA 660 CHILE ",
+    "speed": "264",
+    "repetition": "96",
+    "perimeter": "918.6",
+    "cut": "-376.4",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "0f6da5ed-0c1b-4238-b728-cb83914bc360",
+        "text": "DEPOIS DO PCM MAQUINA RUIM",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3f3bf0b1-6cba-47b0-b42a-d39f5071447b",
+        "text": "CORTE ANTERIOR: 376.6",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7efc01d8-1a02-40e6-8b72-01b02f34b917",
+        "date": "02/05/26, 16:29",
+        "text": "RODANDO BEM AJUSTE NA ROLDANA LADO ROTOMEC FOLHAS JOGANDO NAO É FACA É AJUSTE",
+        "timestamp": 1777750183654
+      },
+      {
+        "id": "67836a73-c303-4cfe-8f39-354a56e67ff7",
+        "date": "02/05/26, 21:54",
+        "text": "RODANDO 264 MAIS OS TONTOS NAO CONSEGUEM",
+        "timestamp": 1777769652306
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/0f93d609-4ab4-4f64-a124-f08b8f2ee1ef.jpeg",
+    "createdAt": 1768930672000,
+    "updatedAt": 1786127704865,
+    "id": "2a349c53-7f0e-4ae0-8133-020a2ed36b22",
+    "sequence": 6
+  },
+  {
+    "name": "B STELLA 660 CHILE 024",
+    "speed": "240",
+    "repetition": "182",
+    "perimeter": "905",
+    "cut": "-365.3",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "455fc8be-8043-426a-97c8-b2ca5f6efd62",
+        "text": "NO HORÁRIO DE ALMOÇO ED NÃO CONSEGUIU RODAR A MAQUINA GIROU O ÂNGULO TODO E FEZ COM QUE AS FOLHAS FICASSEM ENROSCANDO ,TIVE QUE VOLTAR DA JANTA E ARRUMAR ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3ff37c68-b2fe-4b26-8335-2e5d51a21f12",
+        "text": "ANTES-280.1  AGORA -350.6",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7105f3da-1e4b-414c-b249-e2ecf54613e0",
+        "text": "RODANDO MUITO BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "425d552d-86de-47f4-8489-763f7743cfb7",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7b3725f4-7484-4b1a-9472-6789267c8afb",
+        "text": "CORTE ANTERIOR: 365",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "54e290b7-ac3e-49d4-8b9d-28ec5d42e311",
+        "date": "23/04/26, 20:40",
+        "text": "RODANDO DEVAGAR 220 BOBINAS CHEIO DE RESPINGOS E DESBOBINADOR FALHANDO O FREIO",
+        "timestamp": 1776987629227
+      },
+      {
+        "id": "83747af3-438a-4031-9616-4fbe28ae5d8c",
+        "date": "23/04/26, 21:17",
+        "text": "GERALMENTE RODA 248 MAIS HOJE RODEI 246, ANGULO PARAFUSO MEIO DIAGONAL PRA FRENTE MAIS ALTO O DA FRENTE QUE O DE TRAS POREM NAO NO MEIO DIAGONAL, FREIO E 27 O MAXIMO QUE DEIXAMOS ,O POVO E TAO BURRO QUE NAI SABE CONFIGURAR O F1 NO DESBOBINADOR",
+        "timestamp": 1776989867067
+      },
+      {
+        "id": "15552b70-0c25-4e44-86b1-6ef0676f009a",
+        "date": "07/08/26, 15:34",
+        "text": "RODANDO 240 POR CAUSA SE JA SABE DE QUEM",
+        "timestamp": 1786127692716
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/3e9e8899-cb53-49c6-a326-ea755a7c9fd6.jpeg",
+    "createdAt": 1769043352000,
+    "updatedAt": 1786127693668,
+    "id": "9f59f857-32b3-497b-93eb-8b913c9a77a5",
+    "sequence": 7
+  },
+  {
+    "name": "F SKOL 600ML VBI 025",
+    "speed": "243",
+    "repetition": "90",
+    "perimeter": "918.6",
+    "cut": "-377.1",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "01a363c5-f5d7-4ef6-8604-138deb0fe45d",
+        "text": "HOJE DIA 19.07.25 PESSOAL NÃO CONSEGUIU RODAR MÁQUINA EMBOLANDO PAPEL NA MESA ,CHEGUEI E VI QUE O ROLO DE ENTRADA DA MESA ESTAVA PARANDO POR CAUSA DAS CORREIAS LATERAIS QUE ESTAVAM ROLANDO EM FALSO HENRIKSON ATUOU COLOCANSO FITA ISOLANTE PRA AUMENTAR O PERÍMETRO DA PEÇA ATÉ CONFECCIONAR OUTRA, FOI UM CAOS DE MANHÃ ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c3e86818-b054-45cc-b949-5df740b3bae9",
+        "text": "BOBINAS FORAM REBOBINADAS PARA REPASSAR O VERNIZ CORTE AO CONTRÁRIO -371.7",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "511466af-b439-4cf9-a979-a6008f55d4ac",
+        "text": "RODANDO BEM PODENDO IR ALÉM DE 250 ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "1db2e725-c3f3-41f9-9052-ed8830f321d7",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d95bfe5c-9a05-43fc-b1b3-c03f17c3c2d5",
+        "text": "CORTE ANTERIOR: -375.7",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "8aa83e84-2344-4d1d-88e8-47d68e7b421b",
+        "date": "31/07/26, 22:13",
+        "text": "RODANDO 200 DEPOIS DO SETUP FIM DE TURNO",
+        "timestamp": 1785546791660
+      },
+      {
+        "id": "c1160d80-8d6d-4a8a-8ce7-acbe88bc139f",
+        "date": "01/08/26, 20:38",
+        "text": "RODANDO NO COMEÇO DO TURNO DEVAGAR DEVIDO A FALHA DE CORTE DA FACA ,TURNO MANHA RODOU RUIN E NAO VIRAM QUE ERA A FACA",
+        "timestamp": 1785627506901
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/8b68b2be-22eb-4d22-97ed-b85e05d85eb8.jpeg",
+    "createdAt": 1772502080000,
+    "updatedAt": 1785627508498,
+    "id": "c413297e-25a4-4d0b-b304-c64e9056ee5c",
+    "sequence": 8
+  },
+  {
+    "name": "F BC 600 COPA ",
+    "speed": "255",
+    "repetition": "70",
+    "perimeter": "830",
+    "cut": "-302.5",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "8c89672a-807a-4b3a-a415-27913283c6e2",
+        "date": "05/05/26, 21:05",
+        "text": "RODANDO 250 FICOU 255 RODANDO SUPER BEM ANGULO NO MEIO LATERAL OS PARAFUSOS ACRILICO LEVEMENTE ABAIXADO PARA NAO DOBRAR FOLHAS, ALGUMAS FOLHAS NO LADO ROTOMEC FICAM COM A PONTA AMASSADA MAIS NADA DE MAIS.",
+        "timestamp": 1778025915478
+      },
+      {
+        "id": "395ceb75-d4aa-4ca1-90f0-7b0be6d7c461",
+        "date": "31/07/26, 19:50",
+        "text": "RODANDO 220 POR CONTA DA JANTA",
+        "timestamp": 1785538200710
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/ea064ec1-8fb1-4e33-af92-0c0b5179a39f.jpeg",
+    "createdAt": 1775683985000,
+    "updatedAt": 1785538214478,
+    "id": "f2665382-78db-4585-be98-4c1a926dae76",
+    "sequence": 9
+  },
+  {
+    "name": "N STELLA 330 429",
+    "speed": "212",
+    "repetition": "84",
+    "perimeter": "730",
+    "cut": "218.4",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "497b8f83-5c6d-482e-8255-a3706dfd7699",
+        "date": "17/06/26, 21:22",
+        "text": "FLUXO DE 10 MIL PESSOAL DA MANHA RODANDO 220 SENDO QUE TEM QUE SER 168 DOBRANDO FOLHAS,NAO CONSEGUI RODAR A 220 FOI NO MAXIMO 190 PARAFUSO UM ÉM CIMA E UM EMBAIXO PAROU DE DOBRAR FOLHAS",
+        "timestamp": 1781742155798
+      },
+      {
+        "id": "d422fc68-9c03-45b0-9bcb-d0566ac44a4c",
+        "date": "29/07/26, 16:57",
+        "text": "RODQNDO A 180 POR CONTA DE FOLHAS DOBRADAS",
+        "timestamp": 1785355079464
+      },
+      {
+        "id": "4161a5e5-ef21-4e6d-a1ad-3ab07c320692",
+        "date": "29/07/26, 20:36",
+        "text": "ANGULO PARAFUSO CIMA NA METADE DO ROLO ,OUTRA PONTA DO PARAFUSO PRA TRAS , ROLO AUXILIAR ENCOSTADO, ROLDANA LADO ROTOMEC NO MEIO DA FOLHA NAO NO CANTO",
+        "timestamp": 1785368218266
+      }
+    ],
+    "image": "",
+    "createdAt": 1781719861034,
+    "updatedAt": 1785368219862,
+    "id": "bd838fc0-27c9-40e0-b3d9-30ee5851465d",
+    "sequence": 10
+  },
+  {
+    "name": "F POLAR 600 NIV 24",
+    "speed": "248",
+    "repetition": "90",
+    "perimeter": "918.6",
+    "cut": "-378.4",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "3297bffa-b962-4c9b-b5ac-bcdafa5062f4",
+        "date": "25/07/26, 17:00",
+        "text": "1 BOBINA BOA 1 BOBINA SEGREGADA PEQUENA VANESSA CIENTE",
+        "timestamp": 1785009636827
+      }
+    ],
+    "image": "",
+    "createdAt": 1785009581909,
+    "updatedAt": 1785009638131,
+    "id": "0d1d55ab-b6e2-4667-941b-2389094a495e",
+    "sequence": 11
+  },
+  {
+    "name": "F STELLA 600 429",
+    "speed": "246",
+    "repetition": "77",
+    "perimeter": "830",
+    "cut": "-303.7",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "5c177a63-2cf7-42a2-be41-ecd0868f3100",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/6c4cde76-51d0-4e42-8090-37394764498b.jpeg",
+    "createdAt": 1768854003000,
+    "updatedAt": 1784850860893,
+    "id": "9b5c4f82-0749-46a1-b3c7-506885223add",
+    "sequence": 12
+  },
+  {
+    "name": "F ORIGINAL 300  OW 429 REV03",
+    "speed": "250",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-336",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "dad5018a-45c8-4c71-a7c7-abd703c42b09",
+        "text": "RODANDO 237 PORQUE CANSEI",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "62913510-1553-4b47-b7a3-99e1665c52d5",
+        "text": "FICHA DE PROCESSO ESTAVA COM PERIMETRO ERRADO 897.1 ,",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c0203634-9d4c-418c-8bf9-f0a3e12dc7d6",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/29d03763-828b-44e9-9b14-f5d0d5118cc7.webp",
+    "createdAt": 1764033684000,
+    "updatedAt": 1784748967938,
+    "id": "3ac0f1c7-48b1-4aa0-a6fe-a229eb43d191",
+    "sequence": 13
+  },
+  {
+    "name": "N STELLA PURE GOLD 600 ML",
+    "speed": "170",
+    "repetition": "55",
+    "perimeter": "693",
+    "cut": "-189.3",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "1b8734d1-00ae-4d1b-af94-94e5ce79472e",
+        "date": "16/05/26, 20:25",
+        "text": "ANGULO PARAFUSO QUASE NO FIM EMBAIXO ,ACRILICO QUASE APERTANDO E SOPRADOR E LEVANTADOR MAIS FORTES PRA NAO DOBRAR FOLHAS , ANGULO O PARAFUSO FICA EMBAIXO MEIO DIAGONAL PRA FRENTE MAIS NAO RETO EMBAIXO QUASE RETO",
+        "timestamp": 1778973914352
+      },
+      {
+        "id": "a3181998-2ee1-4b93-86d0-4ce13c43b8fc",
+        "date": "20/07/26, 21:09",
+        "text": "ANGULO PARAFUSO SUPERIOR NO MEIO DO ROLO PRA FRENTE DA MAQUINA E PARAFUSO INFERIOR QUASE NO MEIO EMBAIXO FRENTE MAQUINA , NAO DOBRA FOLHA ASSIM",
+        "timestamp": 1784592589724
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/d7801374-4f39-4727-ba0e-077a6488d53f.jpeg",
+    "createdAt": 1775504478000,
+    "updatedAt": 1784592591666,
+    "id": "946e0dd2-1b4c-469a-b3c6-3eb9833775a0",
+    "sequence": 14
+  },
+  {
+    "name": "F AP 1 L 429",
+    "speed": "238",
+    "repetition": "63",
+    "perimeter": "850",
+    "cut": "-321.1",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "203fd686-9ce8-458c-beb5-1b4212d7cd45",
+        "text": "MUITOS ENROSCAMENTOS SEGUIDOS ,ROLO AUXILIAR BEM PRÓXIMO DOS ABAIXSDORES DEIXEI A MARCA COM TINTA PRETA , ROLO ACRILICO BAIXO E OVERLAP 77",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "54bfe814-d6b6-4f78-b43f-ef2e202da3aa",
+        "text": "FOLHAS ENROLANDO NO ROLO DE ACO E FOLHAS SENDO JOGADAS LADO ROTOMEC FOI AJUSTADA A CHAPA DA FACA ENCOSTADA PORÉM NO PCM TEM QUE VERIFICAR CERTINHO ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "4fc2ed32-47d8-48a3-a15c-71bce2c7cf7f",
+        "text": "FOLHAS DOBRANDO NAS PONTAS ,FOI LEVANTADO O ROLO AUXILIAR E PAROU DE DOBRAR ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "7f0c8588-9f0c-43f7-a9dd-8cfae0f7c64f",
+        "text": "-235.6 O CORTE NOVO",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "2d158797-3849-4822-b681-e2be1aa5d699",
+        "text": "RODANDO BAIXO DEVIDO A ENROSCAMENTOS AO SUBIR VELOCIDADE ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "2d9f42fe-bf38-4b2b-a1cd-75b47953d6a2",
+        "text": "CORTE ANTERIOR: -317.6",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "3eb6c9ab-4e86-4c08-9bb9-e8d352f143ba",
+        "date": "20/06/26, 23:06",
+        "text": "RODANDO BEM POREM FALHA DE CORTE AO SUBIR VELOCIDADE POR CONTA DO SENSOR DE CORTE",
+        "timestamp": 1782007601456
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/a0e61754-d74e-484e-a847-481c9d1b9499.jpeg",
+    "createdAt": 1767737966000,
+    "updatedAt": 1784397109099,
+    "id": "369fbaf2-c712-45f6-8fe0-2348f445c053",
+    "sequence": 15
+  },
+  {
+    "name": "F STELLA ARTOIS 975 ML 026 UY",
+    "speed": "240",
+    "repetition": "77",
+    "perimeter": "890",
+    "cut": "-354.1",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [],
+    "image": "",
+    "createdAt": 1784313034195,
+    "updatedAt": 1784333474261,
+    "id": "9936ee19-1c6b-445a-a6b0-6ed45c08d226",
+    "sequence": 16
+  },
+  {
+    "name": "F SKOL 300 VBI 025",
+    "speed": "240",
+    "repetition": "156",
+    "perimeter": "910",
+    "cut": "-372.1",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "6a9ad4e2-3fbc-49df-bf4f-77ba2b926130",
+        "date": "15/07/26, 17:13",
+        "text": "RODANDO DEVAGAR DEVIDO AS FOLHAS ESTAREM GRUDANDO COMO SE TIVESSE COM ESTATICA RODEI ATE 220 E 210 CM OVERLAP 80 E 82",
+        "timestamp": 1784146433196
+      },
+      {
+        "id": "3e402aa7-14b9-4b00-819a-272a752bbaa9",
+        "date": "16/07/26, 16:52",
+        "text": "RODANDO MELHOR AGORA QUE DESCERAM AS CORREIAS DA MESA UM POUCO E TAMBEM DESCOBRI QUE O ELEVADOR ESTA MAIS ALTO NA PARTE DE TRAS DO QUE NA FRENTR AI FICA TENDO QUE COLOCAR MUITO CAUSO ELEVADOR DESNIVELADO",
+        "timestamp": 1784231526411
+      }
+    ],
+    "image": "",
+    "createdAt": 1784146439516,
+    "updatedAt": 1784231528910,
+    "id": "c9af4f0f-b459-4650-8b18-d4e52c9c0368",
+    "sequence": 17
+  },
+  {
+    "name": "N STELLA 975 ML 026 AR",
+    "speed": "1",
+    "repetition": "55",
+    "perimeter": "745",
+    "cut": "-230.9",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "d95c3b89-20fd-4787-93c9-03f649013746",
+        "date": "15/07/26, 17:15",
+        "text": "RODOU COM ED",
+        "timestamp": 1784146527609
+      }
+    ],
+    "image": "",
+    "createdAt": 1784146587032,
+    "updatedAt": 1784146587032,
+    "id": "85a64088-971f-4c32-b930-5cec2c9e9559",
+    "sequence": 18
+  },
+  {
+    "name": "F PACENA 710 2024",
+    "speed": "240",
+    "repetition": "70",
+    "perimeter": "846.8",
+    "cut": "-318.4",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "dbf3e6bb-4298-4a28-a79b-f477a66fd3db",
+        "text": "TROCA DE FACA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7f419f09-9a0b-4e5b-9038-ac6000e62f1e",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "37a78e41-32b1-4005-b9ec-f91bf37587cf",
+        "date": "14/07/26, 21:28",
+        "text": "PASSEI MUITA RAIVA HJ CARA NAO CHAMA QUANDO TA RUIM A MAQUINA AI FICOU UM TOCO QUE ELE TIROU DA MAQUINA E TIVE QUW RODAR DEPOIS EM OUTRA BOBINA",
+        "timestamp": 1784075302433
+      }
+    ],
+    "image": "",
+    "createdAt": 1771885896000,
+    "updatedAt": 1784075505827,
+    "id": "087d5655-4539-4eaf-9fde-263864542a11",
+    "sequence": 19
+  },
+  {
+    "name": "F AP 300 429",
+    "speed": "249",
+    "repetition": "154",
+    "perimeter": "873.5",
+    "cut": "-340.8",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "34f07c47-9ada-493a-a294-aa0a355f199d",
+        "text": "RODANDO BEM DEPOIS DOS AJUSTES COLOCAÇÃO DOS PARAFUSOS NA CHAPA DA FACA , PERIMETRO ERRADO LUCIANO FEZ O SETUP E COLOCOU O PERÍMETRO DO BC 1 LITRO COPA 846 AO INVÉS DE 846.8 DEPOIS DISSO A MAQUINA PASSOU DE 200 A 249",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "b424c859-6f4d-4da0-ab1a-506a76183f2d",
+        "text": "FOLHAS DOBRANDO NAS PONTAS , AJUSTE DO ROLO ACRILICO MAIS BAIXO ,ÂNGULO PARAFUSO MAIS BAIXO TB E SOPRADORES MAIS INCLINADOS UM POUCO MAIS DE PRESSAO",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "ed4ab516-210b-442c-bd5d-f039d7afa5a2",
+        "text": "MAQUINA RUIM DE MANHA DE NOVO ENROSCAMENTOS SEGUIDOS E NÃO BATEU O GLY,  A TARDE FEITO AJUSTE DO ÂNGULO DO MESMO GEITO DO ORIGINAL PRA NÃO DOBRAR AS FOLHAS PARAFUSO QUASE NO CENTRO CIMA E ROLO AUXILIAR UM POUCO BAIXO , FREIO E ROLDANAS TAMBÉM FOI AJUSTADO ,MAIS O PRINCIPAL MESMO A FACA BATENDO MUITO FOI FEITO O AJUSTE DA FACA E VUALA 250 DE NOVO OU PESSOAL E MUITO BURRO OU NOS SOMOS BONS DEMAIS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "296137db-bf43-4bcd-8e23-882306393a57",
+        "text": "CORTE ANTERIOR-247.3",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "9dfe13de-f21e-46ca-89e4-62ce533cce0d",
+        "text": "CORTE ANTERIOR -245.1",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "4aaa3634-0cda-4189-abfe-157b8150f469",
+        "text": "PASSEI UM 10 A 90 DE VELOCIDADE E NÃO ENROSCOU ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "732d7d27-bd92-4c4b-bdcc-945fdde00b16",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "349e1589-eeca-4d6b-80cb-bce0a97ddc4d",
+        "date": "10/07/26, 21:45",
+        "text": "PILHA COM SINAIS DE RUGAS POREM QUANDO COLOCADO EM 71 O OVERLAP DA PRA SUBIR A VELOCIDADE SEM PROBLEMAS",
+        "timestamp": 1783730745444
+      },
+      {
+        "id": "7802e6cb-7e1f-454b-9f28-27b249738d54",
+        "date": "13/07/26, 20:32",
+        "text": "PAPEL PARECE QUE ESTA COM RUGAS NA SAIDA DA MESA , POREM QUANDO ESTA COM 82 DE OVERLAP DA PRA SUBIR A VELOCIDADE DE BOA E DEIXAR A MESA COM EMPILHAMENTO BOM.",
+        "timestamp": 1783985565623
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/afb40c6e-eb4f-441e-993f-0244c007c162.jpeg",
+    "createdAt": 1775869717000,
+    "updatedAt": 1783985567738,
+    "id": "03afb3ce-8e9c-436b-9dee-bbbaedf99ddf",
+    "sequence": 20
+  },
+  {
+    "name": "F PACENA 620 2024",
+    "speed": "249",
+    "repetition": "108",
+    "perimeter": "907.5",
+    "cut": "-368.5",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "9309e2a0-5112-41a0-b168-cd9aeb589ddc",
+        "date": "30/04/26, 16:32",
+        "text": "RODANDO BEM POREM QUASE TODAS AS BOBINAS CO FITA ZEBRADA",
+        "timestamp": 1777577548267
+      }
+    ],
+    "image": "",
+    "createdAt": 1771026830000,
+    "updatedAt": 1783625325473,
+    "id": "3686a8c5-c185-4d0c-bf8f-76bdfeaee2bc",
+    "sequence": 21
+  },
+  {
+    "name": "N STELLA 660 CHILE ",
+    "speed": "172",
+    "repetition": "55",
+    "perimeter": "692",
+    "cut": "-187.3",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "8c80e987-32b0-4630-839a-cb67e0cad7ae",
+        "text": "RODANDO DEVAGAR DEVIDO A FOLHAS DOBRADAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "9db28f2a-207d-4550-aa57-4ba1c5f19f46",
+        "text": "MUITOS ENROSCAMENTOS DEPOIS QUE O LUCIANO TROCOU A FACA DIA 15.01.26 FOLHAS DOBRANDO NAS PONTAS AO SUBIR VELOCIDADE RODOU A 140 ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "bbb26720-1a9e-4088-90d1-ad2a432dc523",
+        "text": "CORTE 180.3 DEPOIS QUE EU REGULEI O ALINHADOR E O SENSOR ESTAVA FORA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "ee2f203d-be62-41ea-a790-947459b03d95",
+        "text": "ANTES -113 AGORA -184",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "baa2c122-6e14-493e-86a2-ee6d6053fee1",
+        "text": "DOBRANDO FOLHAS ABAIXEI ROLO AUXILIAR E MEXI NO ÂNGULO MAIS BAIXO PARAFUSO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "119c34b4-c136-45cc-9de4-5c0a52a66b9b",
+        "date": "21/04/26, 21:54",
+        "text": "RODANDO BEM 181 SEM DOBRAR FOLHAS NAS PONTAS ,ANGULO PARAFUSO NO MEIO EM CIMA AI NAO DOBRA AR DO ABAIXADOR MAIS FORTE UN POUCO E LEVANTADOR TAMBEM ,RODA LEGAL ,CHEGOU ATE 200 SEM DOBRAR",
+        "timestamp": 1776819273683
+      },
+      {
+        "id": "423e9e40-b196-4e37-93a6-3985b34f1c9f",
+        "date": "22/04/26, 19:50",
+        "text": "MAQUINA PERDENDO O CORTE O TEMPO TODO , FREIO ZUADO ,ARRUMEI DEIXANDO A PRESSAO DO ROLO DA FACA EM 3.2 E P PLUG DO FREIO LADO CERUTTI FOI DEIXADO PRA CIMA AI A MAQUINA VOLTOU",
+        "timestamp": 1776898215156
+      },
+      {
+        "id": "b2abc68a-e0c5-494d-944e-63e0c4f8dbf0",
+        "date": "22/04/26, 23:17",
+        "text": "RODEI ATE 212 MAIS ACHO QUE DAVA PRW RODAR MAIS POREM AS BOBINAS ESTAVAM COM VARIOS RESPINGOS E FAZIA PERDER O CORTE E NADA SINALIZADO",
+        "timestamp": 1776910677131
+      },
+      {
+        "id": "a1daf74e-efd0-4acc-94fc-e9968b4902a3",
+        "date": "07/07/26, 14:20",
+        "text": "DEPOIS DO PCM A TARDE TROQUEI A FACA",
+        "timestamp": 1783444840840
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/f5a3f0a5-5c0a-4680-a6aa-d356a9034a94.jpeg",
+    "createdAt": 1771697088000,
+    "updatedAt": 1783444841908,
+    "id": "5610734b-2e87-4a76-920a-4edf83658a28",
+    "sequence": 22
+  },
+  {
+    "name": "F BRAHMA 940 REV02 PY",
+    "speed": "249",
+    "repetition": "56",
+    "perimeter": "846.8",
+    "cut": "-317.7",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "6a5a7597-8c2a-4c37-98d3-c16515066a89",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "eae74c2f-b620-40ea-b56a-ff034f8fac3d",
+        "date": "15/04/26, 15:41",
+        "text": "REPETICAO ESTA ERRADO NA FOLHA ESTA 80 E NA FICHA DE PROCESSO ESTA 56",
+        "timestamp": 1776278494232
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/bcad1e0b-57cf-4eea-b268-c1c3c0faba2c.webp",
+    "createdAt": 1752785814000,
+    "updatedAt": 1783034576504,
+    "id": "f7e69dd5-3b55-4c8c-8e07-0b53809d6eaa",
+    "sequence": 23
+  },
+  {
+    "name": "F BC 1L COPA ",
+    "speed": "257",
+    "repetition": "63",
+    "perimeter": "846.8",
+    "cut": "-321,8",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "bb8d888b-55d0-422f-92bb-428ba669a581",
+        "text": "RODANDO BEM O PRODUTO PORÉM AS VEZES ENROSCA AO SUBIR VELOCIDADE ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f55c3054-c9de-4af0-8674-a14ac6f2f350",
+        "text": "MATERIAL NÃO PERFORMOU COM LUIS , A TARDE AJUSTEI ANGULO GUIAS ,FACA , AJUSTEI A CHAPA DA FACA QUE ESTAVA TORTA POVO BURRO DEIXOU TORTA , DEPOIS QUE EU COLOQUEI A CHAPA NO LUGAR VOLTOU A RODAR BEM , POSSIVELMENTE FOI DEIXADA TORTA DEPOIS DO PCM QUE O LUCIANO TROCOU A FACA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3e70f244-fa3e-4d88-83d1-dc5e586fc70f",
+        "date": "23/06/26, 20:35",
+        "text": "MAQUINA PERDENDO O CORTE DIRETO , HENRIKSON AJUSTOU NOVAMENTE O FREIO ESTAVA COM FOLGA LADO ROTOMEC, ALINHADOR ESTAVA TORTO , DEIXEI TRES PINOS SOLTOS NO FREIO , E A TENSAO O FREIO ESTA 21 ESTA RODANDO 250 SEM PERDER O CORTE.",
+        "timestamp": 1782257742546
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/705b9711-1dba-4974-90db-b09c25c76472.jpeg",
+    "createdAt": 1775756437000,
+    "updatedAt": 1782260259130,
+    "id": "5acf5ed3-7bb0-4308-ad0f-76d5c19e63e9",
+    "sequence": 24
+  },
+  {
+    "name": "F BC 300 ML RGB COPA",
+    "speed": "249",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-336.5",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "43c5cbef-2373-4990-8d57-d7dda873f2b4",
+        "date": "25/04/26, 19:11",
+        "text": "RODANDO DEVAGAR PORQUE ESTA ENROSCANDO AO SUBIR VELOCIDADE CHEGOU ATE 230",
+        "timestamp": 1777155117062
+      },
+      {
+        "id": "8e10ebeb-8c44-4a4a-9f5f-bdf755e28298",
+        "date": "08/05/26, 22:17",
+        "text": "RODANDO BEM ATE 245 SEM PROBLEMAS",
+        "timestamp": 1778289479079
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/be9bbcdd-8ebd-4651-b5e0-62b6d55b6148.jpeg",
+    "createdAt": 1775683943000,
+    "updatedAt": 1781743555628,
+    "id": "187b8357-146a-4b44-949f-f25df0c7dd94",
+    "sequence": 25
+  },
+  {
+    "name": "N STELLA 330 429 ANTIGO",
+    "speed": "160",
+    "repetition": "70",
+    "perimeter": "650",
+    "cut": "-150.8",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "037f8520-bf8d-4240-85d7-40e79e362a76",
+        "date": "07/05/26, 21:11",
+        "text": "VELOCIDADE BAIXA DEVIDO A FOLHAS DOBRADAS NAS PONTAS , ANGULO NO MEIO , TROQUEI AS GUIAS COLOQUEI AS NOVAS PORQUE NINGUEM COLOCA , ABAIXADOR MAIS FORTE E LEVANTADOR TAMBEM , A 160 NAO DOBRA MAIS TEM QUE FICAR DE OLHO,MUITAS FOLHAS DOBRANDO TIVE QUE DEIXAR A GUIA LADO CERUTTI QUASE TODA ABERTA  NO LIMITE DA CORREIA E RODANDO A 153 PRA NAO DOBRAR",
+        "timestamp": 1778199082351
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/3f8c595f-ef73-4878-ab6e-e26d776f013b.jpeg",
+    "createdAt": 1765862735000,
+    "updatedAt": 1781719908920,
+    "id": "1e926d95-356c-47f9-bf2c-dc2e20ddf83b",
+    "sequence": 26
+  },
+  {
+    "name": "F PACENA 235 VBI 2023",
+    "speed": "246",
+    "repetition": "135",
+    "perimeter": "918.6",
+    "cut": "-378.4",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "61c830f8-6507-4558-b6f6-163195feaa0a",
+        "text": "OVERLAP 66",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "16c72a4e-a564-47a1-bd71-5bb9e559759d",
+        "text": "CORTE ANTERIOR: 376",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1770917507000,
+    "updatedAt": 1781217548448,
+    "id": "9db726b9-f2e4-4fc0-bb4c-cf0e5265222e",
+    "sequence": 27
+  },
+  {
+    "name": "F ORIGINAL 1L REV 02",
+    "speed": "252",
+    "repetition": "63",
+    "perimeter": "846.8",
+    "cut": "-316.5",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "4f24edbe-0814-4d87-8bc5-810b424641da",
+        "text": "MESMO COM A FACA BATENDO BASTANTE ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c22c965c-ac5c-4ad5-b2bb-d860057aa83c",
+        "date": "08/06/26, 23:07",
+        "text": "FACA RASGANDO O PAPEL ,BATEDOR RUIM EM9ILHAMENTO RUIM , LUCIANO CHORANDO RUIM DE MAIS",
+        "timestamp": 1780970864653
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/4c3dddc0-055c-4a50-baa0-6c5fd1e3cbd5.jpeg",
+    "createdAt": 1769632069000,
+    "updatedAt": 1780970887679,
+    "id": "8ea61fb3-e5d3-4422-a826-4f8ba322a12c",
+    "sequence": 28
+  },
+  {
+    "name": "F BUDWEISER COPA 1L",
+    "speed": "243",
+    "repetition": "56",
+    "perimeter": "850",
+    "cut": "-319.4",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "2e13d71f-e38b-4226-b248-eb33daefc21a",
+        "date": "08/06/26, 16:20",
+        "text": "RODANDO BEM DEPOIS DO CAOS DA MANHA LUCIANO NAO GOSTOU PORQUE EU DISSE QUE CHEGUEI E IRIA RRSOLVER E DITO E FEITO RRSOLVI CHUPA",
+        "timestamp": 1780946442750
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/29f5b087-f637-48c4-a351-6431fbed85db.jpeg",
+    "createdAt": 1775680124000,
+    "updatedAt": 1780946445283,
+    "id": "2dd63230-0c42-42f1-bc0d-0ddea93f5cd3",
+    "sequence": 29
+  },
+  {
+    "name": "F AP SUB ZERO 1 L 429",
+    "speed": "248",
+    "repetition": "56",
+    "perimeter": "842",
+    "cut": "-310.4",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "bb5d3d34-140d-411a-a1a7-627f6d99c154",
+        "date": "05/06/26, 14:27",
+        "text": "RODANDO BEM 248",
+        "timestamp": 1780680420415
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/4d972e8d-2944-4537-8bfe-5fc0decb404e.jpeg",
+    "createdAt": 1771022934000,
+    "updatedAt": 1780680421715,
+    "id": "6cf56321-6bbc-4d3f-9054-3f735a58375e",
+    "sequence": 30
+  },
+  {
+    "name": "N STELLA 600 429",
+    "speed": "172",
+    "repetition": "55",
+    "perimeter": "693",
+    "cut": "-185.8",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "ad0402f3-eba6-4db5-8e76-3dc0f6b04e44",
+        "text": "RODANDO MELHOR,  DIEGO COBROU PORQUE NÃO ESTA RODANDO BEM A MAQUINA OS CARAS RODAM COM VELOCIDADE ACIMA DO QUE PRECISA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "b90adb24-9d9e-426d-a8ce-af0817223acd",
+        "date": "12/05/26, 19:16",
+        "text": "VOLTA DO PCM E TROCA DE FACA HOJE DIA 27.08.25 LUCIANO TROCOU A FACA RUIM TIVE QUE TROCAR NOVAMENTE, FACA FICOU BOA , PROBLEMA QUE SÓ CONSEGUI PUXAR A MÁQUINA A 80 PORQUE DAVA FALHA DE REGISTRO NÃO DAVA PRA PUXAR NEM A 100 NEM A 150 PUXA A 80 E SOBE AOS POUCOS AÍ VAI",
+        "timestamp": 1778624200555
+      },
+      {
+        "id": "d470bb0a-42ab-49ac-8336-98d916901666",
+        "text": "ANTES -113.4 AGORA -182.4",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "0e301c53-a848-4ec1-8fdd-3aa4bd4fef46",
+        "date": "03/06/26, 14:33",
+        "text": "VARIAS FOLHAS DOBRANDO E OS CABACOS NAO VE NADA",
+        "timestamp": 1780508003288
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/5bf2ad51-1b6b-4517-884e-015d8b30e576.jpeg",
+    "createdAt": 1775500662000,
+    "updatedAt": 1780510535571,
+    "id": "7ccdcc94-5f97-459f-bbdf-4293d7fc4518",
+    "sequence": 31
+  },
+  {
+    "name": "F ORIGINAL 300 ML 025 PREC",
+    "speed": "230",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-332",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "7582f01e-b15b-449f-891d-2b4db62813d4",
+        "date": "03/06/26, 00:48",
+        "text": "RODOU MAU PORQUE A MAQUINA TA TODA ZUADA",
+        "timestamp": 1780458496908
+      }
+    ],
+    "image": "",
+    "createdAt": 1780458499800,
+    "updatedAt": 1780510478237,
+    "id": "ac60eecc-dc39-4b59-b38d-f960e8e634b8",
+    "sequence": 32
+  },
+  {
+    "name": "F ORIGINAL 300 429  RGB REV03",
+    "speed": "249",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-332",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "068b4af7-6dfa-4678-8905-336fb61c60c2",
+        "text": "MUITOS ENROSCAMENTOS DEPOIS DE TANTO TENTAR SUBIR VELOCIDADE TIREI A CHAPA E TINHA UM PARAFUSO LUCIANO DEIXOU CAIR PARAFUSO ENTRE O ROLO DE ACO E A FACA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "bbb0efd3-24ca-423b-b3c0-228adfe1e1dc",
+        "text": "TROCA DA FACA COM O MATHEUS A TARDE",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/37b1cb0b-8e28-4c29-9894-1a97ef1ab09a.jpeg",
+    "createdAt": 1771541404000,
+    "updatedAt": 1780459852522,
+    "id": "80228d78-c54b-40a2-a063-f794d9d824a0",
+    "sequence": 33
+  },
+  {
+    "name": "F N POLAR 1 L ",
+    "speed": "249",
+    "repetition": "54",
+    "perimeter": "909.6",
+    "cut": "-362.3",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "c198a1df-9a94-4aa8-9ea7-a187ae005d6f",
+        "text": "ANTES CORTE -365",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "1160254c-908d-4a22-bcec-d248d829705f",
+        "text": "DEPOIS DE ARRUMAR A MAQUINA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "10f9402b-d1a5-4e76-be70-b53a8959c4b6",
+        "text": "CORTE ANTERIOR: 369",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/6d1667f0-2a15-43a2-9592-300d111111ec.jpeg",
+    "createdAt": 1746820973000,
+    "updatedAt": 1778974129685,
+    "id": "3899ce59-aeab-428d-8b64-dcfb612f4afb",
+    "sequence": 34
+  },
+  {
+    "name": "F N SERRAMALTE 600",
+    "speed": "240",
+    "repetition": "70",
+    "perimeter": "909",
+    "cut": "-363",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "60e00737-1438-4add-beb0-a42e008abbb1",
+        "text": "ENROSCAMENTOS DIVERSOS PILHA DO SERJAO",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7c509fe4-bd09-48f5-83d1-b1af67e1dc0a",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f9a7e22f-31cc-45b1-bd32-4651fdb7c8b4",
+        "text": "CORTE ANTERIOR: 372",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/089d9416-6407-4243-a3e9-f732d5082931.jpeg",
+    "createdAt": 1748912345000,
+    "updatedAt": 1778887002761,
+    "id": "5c48882f-573f-47f1-825e-c0d95c4d84be",
+    "sequence": 35
+  },
+  {
+    "name": "F BUDWEISER COPA 600",
+    "speed": "243",
+    "repetition": "72",
+    "perimeter": "856",
+    "cut": "-321",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "ce4d82bb-45b7-4445-b97a-55a796738a9b",
+        "date": "15/05/26, 20:16",
+        "text": "RODANDO DEVAGAR PILHAS COM VARIACAO DE REGISTRO NOVIDADE, CARA NOVO GENTE BOA MAIS MUITO PARADO ,TEM QUE MANDAR FAZER TUDO NAO FAZ POR CONTA PROPRIA",
+        "timestamp": 1778886961243
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/62c2e4b6-7faa-40a7-8af9-83199801ec02.jpeg",
+    "createdAt": 1770685549000,
+    "updatedAt": 1778886963099,
+    "id": "8e0ed325-fe79-4781-8903-a1278e8af4eb",
+    "sequence": 36
+  },
+  {
+    "name": "F AP 600",
+    "speed": "249",
+    "repetition": "72",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "8e8f2dbc-8e0d-43d0-87db-5e59f351c75c",
+        "text": "MALANDRO ABAIXA A VELOCIDADE DEPOIS DAS 19 SÓ PRA NÃO PEGAR SETUP",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "2fa85c02-d349-4111-82a6-86c11512e8b5",
+        "text": "RODANDO SUPER BEM CORTE MUITO BOM ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "b54a06d5-04ee-459d-abe5-4b8eb80f1073",
+        "text": "CORTE ANTERIOR: -373.1",
+        "timestamp": 1776079399390
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/6b93eb5b-32e0-4b30-8415-d7bdcbe2e58d.jpeg",
+    "createdAt": 1758217280000,
+    "updatedAt": 1778721049638,
+    "id": "24b68c91-1853-42b1-b080-9c156d96e330",
+    "sequence": 37
+  },
+  {
+    "name": "N STELLA P GOLD ROLAND GARROS 330",
+    "speed": "226",
+    "repetition": "84",
+    "perimeter": "730",
+    "cut": "-215.9",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "ae849b5b-62e4-46af-9518-1c59dbab8b55",
+        "date": "17/04/26, 01:10",
+        "text": "PRODUTO JA RODOU POREM ERA 650 AGORA EM NOVO FORMATO 730 TINHA QUE RODAR POREM  QUEBROU O ROLAMENTO NA MAQUINA",
+        "timestamp": 1776399046804
+      },
+      {
+        "id": "61105c2a-6400-420a-b3f7-2af521a7150c",
+        "date": "18/04/26, 00:48",
+        "text": "RODANDO BEM PRODUTO NOVO FORMATO DE PERIMETRO RODAMOS 128 MIL FOLHAS",
+        "timestamp": 1776484122358
+      },
+      {
+        "id": "fc6dc3ef-397a-472f-a50d-8edc1290423b",
+        "date": "04/05/26, 20:32",
+        "text": "RODANDO 180 PRA NAO DOBRAR FOLHAS ,HOJE FOI O LIMITE COM O WESLEY, PRA NAO DOBRAR TEM QUE DEIXAR O ANGULO PARAFUSO PRA FRENTE NO MEIO ,ROLO ACRILICO ALTO E ABAIXADOR DE CALDA EM QUASE 3 LEVANTADOR TB UM POUCO A MAIS",
+        "timestamp": 1777937555154
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/84585bf0-53e6-4e61-8eb4-555934a566d2.webp",
+    "createdAt": 1776364894813,
+    "updatedAt": 1777937556908,
+    "id": "a5fc55c0-157e-45c7-a888-fdfdc56bf85c",
+    "sequence": 38
+  },
+  {
+    "name": "N STELLA PURE GOLD 330",
+    "speed": "181",
+    "repetition": "70",
+    "perimeter": "650",
+    "cut": "-150.8",
+    "chagrim": "SIM",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "9c729c17-25d9-43fe-ac95-1212a03cd8c9",
+        "text": "MUDANÇA DE COR DO SENSOR DE VERMELHO PARA AZUL NÃO PEGA O CORTE COM O VERMELHO ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "0452e6ae-4ce4-4fff-acd9-c90e77a1142f",
+        "text": "RODAR SEMPRE COM AS PAS LATERAIS DE SAÍDA DA FACA MAIS ABERTAS ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "80294181-1c45-413f-aa83-1d57d6d2430b",
+        "text": "OVERLAP A 76 MELHOROU TAMBÉM A QUESTÃO DAS FOLHAS DOBRADAS ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "3feecad2-2b39-4389-9502-384ebd656c47",
+        "text": "RODANDO A 169 PORQUE ESTAVA DOBRANDO FOLHAS AMBOS LADOS , ÂNGULO DIAGONAL PRA BAIXO,  ROLO AUXILIAR ENCOSTADO UM POUCO ,GUIA CERUTTI UM POUCO ABERTA ,GUIA ROTOMEC TAMBÉM SOPRADORES RETO PERIMETRO 650 MAIS FREIO A 645",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "e3a4a7a2-5c9f-4c09-9790-4fda94678bf2",
+        "text": "MEXI NA BARRA DE ACIONAMENTO DO AR E INCLINEI ELA MAIS PRA BAIXO E PAROU DE DOBRAR FOLHAS ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "31bcd438-a73c-4ea6-af92-3334bee63a39",
+        "text": "FOLHAS AMASSANDO NAS LATERAIS E SENSOR DE CORTE ESTAVA VERMELHO FIZERAM ATUAÇÃO NO SENSOR E VOLTOU A COR AZUL",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "7cdf3f2c-190c-41dc-bad4-387a34d30e68",
+        "text": "DOBRANDO FOLHAS LATERAL AO SUBIR VELOCIDADE ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "8483efc8-5736-4b5e-b4fa-1ca551073b2d",
+        "text": "FLUXO 10 MIL",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "04bcfe4d-28eb-4025-9ac1-3064e0c4a2ea",
+        "text": "CORTE ANTERIOR: -151.6",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "89795570-6981-42e8-bb10-b9aa96766651",
+        "text": "SENSOR LADO ROTOMEC CORTE - 149.6",
+        "timestamp": 1776188241194
+      },
+      {
+        "id": "6c1a5dc9-65ab-40f3-bac3-d2989f85b9fe",
+        "text": "FOLHAS JOGANDO PRO LADO CERUTTI TIRARAM A ROLDANA DO CANTO ROTOMEC TROQUEI DE POSSICAO AI PAROU",
+        "timestamp": 1776203995159
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/58602822-88e9-4fa5-891b-aee0d2ec1af9.webp",
+    "createdAt": 1767634274000,
+    "updatedAt": 1776266053817,
+    "id": "17965d1f-dd40-4152-9cce-3f35bccf386c",
+    "sequence": 39
+  },
+  {
+    "name": "N SKOL SENSES 269",
+    "speed": "",
+    "repetition": "126",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "89cbac6a-8a22-425d-8cf8-e13abfff524f",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d60694cd-f15f-44c1-9b76-1b1aedbd1751",
+        "text": "CORTE ANTERIOR: 319",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/1cb15387-f3c4-4726-8f7c-afee50a5022a.jpeg",
+    "createdAt": 1744246385000,
+    "updatedAt": 1776265977779,
+    "id": "0921246b-84d9-4875-9bd3-50ad2b5ee2f6",
+    "sequence": 40
+  },
+  {
+    "name": "F BC 940 REV 02 PY",
+    "speed": "249",
+    "repetition": "80",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "608ed1e2-f6bb-439c-80a5-e2689b2e0220",
+        "text": "MUITO FORTE O CHAGRIM ",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/480cce9c-6624-422f-a7d1-db5a3b04ce9f.jpeg",
+    "createdAt": 1744222031000,
+    "updatedAt": 1776265977778,
+    "id": "a64b625e-fd0b-4018-a6e6-bf0d97ae8bc2",
+    "sequence": 41
+  },
+  {
+    "name": "B PILSEN 340 REV2 2025 PY",
+    "speed": "230",
+    "repetition": "208",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "59ef3205-5ccd-42a6-a972-29728c15e6b2",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1769120436000,
+    "updatedAt": 1776265977777,
+    "id": "4034e5aa-81df-4042-b0c8-64bd1ad7f969",
+    "sequence": 42
+  },
+  {
+    "name": "F ORIGINAL 600 REV 02",
+    "speed": "246",
+    "repetition": "63",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "768dd48e-59d2-4f37-bb8a-b4a380939d16",
+        "text": "ARTE NOVA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "77e95f91-44ba-4784-8d95-64d27c361c58",
+        "text": "CORTE ANTERIOR: -314.9",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/e8732da7-160d-441d-b815-1c08230daa9f.jpeg",
+    "createdAt": 1776079399391,
+    "updatedAt": 1776265977774,
+    "id": "852fca8b-26ee-4f83-bc72-39eabe4d5a50",
+    "sequence": 43
+  },
+  {
+    "name": "BACK PILSEN 340 025 PY",
+    "speed": "1",
+    "repetition": "208",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "3f09d7bb-b9ee-4c30-900c-a0ed16a5f623",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1754674883000,
+    "updatedAt": 1776265977773,
+    "id": "a2954a20-e8fd-44f8-90bd-7b83e5941610",
+    "sequence": 44
+  },
+  {
+    "name": "F BRAHMA 940 RRV02 PY",
+    "speed": "",
+    "repetition": "56",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "1b427c3d-191c-4cbc-80d9-bbc68553733f",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/dc9b4dcb-fd1f-4eff-a7a5-d78d8a791ab9.jpeg",
+    "createdAt": 1752777240000,
+    "updatedAt": 1776265977772,
+    "id": "fe0c429f-191b-41f5-9558-4ab12c1223d7",
+    "sequence": 45
+  },
+  {
+    "name": "N SKOL N SENSES 269",
+    "speed": "240",
+    "repetition": "126",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "86dc4921-3d0b-4098-a757-41edab1bf85c",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/42882aab-690c-46ae-ac25-4741e6a845c9.jpeg",
+    "createdAt": 1769632109000,
+    "updatedAt": 1776265977771,
+    "id": "5cb3c373-e9a5-447c-ac30-fa891933b3be",
+    "sequence": 46
+  },
+  {
+    "name": "F BRAHMITA 340 REV02",
+    "speed": "249",
+    "repetition": "110",
+    "perimeter": "846.8",
+    "cut": "-314",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "202171db-e0ea-4aea-b9e0-12abdf4a2960",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1746046668000,
+    "updatedAt": 1776265977770,
+    "id": "41894e46-57fe-4488-afec-b179bc9c142c",
+    "sequence": 47
+  },
+  {
+    "name": "N STELLA PURE GOLD ROLAND GARROS 330",
+    "speed": "155",
+    "repetition": "70",
+    "perimeter": "650",
+    "cut": "-150.8",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "71e77c57-f3b2-4b20-be9b-c13da937d6e4",
+        "text": "CORTE ANTES -83",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "23e13176-ef3d-42ac-8f39-716a6d7a4286",
+        "text": "FOLHAS DOBRANDO SUBI UM POUCO ROLO AUXILIAR , LEVANTEI UM POUCO SOPRADORES DO MEIO ABAIXADOR DE CALDA PAROU DE DOBRAR LADO ROTOMEC ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "ab74332b-56ec-4738-b060-59b574e2de12",
+        "text": "NOVA ARTE ",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/bd4e8cc6-329e-42ee-a272-e161d09838ff.jpeg",
+    "createdAt": 1741770514000,
+    "updatedAt": 1776264487130,
+    "id": "a7e4dcc7-eaa7-4c80-bba9-16c90933f900",
+    "sequence": 48
+  },
+  {
+    "name": "F ORIGINAL 600 ",
+    "speed": "243",
+    "repetition": "72",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "263ded54-3524-477d-b8c5-99793ef220e9",
+        "text": "RODANDO BEM AGORA ANTES DA TROCA DA FACA RODANDO 180 AGORA RODANDO 243 CORTE 376  ANGULO TODO BAIXO BEM FECHADO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7ac7aacf-3eda-410b-9968-e72088a7de39",
+        "text": "RODANDO MAU SOLTANDO VERNIZ NO CHAGRIM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "4fc50c9d-65aa-4b8d-b297-783db1bee666",
+        "text": "CORTE ANTERIOR: -373",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/9369f005-336f-42b7-903a-e8d7f13db24f.jpeg",
+    "createdAt": 1762548836000,
+    "updatedAt": 1776263669040,
+    "id": "0475399d-4c33-49ed-a718-2f6eb8f33785",
+    "sequence": 49
+  },
+  {
+    "name": "F N BOHEMIA 990 IN65 21 ",
+    "speed": "247",
+    "repetition": "45",
+    "perimeter": "882",
+    "cut": "-263.7",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "53c0f53d-04ca-40b1-8616-e0a44c17bbdc",
+        "text": "CORTE ANTERIOR: -345.6",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/ec68c217-7357-4ca9-8194-118120183a68.jpeg",
+    "createdAt": 1776079399391,
+    "updatedAt": 1776263669039,
+    "id": "f3fb9e8e-6c2c-4dbc-ae4c-e2ab26ef8ad2",
+    "sequence": 50
+  },
+  {
+    "name": "F B STELLA PY 600",
+    "speed": "223",
+    "repetition": "1",
+    "perimeter": "790",
+    "cut": "-269.2",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "1143dfae-1162-4c05-827e-de7d6df968b0",
+        "text": "ANTES 189.4 AGORA 269.2",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "53869e18-8fd8-46b8-be30-62e145a570b2",
+        "text": "CORTE ANTERIOR: -271.3",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/428a64d1-18e1-49cc-ac12-3dcbb8ed1845.jpeg",
+    "createdAt": 1767721777000,
+    "updatedAt": 1776263669038,
+    "id": "d51bbded-280e-4ec9-ad6f-16190bc42874",
+    "sequence": 51
+  },
+  {
+    "name": "F BC 300 OW ",
+    "speed": "248",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "25c12174-32f2-4d7d-aaeb-cfcda40afa83",
+        "text": "RODOU BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c581079e-b5bc-4444-a093-561d9e7189f5",
+        "text": "CORTE ANTERIOR: -346.1",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/01990029-4d6c-4283-aab2-447930e2e771.jpeg",
+    "createdAt": 1754588288000,
+    "updatedAt": 1776263669037,
+    "id": "d2ae9192-34fe-42ef-aee0-18bccc97dc93",
+    "sequence": 52
+  },
+  {
+    "name": "F BC 1L",
+    "speed": "249",
+    "repetition": "63",
+    "perimeter": "847.9",
+    "cut": "-311",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "caa7a3ae-5be7-4bbb-98f1-bad2d7c29961",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/35aca508-136f-4b20-870c-eca7d3b2c8a5.jpeg",
+    "createdAt": 1745876622000,
+    "updatedAt": 1776263669036,
+    "id": "d3d8131c-c924-4878-9c6c-2aa0692b71a7",
+    "sequence": 53
+  },
+  {
+    "name": "F BC 1L 429",
+    "speed": "250",
+    "repetition": "63",
+    "perimeter": "847.9",
+    "cut": "-314",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "dd511e59-648a-40e8-abf1-af02b366efed",
+        "text": "MAQUINA ENROSCANDO MUITO ACHO QUE A FACA ESTÁ MUITO AJUSTADA BATENDO MUITO  NINGUÉM VIU O ROLAMENTO LADO ROTOMEC TREMENDO PRA VARIAR DE MANHA 66 GLY MAIS TA BOM VOCÊ SÓ DA AQUILO QUE VOCÊ TEM NÉ ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c0050b82-3c11-408b-a09b-39ebfe84c378",
+        "text": "MAQUINA ENROSCANDO A 230 MEXI NO ÂNGULO ROLDANAS ERRADAS E SOPRADORES DE LEVANTAR A FOLHAS OBS CAIXA DE VÁCUO ESTAVA POUCO INCLINADA DESCI MAIS A FRENTE E ATRÁS FICOU MAIS LEVANTADO PRONTO 250",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d4c5841d-0b05-49e2-ab87-26476ff6f426",
+        "text": "ANTES -232 AGORA -319",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "70e9c532-247b-49a7-a7cb-cde809fe9e98",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/c832e163-18fe-4fe7-b073-03fb77686b79.jpeg",
+    "createdAt": 1755294432000,
+    "updatedAt": 1776263669035,
+    "id": "f2234008-951d-4df8-ab34-7d26f90ac46e",
+    "sequence": 54
+  },
+  {
+    "name": "B STELLA 600 429",
+    "speed": "250",
+    "repetition": "140",
+    "perimeter": "887",
+    "cut": "-351",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "1b4fcf73-ad15-41c5-a085-455eb0e0506f",
+        "text": "HJ RODANDO 240 COM ED",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "4c5c7d0e-6251-42b9-8807-f83da9ca741f",
+        "text": "COLOQUEI 250 MESMO SOZINHO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "e1013681-ec03-4003-b938-e9062152351d",
+        "text": "SOZINHO NA MAQUINA RODANDO 240 MATHEUS METEU O LOKO HJ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d3d615d0-5d50-4e39-b839-c894e650ae00",
+        "text": "CORTE ANTERIOR -256.2",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c0a248ab-f708-4b5a-9ac4-07453305d509",
+        "text": "CORTE ANTERIOR -257.6",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "57a20c3f-42ab-44b1-8113-9a8aafb5d95f",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/c42f5687-2ff1-4706-bc9a-24b0c411cc5c.jpeg",
+    "createdAt": 1769898762000,
+    "updatedAt": 1776263669034,
+    "id": "7175e793-1b5d-48f6-9282-3e4b08d1db29",
+    "sequence": 55
+  },
+  {
+    "name": "F ORIGINAL 300 429 REV03",
+    "speed": "249",
+    "repetition": "154",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "51046f8d-f364-4246-988f-aa21a1aeef62",
+        "text": "RODANDO MUITO MAU DEPOIS DO OVERHAL MAQUINA NÃO PASSA DE 150 FALHA DE INVERSOR POVO SOFRENDO KKKK",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "21277edb-b5e5-46f0-b900-7b45b0af2c53",
+        "text": "ANTES -242.1 AGORA -333.4",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "343e9799-1959-4817-9c76-a852afe6cc43",
+        "text": "RODANDO 243 PORQUE NÃO TEM BOBINA NO PULMAO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "92b32664-cb4b-4747-b452-b4d89041dbd1",
+        "text": "RODANDO BEM OPERADOR NOVO GERALDINHO",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "27ac3e40-f474-4e6d-a836-81619261bf47",
+        "text": "PONTINHA DA FOLHA LADO DE TRÁS LADO CERUTTI DOBRANDO PRA BAIXO MAIS POUCAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "87595134-02a9-459e-be48-35b2d4caacc7",
+        "text": "PUXANDO UM POUCO A FOLHA LADO CERUTTI , CONFIGURADO ROLO AUXILIAR ACRILICO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "bdadb293-5201-45e7-be3b-71ff6e26c5b4",
+        "text": "1. CORTE ANTERIOR: -332.2",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "1c88ca14-97fe-4832-9c20-b710b1cc7ca1",
+        "text": "PRODUTO COM ARTE NOVA",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/653d3e56-ce4b-4dcc-84ef-462160a68f4f.jpeg",
+    "createdAt": 1761932778000,
+    "updatedAt": 1776263669033,
+    "id": "865ebfd2-abed-4f4a-82a5-0fb8da2b09ee",
+    "sequence": 56
+  },
+  {
+    "name": "N BRAHMITA 340 REV02",
+    "speed": "249",
+    "repetition": "300",
+    "perimeter": "865.2",
+    "cut": "-325",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "de3b3e5a-781d-4724-b3d0-1cb8b3092375",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1746054972000,
+    "updatedAt": 1776263669032,
+    "id": "bcef8dd7-3fbf-4672-afc9-9702dc80bbc3",
+    "sequence": 57
+  },
+  {
+    "name": "N BC 1L",
+    "speed": "249",
+    "repetition": "1",
+    "perimeter": "887",
+    "cut": "-343.1",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "29c2376a-80cd-4b08-8851-8e4abe3bb5f6",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/1323d962-2ffc-492d-aa51-168dd72eea1e.jpeg",
+    "createdAt": 1746293262000,
+    "updatedAt": 1776263669031,
+    "id": "86937e04-eb63-4a72-afdb-39a3096c117f",
+    "sequence": 58
+  },
+  {
+    "name": "F SKOL 1 L",
+    "speed": "246",
+    "repetition": "56",
+    "perimeter": "850",
+    "cut": "-316",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "00474a9f-4550-45ed-ab9e-1e8ad3d792a0",
+        "text": "ANTES 315.7 ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "1d5f28b6-09d8-4e02-8b06-e2a8b36e2ff4",
+        "text": "",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "d3e31efb-c5e4-4222-bc55-198ecba1dcf9",
+        "text": "CORTE ANTERIOR: -321.4",
+        "timestamp": 1776079399390
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/ac365e5c-0507-4b7d-bd76-acf6c01ce441.jpeg",
+    "createdAt": 1754939932000,
+    "updatedAt": 1776263669030,
+    "id": "0946a4e8-6ebf-4912-bd52-9fd14dc64f82",
+    "sequence": 59
+  },
+  {
+    "name": "F SKOL 300 RGB",
+    "speed": "250",
+    "repetition": "156",
+    "perimeter": "910",
+    "cut": "-368.1",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "2a368417-0293-414d-97e9-b4be8cbc364d",
+        "text": "RODANDO BEM RODOU ATÉ 261 MAIS ABAIXAMOS ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "459868f9-e626-4a53-a0ce-ed425d599424",
+        "text": "ENROSCAMENTOS SEGUIDOS FOLHAS JOGANDO PRO LADO CERUTTI FACA RASGANDO A FOLHA FEITO O AJUSTE NA FACA ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "fc77daf5-ff6d-4804-9e5c-e6aa8c286222",
+        "text": "APERTEI A CORREIA LENTA LADO ROTOMEC ESTAVA MUITO FROUXA E MUDEI A POSIÇÃO DA ROLDANA DO LADO ROTOMEC PARA PARAR DE PULAR ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "8ed4710a-fcf1-469e-97de-142e4d24faf2",
+        "text": "FEITA A TROCA DAS DUAS ROLDANAS LADO ROTOMEC MUITO SUJA MELHOROU AS FOLHAS JOGANDO PRO LADO ABAIXEI O ROLO AUXILIAR TAMBÉM ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "0daf990e-8ba5-4f6c-b346-8062254b1a53",
+        "text": "",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "d42e3017-326b-4343-8ae5-6c220ec44df1",
+        "text": "CORTE ANTERIOR: -368.3",
+        "timestamp": 1776079399390
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/613cc655-61e6-4199-afc1-df15031c7f55.jpeg",
+    "createdAt": 1758131077000,
+    "updatedAt": 1776263669029,
+    "id": "41863eb3-e57a-4d09-bd74-5463ebd73704",
+    "sequence": 60
+  },
+  {
+    "name": "N BC 600 COPA ",
+    "speed": "1",
+    "repetition": "1",
+    "perimeter": "1",
+    "cut": "-1",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "9cfc0a70-920f-40e9-b808-588a61907f9b",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/eb699623-688e-493b-889c-f6728e20df52.jpeg",
+    "createdAt": 1775683857000,
+    "updatedAt": 1776263669028,
+    "id": "508a7da5-4bf2-4279-8e9c-9552cccf694a",
+    "sequence": 61
+  },
+  {
+    "name": "N STELLA PURE GOLD 330 ML AR",
+    "speed": "118",
+    "repetition": "70",
+    "perimeter": "693",
+    "cut": "-185.8",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "6708c9a5-322c-4b0e-8039-e107a0562f75",
+        "text": "RODANDO DEVAGAR DEVIDO A MUITAS FOLHAS DOBRADAS ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "713638d2-c3d5-46a2-9765-a472d679f380",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/994d62c6-02ee-4e24-8ce6-0e8660236e36.jpeg",
+    "createdAt": 1769206773000,
+    "updatedAt": 1776263669027,
+    "id": "b38ea60f-9b43-4419-89e2-8e4ab391098e",
+    "sequence": 62
+  },
+  {
+    "name": "F BC NORDESTE 1 L ",
+    "speed": "246",
+    "repetition": "63",
+    "perimeter": "856",
+    "cut": "-321",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "3a70d33f-4636-4b47-ab45-2f6e944e4e12",
+        "text": "DEIXARAM O PERÍMETRO QUE ERA 856 EM 865 MUITOS ENROSCAMENTOS DE MANHA MUITO RUINS , AJUSTE DO ROLO AUXILIAR SUBI UM POUCO , ABRI A GUIA LADO CERUTTI PRONTO 250 E RODARAM 210 220 ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "5635d19d-5a29-4744-ba04-7ab6adb2e4ab",
+        "text": "MUITOS ENROSCAMENTOS NA SAÍDA DA FACA POSSIVELMENTE O PAPEL PORQUE MEXEMOS EM TUDO E NADA RODOU NO MÁXIMO 243 PORÉM ESTABILIZOU EM 210",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "5beee47b-8652-4f9f-96b4-7d12e454319d",
+        "text": "ANTES -235 AGORA -319",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "2c605c0e-af9c-4554-962e-4e523284b0f5",
+        "text": "FACA FOI TROCADA DIA 14 MEU ANIVERSÁRIO DEVIDO A TER EXCESSO DE AJUSTE E FICAR TRAVADA , CONJUNTO DO ABAIXADOR DE CALDA ESTAVA PEGANDO NAS CORREIAS LENTAS FAZENDO OCORRER ENROSCAMENTOS NINGUÉM VIU ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "533e755c-8232-4fae-8ec7-b2baeb0b486e",
+        "text": "CORTE ANTERIOR 238.1",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "8f73a6c0-ae74-486f-8094-d43c54824cbb",
+        "text": "",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "edc13830-fd02-4a35-9562-31dbb9677913",
+        "text": "CORTE ANTERIOR: 323",
+        "timestamp": 1776079399390
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/db7deb1e-2fd4-485d-9c9a-2ee04d64b61a.jpeg",
+    "createdAt": 1759013061000,
+    "updatedAt": 1776263669026,
+    "id": "ce82746c-a1d2-418a-a967-fa91d5b02314",
+    "sequence": 63
+  },
+  {
+    "name": "B STELLA 330 429",
+    "speed": "230",
+    "repetition": "165",
+    "perimeter": "854",
+    "cut": "-320.3",
+    "chagrim": "NÃO",
+    "paperType": "COUCHÊ",
+    "observations": [
+      {
+        "id": "26816bb7-d547-481f-8176-16f2e142fb56",
+        "text": "MATERIAL RODANDO BEM POREM AO CHEGAR ESTAVA PERDENDO O CORTE A 100MTS , AJUSTEI O ROLO DE BORRACHA DA FACA , E SUBI A MAQUINA AO INVES DE 100 SUBI 80 AI NAO ENROSCOU E NEM PERDEU O CORTE MAIS DEIXEI O ROLO 4 BAR",
+        "timestamp": 1776110609841
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/d723c2a2-c6fb-4441-954e-467c32d60155.jpeg",
+    "createdAt": 1771004847000,
+    "updatedAt": 1776263669025,
+    "id": "2e87c264-9c1f-401c-8125-d736d0cee783",
+    "sequence": 64
+  },
+  {
+    "name": "F BC 600 429",
+    "speed": "249",
+    "repetition": "80",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "5cd3e5e7-5960-4e76-8eed-3ee78355bdf2",
+        "text": "FOLHAS EMBOLANDO COMO SE TIVESSE RUGAS DEIXEI OVERLAP 75 E VUALA 255 DE VELOCIDADE DEPOIS QUE O MATHEUS FOI EMBORA A PERGUNTA É PORQUE ELES TAMBÉM NÃO TENTAM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "e81277bb-86a6-496a-a574-d0b183fceb39",
+        "text": "CORTE HOJE-366.1",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "5c6a05f7-4e2f-4343-b933-37ea1a8810f8",
+        "text": "ANTES CORTE-367.3 AGORA -365.9",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "510b1267-2b7c-4d84-93ca-ce373d7df883",
+        "text": "MUITOS ENROSCAMENTOS PAPEL DO ORIGINAL DENTRO DAS CORREIAS NA CHAPA DE DESCARTE FAZENDO ENROSCAR ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3414d504-da56-46bb-a2f7-f27a0075b383",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/037f37ea-da95-4980-83b6-17bf2a6881cf.jpeg",
+    "createdAt": 1756835903000,
+    "updatedAt": 1776263669024,
+    "id": "f8e86476-6917-4c34-95b3-7fc54c5a9689",
+    "sequence": 65
+  },
+  {
+    "name": "F PACENA 1000 ",
+    "speed": "246",
+    "repetition": "70",
+    "perimeter": "850",
+    "cut": "-316",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "47393252-c04d-425b-9e00-2ca767bd2099",
+        "text": "FOLHAS DOBRAM QUANDO COLOCA EM 100 JÁ TEM QUE PUXAR A 150 ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "04f23ef8-f00f-4c25-9fe8-9e883e0dab6e",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "a589f882-01df-4217-b2dd-e8bbfb6d774f",
+        "text": "CORTE ANTERIOR: -316",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1772061484000,
+    "updatedAt": 1776263669023,
+    "id": "a751614b-9bda-4722-aed2-c47647bb05da",
+    "sequence": 66
+  },
+  {
+    "name": "F N BRAHMA MUSICAL 340 PY",
+    "speed": "240",
+    "repetition": "40",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "6a4bec67-fb0d-426b-bfec-55b9628caa53",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/5e372c38-c0bd-4d29-8c26-cdbc894000e5.jpeg",
+    "createdAt": 1764699872000,
+    "updatedAt": 1776263669020,
+    "id": "e106ef57-9c8f-406e-8c41-568ec575c1a8",
+    "sequence": 67
+  },
+  {
+    "name": "N BC 1L COPA ",
+    "speed": "248",
+    "repetition": "171",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "371799d3-9691-4817-bb0c-d0fb3c0e950d",
+        "text": "FOI FEITO TAMBÉM O AJUSTE NOS DOIS MANIPULOS DAS CORREIAS RAPIDAS ESTAVAM FORCADOS DIMINUIR E MELHOROU A TREPIDAÇÃO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f1b678c8-f1dc-4fb2-8025-cd4dd3854248",
+        "text": "MAQUINA COM LUIS NÃO ESTA CHEGANDO A 240 , AJUSTEI ANGULO DEIXEI MAIS PARALELO OS DOIS PARAFUSOS QUASE MEIO, COLOQUEI MAIS DUAS CORREIAS RESERVAS E REPOSICIONEI AS OUTRAS E AUMENTEI LEVEMENTE O VÁCUO ",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/26f9dc5d-4e44-43ae-975e-bc72e77a7935.jpeg",
+    "createdAt": 1775591272000,
+    "updatedAt": 1776263669019,
+    "id": "072c577e-1891-4ff7-8c6a-9376efe11ba2",
+    "sequence": 68
+  },
+  {
+    "name": "F BC 300 RGB ",
+    "speed": "252",
+    "repetition": "132",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "153ede67-a546-4bc5-9b1d-5ff0441661d9",
+        "text": "MUITOS ENROSCAMENTOS E FOLHA DOBRANDO NA LATERAL CERUTTI  ÂNGULO QUASE NO MEIO",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "a048ce9a-c294-4f6f-81a7-b895a87b9cda",
+        "text": "FOLHAS DOBRANDO LADO CERUTTI E AMASSANDO , FEITO O LEVANTAMENTO DO ROLO AUXILIAR E AJUSTADO O ÂNGULO ESTAVA ERRADO ",
+        "timestamp": 1776079399390
+      },
+      {
+        "id": "9697e94c-1c63-4aed-b178-5f99c79b0534",
+        "text": "CORTE ANTERIOR: -332.2",
+        "timestamp": 1776079399390
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/29c9e45d-7d91-4254-aff5-227a26b4244d.jpeg",
+    "createdAt": 1748912408000,
+    "updatedAt": 1776263669018,
+    "id": "56f06597-b51d-4512-a8d4-a23ae9a5a2a9",
+    "sequence": 69
+  },
+  {
+    "name": "N BRAHMA NORDESTE 1 L",
+    "speed": "246",
+    "repetition": "190",
+    "perimeter": "887",
+    "cut": "-345",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "c7ae9879-8f7e-4240-9012-e871071ec419",
+        "text": "FOLHAS DOBRANDO LADO CERUTTI, ABRI A GUIA DE METAL ATÉ O LIMITE E COLOQUEI O SOPRADOR BEM NA PONTA AONDE DOBRAVA E PAROU",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "9db0466d-9c60-4fb8-9c2c-b6d57551f3e7",
+        "text": "ANTES -258.1 AGORA -345",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "022be690-3612-49cf-9629-e4d5b5602f9a",
+        "text": "PAPEL COM ASPECTO DE RUGAS NÃO PODENDO SUBIR A VELOCIDADE E ACONTECENDO ALGUNS ENROSCAMENTOS SEM CAUSA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "be784278-0a0c-4f64-a3ed-52302d4134dc",
+        "text": "RODANDO BEM PORÉM AS FOLHAS PARECEM QUE ESTÃO COM RUGAS MAIS TA RODANDO RAZOÁVEL ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "15083b88-152d-48dd-85e7-40af512d80d2",
+        "text": "RODANDO BEM FOLHAS JOGANDO NA MESA PARA O LADO CERUTTI ,ARRUMADO O FREIO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "e7a11962-473c-4d88-8d32-84ccc5c396fd",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f3f2716c-a756-44f1-adf9-ede1ada9b9b2",
+        "text": "CORTE ANTERIOR: -349",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/cdb61fc8-dc00-4f0e-82a5-a556e1f844f0.jpeg",
+    "createdAt": 1743880081000,
+    "updatedAt": 1776263669017,
+    "id": "d03a67e6-0308-40c2-b1e0-ab7e07fbe373",
+    "sequence": 70
+  },
+  {
+    "name": "F BOHEMIA 600 429",
+    "speed": "246",
+    "repetition": "72",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "a731c3a1-f181-40c7-8c5d-d4462d36488b",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "56e14e6c-ee47-46e6-b5b2-e244a85f6ee2",
+        "text": "CORTE ANTERIOR: -372.3",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/f1c51fd3-e0c9-4b28-91b2-f54689450fe1.jpeg",
+    "createdAt": 1743876806000,
+    "updatedAt": 1776263669016,
+    "id": "76517ebb-c07b-451b-a148-4c491accc237",
+    "sequence": 71
+  },
+  {
+    "name": "N AP 1 LITRO ",
+    "speed": "",
+    "repetition": "190",
+    "perimeter": "890",
+    "cut": "-345",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "5662e3a3-7b48-48ae-bec9-da0aa514baa1",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "baa49cf8-0ea2-4772-8f44-79ab1dbbfa67",
+        "text": "CORTE ANTERIOR: -348",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/12063400-0aa3-40bf-bda7-e4974f028dc9.jpeg",
+    "createdAt": 1743879737000,
+    "updatedAt": 1776263669015,
+    "id": "c8927821-ac3d-4e8c-8977-7daffcc09f2e",
+    "sequence": 72
+  },
+  {
+    "name": "F BOHEMIA 300",
+    "speed": "249",
+    "repetition": "154",
+    "perimeter": "890",
+    "cut": "-352.2",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "7277fbd4-16ec-4302-aa9b-f5cdd64c979f",
+        "text": "FOLHAS SAINDO DA PILHA E COM FALHA DE CORTE , TROQUEI A POSIÇÃO DO PAPEL POR FORA DO CHAGRIM E PAROU DEIXEI O BALANÇANDO COM 1",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "84662d7e-9d94-46f5-bdd8-346c63badff8",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/78b42971-d041-42bb-9a5e-4df540a50ba5.jpeg",
+    "createdAt": 1756839960000,
+    "updatedAt": 1776263669014,
+    "id": "f1f74426-67d1-4341-a0e3-3d2dab6c056c",
+    "sequence": 73
+  },
+  {
+    "name": "N STELLA 600 EXP PARAGUAI",
+    "speed": "100",
+    "repetition": "44",
+    "perimeter": "569",
+    "cut": "-80.7",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "89e42b17-adf1-4aba-a719-fe03cd619d9a",
+        "text": "RODANDO COM OVERLAP A 73 E 100 DE VELOCIDADE ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "5cbd5b35-16c4-4bd8-998c-39628a9d8853",
+        "text": "MATERIAL MUITO PEQUENO RODANDO A 80 DE VELOCIDADE COM OVERLAP A 77",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d6e1bf9e-86ae-4182-82b0-2c3158deaab0",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/b6e62247-6c90-4569-bf03-d13457cd38f6.jpeg",
+    "createdAt": 1758741255000,
+    "updatedAt": 1776263669013,
+    "id": "63519b5e-0fc6-4c46-be21-ed343c8057d7",
+    "sequence": 74
+  },
+  {
+    "name": "F N NORTEÑA 960ML UY 24",
+    "speed": "250",
+    "repetition": "56",
+    "perimeter": "912",
+    "cut": "-369.3",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "6933c902-1275-413e-8e32-c254197e25ee",
+        "text": "DEPOIS DO PCM QUE TROCOU O ROLO DE BORRACHA E DEU ERRADO DE NOVO POVO BURRO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "f0c23c5e-2f8d-441c-aaa5-680f6e39aa5d",
+        "text": "N REP 58",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1757539464000,
+    "updatedAt": 1776263669012,
+    "id": "1246d736-20b8-4f2d-b605-90a5bb7364cc",
+    "sequence": 75
+  },
+  {
+    "name": "F B BRAHMA MALZBIER 355",
+    "speed": "246",
+    "repetition": "76",
+    "perimeter": "856",
+    "cut": "-321",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "f2a7eabf-c286-45f5-9c4e-6067fd5d469f",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/bdfdab57-bd27-4efd-a89a-e24ec08a6a40.jpeg",
+    "createdAt": 1744246251000,
+    "updatedAt": 1776263669011,
+    "id": "2b1b4023-9840-4e79-a3f1-48cce717ea0c",
+    "sequence": 76
+  },
+  {
+    "name": "F AP SUB ZERO 600 429",
+    "speed": "249",
+    "repetition": "90",
+    "perimeter": "918.6",
+    "cut": "-376.4",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "b133451a-9bb8-4070-a1c2-a9d0301e5843",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/2fd9b5af-a856-496d-a1ae-831cba2cb131.jpeg",
+    "createdAt": 1754156199000,
+    "updatedAt": 1776263669010,
+    "id": "61472787-5bbe-4dab-b207-514085e62fd2",
+    "sequence": 77
+  },
+  {
+    "name": "F N PACENA 710",
+    "speed": "240",
+    "repetition": "68",
+    "perimeter": "830",
+    "cut": "-301.9",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "28ede330-3461-48e6-a100-45b613a0d611",
+        "text": "F .50 N.57 ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3a88be95-9943-43f7-8ace-e3e9c5addfb4",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1743900615000,
+    "updatedAt": 1776263669009,
+    "id": "c6a18451-dd5d-4361-b383-8325bdf5a7ef",
+    "sequence": 78
+  },
+  {
+    "name": "F BC 600 NORDESTE",
+    "speed": "243",
+    "repetition": "72",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "d8994fc9-b5e7-4c19-bba3-f93afd0b00fc",
+        "text": "DEPOIS DO PCM TROCA DA FACA RODANDO BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "21bf483a-6152-4d35-bf5d-4705fa39ec8b",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "7dd0ecad-cbb8-44f3-9291-73ef43d6af1a",
+        "text": "CORTE ANTERIOR: -373",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/3eef044f-1cb2-475e-b196-cad293a7bd59.jpeg",
+    "createdAt": 1743151367000,
+    "updatedAt": 1776263669008,
+    "id": "17cfb2b2-3eca-474f-9a7c-9778c570aa21",
+    "sequence": 79
+  },
+  {
+    "name": "F BRAHMA DUPLO MALTE 600 429",
+    "speed": "252",
+    "repetition": "80",
+    "perimeter": "914",
+    "cut": "-370.6",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "7e737059-0278-4ed3-bb88-f32b082c89f6",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/c7eb697f-35f3-42ab-85bd-bfa6540949bd.jpeg",
+    "createdAt": 1754073778000,
+    "updatedAt": 1776263669007,
+    "id": "d8dce6e2-7954-4f41-a54b-c785cbac0816",
+    "sequence": 80
+  },
+  {
+    "name": "F BC 1L ARG",
+    "speed": "200",
+    "repetition": "49",
+    "perimeter": "856",
+    "cut": "-321",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "567100b1-59f4-438e-89c6-860383d804e9",
+        "text": "MATERIAL SEM DESCANSO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "beb60355-7b88-4ae6-b843-f08e5b0947ea",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/20288970-8bb2-4142-bd65-fcf8205045ac.jpeg",
+    "createdAt": 1766561948000,
+    "updatedAt": 1776263669005,
+    "id": "fd769d31-4199-411d-a6f2-1feb2b36fccf",
+    "sequence": 81
+  },
+  {
+    "name": "F SKOL 300 RGB NIV 22",
+    "speed": "250",
+    "repetition": "156",
+    "perimeter": "910",
+    "cut": "-368.1",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "6992659c-dbf6-4749-8983-592a17f31dfd",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/a2b162ab-acb6-4443-8a2e-67915571b143.jpeg",
+    "createdAt": 1751909787000,
+    "updatedAt": 1776263669004,
+    "id": "3c1fc795-0b4a-406b-8413-039746c42090",
+    "sequence": 82
+  },
+  {
+    "name": "F N PATRICIA LAGER 960 025 UY",
+    "speed": "246",
+    "repetition": "5660",
+    "perimeter": "910",
+    "cut": "-368.1",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "7d300896-c2b3-4b83-8b2e-6fddd3506c18",
+        "text": "PRODUTO NOVO",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1770662114000,
+    "updatedAt": 1776263669003,
+    "id": "9558f057-0041-4f41-972f-650cfc5ffd78",
+    "sequence": 83
+  },
+  {
+    "name": "N BC 1L VBI IN65 21",
+    "speed": "249",
+    "repetition": "190",
+    "perimeter": "887",
+    "cut": "-342.9",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "ec534dcb-250f-4d56-86ec-c9694a76bc4a",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/229f6225-99f6-40b2-95c1-9e0afcbfd358.jpeg",
+    "createdAt": 1746306219000,
+    "updatedAt": 1776263669001,
+    "id": "237cca50-8ff5-4a6b-a82b-fd5afa3d3351",
+    "sequence": 84
+  },
+  {
+    "name": "N AP 1L IN65",
+    "speed": "249",
+    "repetition": "190",
+    "perimeter": "890",
+    "cut": "-352.4",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "ba9f0862-2d6c-45b2-b0f8-f33a6a678fd8",
+        "text": "RODANDO BEM O NECK STELLA 330 PURE GOLD NÃO PASSAVA DE 100",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "3bf00c1b-3b44-40fc-b5a0-54426f9c88d5",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/de5a8f9e-ba6d-442e-8c57-a1718a1ac338.jpeg",
+    "createdAt": 1770228985000,
+    "updatedAt": 1776263669000,
+    "id": "028d30ab-ea6a-4fca-b978-7dc39873f12c",
+    "sequence": 85
+  },
+  {
+    "name": "F N BRAHMA MUSICAL 940 PY",
+    "speed": "230",
+    "repetition": "40",
+    "perimeter": "808",
+    "cut": "-281.8",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "deace429-65c1-4c5a-be58-20308919f38b",
+        "text": "FOLHAS AINDA DOBRANDO MAIS DEIXA PRA ELES ARRUMAREM PELO MENOS UMA VEZ ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "1766b847-587d-4ed2-9b4f-870c941e765d",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/70f94f2e-72cf-4a7c-8e10-c057fba530dd.jpeg",
+    "createdAt": 1755910967000,
+    "updatedAt": 1776263668999,
+    "id": "ee443002-7aba-4fde-9476-9e232e375dc7",
+    "sequence": 86
+  },
+  {
+    "name": "N B PILSEN 340 2023 UY ",
+    "speed": "248",
+    "repetition": "47",
+    "perimeter": "890",
+    "cut": "-348.8",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "d89b82db-0f1f-42fd-938f-f54fd8ee8cf0",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1756239163000,
+    "updatedAt": 1776263668998,
+    "id": "5276e85b-9e33-43b1-bf02-5f4d3b2b8fdf",
+    "sequence": 87
+  },
+  {
+    "name": "F PACENA 710 CARNAVAL",
+    "speed": "200",
+    "repetition": "60",
+    "perimeter": "745",
+    "cut": "-230.9",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "652aa4d7-a51e-4249-adf6-0821908e8959",
+        "text": "RODANDO DEVAGAR PRODUTO NOVO PERIMETRO MENOR E FLUXO AJUSTADO ,PESSOAL SOFREU PORQUE DOBRAVA MUITA FOLHA RODEI A 170 FD",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1765937895000,
+    "updatedAt": 1776263668997,
+    "id": "4eb0948d-c3d4-4231-b031-e307e1b614ac",
+    "sequence": 88
+  },
+  {
+    "name": "B N PILSEN 340 2023 UY",
+    "speed": "237",
+    "repetition": "1",
+    "perimeter": "890",
+    "cut": "-353",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "46a9efc7-63d6-4089-91fc-8ea7acfda1ac",
+        "text": "N152 B147 REP",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1769109248000,
+    "updatedAt": 1776263668996,
+    "id": "d0c2a985-7682-4659-b637-d437950b2684",
+    "sequence": 89
+  },
+  {
+    "name": "F STELLA 330 ",
+    "speed": "242",
+    "repetition": "150",
+    "perimeter": "905",
+    "cut": "-363",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "a1894b3a-d242-496b-a4ff-f0a7ff75b880",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/1f6278f0-c04a-49f9-b75b-35d88d9da4ca.jpeg",
+    "createdAt": 1769200304000,
+    "updatedAt": 1776263668995,
+    "id": "3f786279-c8cc-418d-91b8-e686092be530",
+    "sequence": 90
+  },
+  {
+    "name": "N PACENA 710 CARNAVAL",
+    "speed": "230",
+    "repetition": "247",
+    "perimeter": "910",
+    "cut": "-368.1",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "408e4a0d-99de-4fe1-94e1-6ad6d9ba25b4",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1765946397000,
+    "updatedAt": 1776263668994,
+    "id": "a95408bd-01c4-4de6-9cab-72793712961f",
+    "sequence": 91
+  },
+  {
+    "name": "F B BRAHMA ZERO 355 REV2 ",
+    "speed": "230",
+    "repetition": "8176",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "4481cee0-a109-4c42-a2d7-135c49e29a8b",
+        "text": "DOBRANDO FOLHAS AO SUBIR VELOCIDADE ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d2f1f021-113f-4bf2-957d-42105d8d1a31",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/8fee3feb-a042-48e3-afff-3ce0d5ae8c5a.jpeg",
+    "createdAt": 1771649527000,
+    "updatedAt": 1776263668993,
+    "id": "e145e575-2f4b-449a-bb2c-5ae46ac9533d",
+    "sequence": 92
+  },
+  {
+    "name": "F PACENA 235 CARNAVAL ",
+    "speed": "230",
+    "repetition": "120",
+    "perimeter": "830",
+    "cut": "-301.9",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "14becf08-993f-471b-a8ac-8dc631be6cc8",
+        "text": "RODANDO SOZINHO A NOITE ",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1765768682000,
+    "updatedAt": 1776263668991,
+    "id": "5e47b27c-23a7-4a0f-9406-2110bf7e2b3b",
+    "sequence": 93
+  },
+  {
+    "name": "F B ZILLERTAL 970 UY ",
+    "speed": "",
+    "repetition": "4545",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "446cdcc4-5f13-4b3a-8406-dded0e876f64",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1752091695000,
+    "updatedAt": 1776263668990,
+    "id": "cc13e750-7231-4622-b8c7-938ed464f668",
+    "sequence": 94
+  },
+  {
+    "name": "N BRAHMA 940 REV02 PY",
+    "speed": "245",
+    "repetition": "220",
+    "perimeter": "868",
+    "cut": "-333.7",
+    "chagrim": "SIM",
+    "paperType": "METALIZADO",
+    "observations": [
+      {
+        "id": "df6e0901-9e2d-4689-90fc-e767a6b76b87",
+        "text": "RODANDO COM SENSOR LADO ROTOMEC CORTE -333.8 BALANCINHO ZERADO",
+        "timestamp": 1776125713860
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/2d66fbec-59c7-41ef-983d-2386420e6153.webp",
+    "createdAt": 1752777095000,
+    "updatedAt": 1776263668989,
+    "id": "d826a063-79f0-4d73-86bf-b3f82b40c110",
+    "sequence": 95
+  },
+  {
+    "name": "F STELLA 600",
+    "speed": "249",
+    "repetition": "70",
+    "perimeter": "830",
+    "cut": "-301.9",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "a56f03e4-be26-45e0-aecd-a5131c6fcdb0",
+        "text": "RODANDO MUITO BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "6aa38683-659c-450c-bd65-8ff4dbbe59de",
+        "text": "DEPOIS DO PCM FACA CORTANDO BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "70002bcd-32e2-44ce-b212-accc9535e0ba",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "fe178a59-c4d0-4a09-b0ff-3ef8a976f7ad",
+        "text": "CORTE ANTERIOR: -301.6",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/02575d8b-f3ad-46e4-954e-3be7fdb46f8f.jpeg",
+    "createdAt": 1763667281000,
+    "updatedAt": 1776263668988,
+    "id": "0ab22b62-3af4-41c2-bfe2-9ad0ab3f4b5c",
+    "sequence": 96
+  },
+  {
+    "name": "B SPATEN 600",
+    "speed": "255",
+    "repetition": "180",
+    "perimeter": "905",
+    "cut": "-363",
+    "chagrim": "SIM",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "dc6df82e-c118-4d87-ad4b-022a4f3d87e4",
+        "text": "ANTES -360.3",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "03bd139b-700a-463d-b9e8-a611040bd423",
+        "text": "RODANDO SUPER BEM ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "c15bb2f8-b91e-42a0-95a6-2afeb4067df5",
+        "text": "ANTES -270.7 AGORA -360",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d7c18aab-d30c-4818-8167-5be6d6dcbb12",
+        "text": "ENROSCANDO AO SUBIR VELOCIDADE TERMINEI O TURNO A 230 AJUSTE DO ÂNGULO ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "da3fe9bb-29f3-47d2-8441-2eaaceb461e4",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "8ac22119-afdd-4b14-8f17-33cdded73993",
+        "text": "CORTE ANTERIOR: -365",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/2cd0256b-2dca-47b3-a4b2-b1a5eca8a971.jpeg",
+    "createdAt": 1754419663000,
+    "updatedAt": 1776263668987,
+    "id": "2c803d7d-981d-42c0-9f46-a66d91f8d40a",
+    "sequence": 97
+  },
+  {
+    "name": "N STELLA 600",
+    "speed": "170",
+    "repetition": "55",
+    "perimeter": "693",
+    "cut": "-185.8",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "a85d8674-4389-4708-9779-a6b864d6572d",
+        "text": "FLUXO 10500",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "4ff2ca3a-5bb4-4b0d-8632-b09f17b01362",
+        "text": "CORTE ANTERIOR -117",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "41e467a7-665f-4c32-a8a4-1bb1a65bd89a",
+        "text": "PAROU DE DOBRAR FOLHAS QUANDO EU PEGUEI A GUIA LATERAL DE SAÍDA DA FOLHA E DEIXEI ELA BEM NA PONTA ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "d9e6e6e1-29a4-4c62-86ca-706880aa91c3",
+        "text": "RODANDO DOBRANDO FOLHAS NAS PONTAS LADO CERUTTI , ABAIXEI MAIS UM POUCO O ROLO AUXILIAR COM A CHAVE 13 E FECHEI MAIS O ÂNGULO MELHOROU E PAROU DE DOBRAR ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "dd2e6559-c159-4601-9c72-5237275f4bcf",
+        "text": "RODANDO BEM MAIS VARIANDO O CORTE AS VEZES ",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "0dcb2b3a-faae-4353-a372-415b85f10aa1",
+        "text": "",
+        "timestamp": 1776079399391
+      },
+      {
+        "id": "0941d97e-9778-450c-a425-5de3807e0e7c",
+        "text": "CORTE ANTERIOR: -186",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "https://dnmlpmwjvbnpgrxwimvp.supabase.co/storage/v1/object/public/product-images/products/841b6d07-5134-4af5-b8ac-7636af070ea1.jpeg",
+    "createdAt": 1763762436000,
+    "updatedAt": 1776263668986,
+    "id": "c68300ae-e4e7-4f00-b140-e655ef863ebf",
+    "sequence": 98
+  },
+  {
+    "name": "B NORTEÑA 960 UY 025",
+    "speed": "",
+    "repetition": "240",
+    "perimeter": "890",
+    "cut": "-266.1",
+    "chagrim": "NÃO",
+    "paperType": "",
+    "observations": [
+      {
+        "id": "a9eae53c-2ee7-4cc5-ab36-058bde7bc88e",
+        "text": "",
+        "timestamp": 1776079399391
+      }
+    ],
+    "image": "",
+    "createdAt": 1739185734000,
+    "updatedAt": 1776263668985,
+    "id": "4ea5e67a-c327-426b-b361-a3ad6eda6ab0",
+    "sequence": 99
+  }
+]

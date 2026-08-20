@@ -1,0 +1,5 @@
+
+> factory-app@1.9.0 build
+> tsc -b && vite build
+
+src/pages/Analyzer.tsx(9,1): error TS6133: 'Product' is declared but its value is never read.
