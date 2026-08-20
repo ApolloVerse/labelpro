@@ -1,14 +1,31 @@
+export interface CutHistoryItem {
+  value: string;
+  date: string;
+  timestamp: number;
+}
+
+export interface Observation {
+  id: string;
+  text: string;
+  timestamp: number;
+  date: string; // Data formatada salva no registro
+}
+
 export interface Product {
   id: string;
   name: string; // Produto
   image?: string; // Imagem opcional para a lista
-  speed?: string; // Velocidade
+  speed?: string; // Velocidade (Legado)
+  nominalSpeed?: string; // Velocidade Nominal
+  maxSpeed?: string; // Velocidade Máxima Rodou
   repetition?: string; // Repetição
   chagrim?: string; // Chagrim (sim/não)
   paperType?: string; // Metal ou Couché
   perimeter?: string; // Perimetro
   cut?: string; // Corte
-  observations?: string[]; // Múltiplas observações
+  cutHistory?: CutHistoryItem[]; // Historico de cortes
+  alignment?: string; // Alinhamento (Aberto/Fechado)
+  observations?: Observation[]; // Múltiplas observações com timestamp
   createdAt: number;
   updatedAt: number;
 }

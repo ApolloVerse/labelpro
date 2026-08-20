@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useProducts } from '../context/ProductContext';
+import { useProducts } from '../hooks/useProducts';
 
 const List = () => {
   const { products, isLoading, deleteProduct } = useProducts();
@@ -9,29 +9,59 @@ const List = () => {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const handleDelete = (id: string) => {
-    setDeletingId(id);
-    setTimeout(() => {
-      deleteProduct(id);
-      setDeletingId(null);
-    }, 250);
+
+
+  const handleDelete = async (id: string) => {
+    const pass = window.prompt('AUTORIZAÇÃO MESTRE REQUERIDA. Digite a senha de desenvolvedor para excluir este produto:');
+    if (!pass) return;
+
+    const msgUint8 = new TextEncoder().encode(pass);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const inputHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+    if (inputHash === (import.meta.env.VITE_DEV_HASH || '')) {
+      setDeletingId(id);
+      setTimeout(() => {
+        deleteProduct(id);
+        setDeletingId(null);
+      }, 250);
+    } else {
+      alert('ACESSO NEGADO. Senha incorreta.');
+    }
   };
 
-  const filteredProducts = products.filter(p =>
-    p.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const [sortBy, setSortBy] = useState<'recent' | 'az'>('recent');
+
+  const filteredProducts = products
+    .filter(p => searchTerm ? p.name.includes(searchTerm) : true)
+    .sort((a, b) => {
+      if (sortBy === 'az') {
+        return a.name.localeCompare(b.name);
+      }
+      return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0);
+    });
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/80 backdrop-blur-md border-b border-[var(--card-border)]">
         <div className="flex items-center p-4 justify-between max-w-2xl mx-auto w-full">
-          <button onClick={() => navigate('/')} className="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center cursor-pointer hover:bg-primary/10 rounded-full transition-colors">
+          <button onClick={() => navigate('/')} className="text-[var(--text-main)] flex size-10 shrink-0 items-center justify-center cursor-pointer hover:bg-primary/10 rounded-full transition-colors">
             <span className="material-symbols-outlined">arrow_back</span>
           </button>
-          <h2 className="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Lista de Produtos</h2>
+          <h2 className="text-[var(--text-main)] text-lg font-bold leading-tight tracking-tight flex-1 text-center font-black uppercase tracking-tight">
+            Produtos
+          </h2>
           <div className="flex items-center justify-end gap-1">
-            <button type="button" onClick={() => navigate('/novo')} className="flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-primary/10 transition-colors text-primary">
-              <span className="material-symbols-outlined">add</span>
+            <button 
+              type="button" 
+              onClick={() => setSortBy(sortBy === 'recent' ? 'az' : 'recent')} 
+              className={`flex h-10 px-3 cursor-pointer items-center justify-center rounded-xl transition-all gap-1.5 border ${
+                sortBy === 'az' ? 'bg-primary text-black border-primary' : 'bg-transparent text-slate-400 border-primary/10'
+              }`}
+            >
+              <span className="material-symbols-outlined text-lg">{sortBy === 'az' ? 'sort_by_alpha' : 'schedule'}</span>
+              <span className="text-[9px] font-black uppercase tracking-widest">{sortBy === 'az' ? 'A-Z' : 'Rec.'}</span>
             </button>
           </div>
         </div>
@@ -39,11 +69,11 @@ const List = () => {
         <div className="px-4 py-3 max-w-2xl mx-auto w-full">
           <label className="flex flex-col min-w-40 h-12 w-full">
             <div className="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
-              <div className="text-primary flex bg-white dark:bg-primary/10 items-center justify-center pl-4 rounded-l-xl">
+              <div className="text-primary flex bg-[var(--card-bg)] items-center justify-center pl-4 rounded-l-xl">
                 <span className="material-symbols-outlined">search</span>
               </div>
               <input
-                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-primary border-none bg-white dark:bg-primary/10 h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal"
+                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-[var(--text-main)] focus:outline-none focus:ring-1 focus:ring-primary border-none bg-[var(--card-bg)] h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal"
                 placeholder="Pesquisar registros salvos..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -55,7 +85,7 @@ const List = () => {
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-4 space-y-3 pb-24">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center p-10 bg-white dark:bg-primary/5 rounded-2xl border border-primary/10 gap-4 mt-10">
+          <div className="flex flex-col items-center justify-center p-10 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] gap-4 mt-10">
             <span className="material-symbols-outlined animate-spin text-primary text-5xl">sync</span>
             <p className="text-sm font-bold text-slate-500 uppercase tracking-widest animate-pulse">Buscando na Nuvem...</p>
           </div>
@@ -70,7 +100,7 @@ const List = () => {
                 animate={deletingId === product.id ? { opacity: 0, x: 60 } : { opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: 60 }}
                 transition={{ duration: 0.25, delay: deletingId === product.id ? 0 : index * 0.05 }}
-                className="relative group bg-white dark:bg-primary/5 rounded-xl border border-primary/10 hover:border-primary/30 transition-colors hover:shadow-md"
+                className="relative group bg-[var(--card-bg)] rounded-xl border border-[var(--card-border)] hover:border-primary/30 transition-colors hover:shadow-md"
               >
                 {/* Área clicável para navegação */}
                 <div
@@ -85,12 +115,14 @@ const List = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors uppercase tracking-tight">{product.name}</p>
-                    <p className="text-[10px] text-slate-500 truncate mt-0.5 uppercase font-medium">
-                      {product.speed && <span className="mr-2">VEL: {product.speed}</span>}
-                      {product.cut && <span className="mr-2">CORTE: {product.cut}</span>}
-                      {product.chagrim && <span>CH: {product.chagrim}</span>}
-                    </p>
+                    <p className="font-bold text-sm text-[var(--text-main)] truncate group-hover:text-primary transition-colors uppercase tracking-tight">{product.name}</p>
+                    <div className="flex flex-col gap-0.5 mt-0.5">
+                      <p className="text-[10px] text-slate-500 truncate uppercase font-medium">
+                        {product.speed && <span className="mr-2">VEL: {product.speed}</span>}
+                        {product.cut && <span className="mr-2">CORTE: {product.cut}</span>}
+                        {product.chagrim && <span>CH: {product.chagrim}</span>}
+                      </p>
+                    </div>
                   </div>
                   <span className="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-sm shrink-0">chevron_right</span>
                 </div>

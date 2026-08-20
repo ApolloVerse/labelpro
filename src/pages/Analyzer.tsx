@@ -1,0 +1,334 @@
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, LabelList } from 'recharts';
+import type { Observation } from '../types';
+import { useProducts } from '../hooks/useProducts';
+
+const Analyzer = () => {
+  const { products, isLoading, isDeveloper } = useProducts();
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [obsSearchTerm, setObsSearchTerm] = useState('');
+  const [rankingMode, setRankingMode] = useState<'top' | 'bottom'>('top');
+
+  // 1. Matched Observations (Knowledge Base)
+  const matchedObservations = useMemo(() => {
+    if (!obsSearchTerm.trim()) return [];
+    
+    const term = obsSearchTerm.toLowerCase();
+    const results: { productName: string, obs: Observation }[] = [];
+    
+    products.forEach(p => {
+       (p.observations || []).forEach(o => {
+          if (o.text?.toLowerCase().includes(term)) {
+             results.push({ productName: p.name || 'SEM NOME', obs: o });
+          }
+       });
+    });
+    
+    return results.sort((a,b) => b.obs.timestamp - a.obs.timestamp).slice(0, 20);
+  }, [products, obsSearchTerm]);
+
+  // Helper to parse speed string to number
+  const parseSpeed = (speedStr: string): number => {
+    if (!speedStr) return 0;
+    const match = speedStr.match(/(\d+)/);
+    return match ? parseInt(match[1], 10) : 0;
+  };
+
+  // 1. Process Data
+  const analysisData = useMemo(() => {
+    if (!products.length) return null;
+
+    const statsByName: Record<string, { 
+      totalSpeed: number, 
+      count: number, 
+      maxSpeed: number, 
+      minSpeed: number,
+      history: { date: string, speed: number, timestamp: number, obs: Observation[] }[]
+    }> = {};
+
+    products.forEach(p => {
+      const speed = parseSpeed(p.maxSpeed || p.speed || '');
+      const name = p.name ? p.name.toUpperCase().trim() : 'SEM NOME';
+      const timestamp = p.updatedAt || p.createdAt || 0;
+      const dateKey = new Date(timestamp).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+      // Product Stats
+      if (!statsByName[name]) {
+        statsByName[name] = { totalSpeed: 0, count: 0, maxSpeed: 0, minSpeed: Infinity, history: [] };
+      }
+      statsByName[name].totalSpeed += speed;
+      statsByName[name].count += 1;
+      if (speed > statsByName[name].maxSpeed) statsByName[name].maxSpeed = speed;
+      if (speed < statsByName[name].minSpeed) statsByName[name].minSpeed = speed;
+
+      statsByName[name].history.push({
+        date: dateKey,
+        speed,
+        timestamp,
+        obs: p.observations || []
+      });
+    });
+
+    const allProductNames = Object.keys(statsByName).sort();
+
+    const filteredNames = allProductNames.filter(name => 
+      searchTerm ? name.includes(searchTerm) : true
+    );
+
+    const ranking = filteredNames
+      .map(name => ({
+        name,
+        avgSpeed: Math.round(statsByName[name].totalSpeed / statsByName[name].count),
+        lastObs: statsByName[name].history.sort((a,b) => b.timestamp - a.timestamp)[0]?.obs || [],
+        maxSpeed: statsByName[name].maxSpeed
+      }))
+      .sort((a, b) => rankingMode === 'top' ? b.avgSpeed - a.avgSpeed : a.avgSpeed - b.avgSpeed);
+
+    return { 
+      ranking, 
+      globalStats: {
+        avg: products.length > 0 ? Math.round(products.reduce((acc, p) => acc + parseSpeed(p.maxSpeed || p.speed || ''), 0) / products.length) : 0,
+        total: products.length
+      }
+    };
+  }, [products, searchTerm, rankingMode]);
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center p-20 min-h-screen gap-4">
+        <span className="material-symbols-outlined animate-spin text-primary text-6xl">analytics</span>
+        <p className="font-black text-slate-500 uppercase tracking-widest animate-pulse">Cruzando Dados...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4 selection:bg-primary/30">
+      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <button onClick={() => navigate('/')} className="size-11 flex items-center justify-center rounded-2xl bg-[var(--card-bg)] shadow-premium border border-[var(--card-border)] active:scale-95 transition-all">
+            <span className="material-symbols-outlined text-[var(--text-main)]">arrow_back</span>
+          </button>
+          <div className="flex flex-col items-center">
+             <h1 className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-slate-500 leading-none">ANÁLISE</h1>
+             <h2 className="text-xl font-black text-[var(--text-main)] mt-1">Inteligência Apollo</h2>
+          </div>
+          <div className="size-11 bg-primary/20 rounded-2xl flex items-center justify-center">
+             <span className="material-symbols-outlined text-primary font-bold">query_stats</span>
+          </div>
+        </div>
+
+        {/* Global Stats Horizontal */}
+        <div className="mb-6">
+            <div className="card-premium p-4 flex flex-col items-center">
+                <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Amostras de Produção</p>
+                <div className="flex items-baseline gap-1">
+                    <p className="text-3xl font-black text-[var(--text-main)] leading-none tabular-nums">{analysisData?.globalStats.total}</p>
+                    <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase">Itens Analisados</p>
+                </div>
+            </div>
+        </div>
+
+        <div className="space-y-3">
+            <div className="flex bg-[var(--card-bg)] p-1 rounded-2xl border border-[var(--card-border)] shadow-inner group focus-within:border-primary/40 transition-all">
+                <div className="flex items-center pl-3 pr-2 text-primary">
+                    <span className="material-symbols-outlined text-xl">search</span>
+                </div>
+                <input 
+                    type="text" 
+                    placeholder="Filtrar por nome do produto..."
+                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2 text-[var(--text-main)] placeholder:text-slate-400 font-bold"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
+            {isDeveloper && (
+                <div className="flex bg-primary p-1 rounded-2xl border border-white/10 shadow-lg group focus-within:ring-2 focus-within:ring-white/20 transition-all mt-4">
+                    <div className="flex items-center pl-3 pr-2 text-black">
+                        <span className="material-symbols-outlined text-xl">menu_book</span>
+                    </div>
+                    <input 
+                        type="text" 
+                        placeholder="BIBLIOTECA DE FALHAS (Digite o problema)..."
+                        className="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2 text-black placeholder:text-black/60 font-black uppercase"
+                        value={obsSearchTerm}
+                        onChange={(e) => setObsSearchTerm(e.target.value)}
+                    />
+                </div>
+            )}
+        </div>
+      </header>
+
+      <main className="space-y-8">
+        
+        {/* Knowledge Base Results */}
+        {isDeveloper && matchedObservations.length > 0 && (
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="card-premium p-6 border-2 border-primary/20 bg-primary/5 shadow-2xl shadow-primary/10"
+          >
+             <h3 className="text-sm font-black text-primary uppercase tracking-tight flex items-center gap-2 mb-6">
+                <span className="material-symbols-outlined">menu_book</span>
+                BIBLIOTECA DE FALHAS E SOLUÇÕES ({matchedObservations.length})
+            </h3>
+            <div className="space-y-4">
+               {matchedObservations.map((item, idx) => (
+                 <motion.div 
+                    initial={{ opacity: 0, x: -10 }} 
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.05 }}
+                    key={`${item.productName}-${idx}`} 
+                    className="p-4 bg-[var(--card-bg)] rounded-2xl border border-primary/10"
+                 >
+                    <div className="flex items-center gap-2 mb-2">
+                        <span className="text-[8px] font-black px-2 py-0.5 bg-primary text-black rounded uppercase tracking-widest">{item.productName}</span>
+                        <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">{item.obs.date || 'DATA S/D'}</span>
+                    </div>
+                    <p className="text-sm font-bold text-[var(--text-main)] uppercase leading-snug tracking-tight">
+                        {item.obs.text}
+                    </p>
+                 </motion.div>
+               ))}
+            </div>
+          </motion.div>
+        )}
+
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="card-premium p-6">
+            <h3 className="text-xs font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2 mb-6">
+                <span className="material-symbols-outlined text-primary">analytics</span>
+                GRÁFICO DE PERFORMANCE (TODOS)
+            </h3>
+            
+            <div style={{ height: `${Math.max(500, (analysisData?.ranking.length || 0) * 35)}px` }} className="w-full mt-4">
+                <ResponsiveContainer width="100%" height="100%">
+                    <BarChart 
+                        data={analysisData?.ranking} 
+                        layout="vertical" 
+                        margin={{ top: 0, right: 40, left: 10, bottom: 0 }}
+                    >
+                        <XAxis type="number" hide domain={[0, 250]} />
+                        <YAxis 
+                            dataKey="name" 
+                            type="category" 
+                            width={120} 
+                            tick={{ fontSize: 8, fontWeight: 900, fill: 'currentColor', opacity: 0.7 }} 
+                            axisLine={false} 
+                            tickLine={false} 
+                        />
+                        <Tooltip 
+                            cursor={{ fill: 'rgba(109, 240, 22, 0.05)' }} 
+                            contentStyle={{ 
+                                borderRadius: '16px', 
+                                border: 'none', 
+                                backgroundColor: 'var(--card-bg)', 
+                                color: 'var(--text-main)',
+                                fontSize: '12px',
+                                fontWeight: '900',
+                                boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'
+                            }} 
+                            labelStyle={{ color: '#6DF016' }}
+                        />
+                        <Bar 
+                            dataKey="avgSpeed" 
+                            radius={[0, 4, 4, 0]} 
+                            barSize={12}
+                        >
+                            <LabelList 
+                                dataKey="avgSpeed" 
+                                position="right" 
+                                style={{ fill: 'currentColor', fontSize: '10px', fontWeight: '900', opacity: 0.9 }}
+                                offset={10}
+                            />
+                            {analysisData?.ranking.map((_entry, index) => (
+                                <Cell 
+                                    key={`cell-${index}`} 
+                                    fill={rankingMode === 'top' ? '#86EFAC' : '#EF4444'} 
+                                />
+                            ))}
+                        </Bar>
+                    </BarChart>
+                </ResponsiveContainer>
+            </div>
+            
+            <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-4 text-center">Velocidade Média em metros/minuto</p>
+        </motion.div>
+
+        {/* Detailed Ranking List */}
+        <div className="card-premium overflow-hidden">
+           <div className="p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)] flex items-center justify-between">
+              <div>
+                  <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight">Métricas por Produto</h3>
+                  <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-1">Comparativo de Médias</p>
+              </div>
+              <div className="flex bg-[var(--card-bg)] p-1 rounded-xl shadow-inner border border-[var(--card-border)]">
+                <button 
+                    onClick={() => setRankingMode('top')}
+                    className={`text-[9px] font-black px-4 py-2 rounded-lg transition-all ${rankingMode === 'top' ? 'bg-primary text-black shadow-lg shadow-primary/20' : 'text-slate-500 dark:text-slate-400'}`}
+                >
+                    MAIS VELOZES
+                </button>
+                <button 
+                    onClick={() => setRankingMode('bottom')}
+                    className={`text-[9px] font-black px-4 py-2 rounded-lg transition-all ${rankingMode === 'bottom' ? 'bg-red-500 text-white shadow-lg shadow-red-500/20' : 'text-slate-500 dark:text-slate-400'}`}
+                >
+                    MAIS LENTOS
+                </button>
+              </div>
+           </div>
+
+           <div className="divide-y divide-[var(--card-border)]">
+            {analysisData?.ranking.map((p, i) => (
+              <motion.div 
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                transition={{ delay: i * 0.05 }}
+                key={p.name} 
+                className="p-5 hover:bg-primary/5 transition-colors cursor-default"
+              >
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-4 flex-1 min-w-0">
+                    <span className={`text-[11px] font-black size-7 flex items-center justify-center rounded-xl shrink-0 ${rankingMode === 'top' ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'}`}>
+                      #{i + 1}
+                    </span>
+                    <div className="truncate">
+                        <p className="font-black text-[14px] uppercase text-[var(--text-main)] truncate tracking-tight">{p.name}</p>
+                        <p className="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-0.5">Média: {p.avgSpeed} mts • Pico: {p.maxSpeed}</p>
+                    </div>
+                  </div>
+                  <div className="text-right ml-4">
+                    <div className={`text-2xl font-black tabular-nums ${rankingMode === 'top' ? 'text-primary' : 'text-red-500'}`}>{p.avgSpeed}</div>
+                  </div>
+                </div>
+                {isDeveloper && p.lastObs.length > 0 && (
+                  <div className="mt-3 ml-11 p-3 bg-[var(--bg-app)] rounded-2xl border border-[var(--card-border)] italic">
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                      "{p.lastObs[0].text}"
+                    </p>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+           </div>
+        </div>
+
+        {/* Sync Status Footer */}
+        <div className="pb-8 flex flex-col items-center gap-2">
+            <div className="flex items-center gap-1.5 opacity-40">
+                <div className="size-1.5 bg-primary rounded-full animate-pulse" />
+                <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
+            </div>
+            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.6</p>
+            <p className="text-[8px] font-black text-primary/40 uppercase tracking-[0.2em] mt-1">@corebuild</p>
+        </div>
+
+      </main>
+    </div>
+  );
+};
+
+export default Analyzer;

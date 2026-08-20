@@ -1,128 +1,208 @@
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect } from 'react';
-import { ProductProvider } from './context/ProductContext';
-import Home from './pages/Home';
-import List from './pages/List';
-import Form from './pages/Form';
-import Edit from './pages/Edit';
-import Settings from './pages/Settings';
+import React, { useEffect, useState, lazy } from 'react';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ProductProvider } from './context/ProductProvider';
+import { useProducts } from './hooks/useProducts';
 
-const ScrollToTop = () => {
-  const location = useLocation();
-  
+const Home = lazy(() => import('./pages/Home'));
+const Form = lazy(() => import('./pages/Form'));
+const List = lazy(() => import('./pages/List'));
+const Edit = lazy(() => import('./pages/Edit'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Analyzer = lazy(() => import('./pages/Analyzer'));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant'
-    });
-  }, [location.pathname]);
-
+    window.scrollTo(0, 0);
+    document.body.scrollTo(0, 0);
+  }, [pathname]);
   return null;
-};
+}
 
-const BottomNav = () => {
+function LoadingScreen() {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center p-20 min-h-[60vh] gap-4">
+      <span className="material-symbols-outlined animate-spin text-primary text-5xl">sync</span>
+      <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Carregando...</p>
+    </div>
+  );
+}
+
+function AppContent() {
+  const { loginAsDeveloper, isDeveloper } = useProducts();
   const location = useLocation();
-  const path = location.pathname;
+  const [showLoginModal, setShowLoginModal] = useState(() => {
+    return !isDeveloper && !sessionStorage.getItem('has_prompted_dev');
+  });
+  const [passInput, setPassInput] = useState('');
+
+  useEffect(() => {
+    if (showLoginModal) {
+      sessionStorage.setItem('has_prompted_dev', 'true');
+    }
+  }, [showLoginModal]);
+
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+
+  const handleLogin = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    setIsLoggingIn(true);
+    await loginAsDeveloper(passInput);
+    setIsLoggingIn(false);
+    setShowLoginModal(false);
+  };
+
+  const navItems = [
+    { path: '/', label: 'INÍCIO', icon: 'home_app_logo' },
+    { path: '/produtos', label: 'PRODUTOS', icon: 'inventory_2' },
+    { path: '/novo', label: 'NOVO', icon: 'add', isFab: true },
+    { path: '/analisador', label: 'ANÁLISE', icon: 'history' },
+    { path: '/ajustes', label: 'AJUSTES', icon: 'settings' }
+  ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-100 dark:border-primary/10 px-2 pb-6 pt-3 z-50 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.1)]">
-      <div className="max-w-md mx-auto relative flex justify-between items-end">
-        <div className="flex flex-1 justify-around gap-1">
-          <Link to="/" className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 ${path === '/' ? 'text-primary scale-110' : 'text-slate-400 hover:text-slate-600'}`}>
-            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${path === '/' ? 'bg-primary/20' : ''}`}>
-              <span className="material-symbols-outlined text-[26px]" style={{ fontVariationSettings: path === '/' ? "'FILL' 1" : "" }}>home</span>
-            </div>
-            <p className="text-[9px] font-bold uppercase tracking-widest mt-1">Início</p>
-          </Link>
-          
-          <Link to="/produtos" className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 ${path === '/produtos' ? 'text-primary scale-110' : 'text-slate-400 hover:text-slate-600'}`}>
-            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${path === '/produtos' ? 'bg-primary/20' : ''}`}>
-              <span className="material-symbols-outlined text-[26px]" style={{ fontVariationSettings: path === '/produtos' ? "'FILL' 1" : "" }}>inventory</span>
-            </div>
-            <p className="text-[9px] font-bold uppercase tracking-widest mt-1">Produtos</p>
-          </Link>
+    <div className="min-h-screen bg-[var(--bg-app)] font-sans text-[var(--text-main)] selection:bg-primary/30 selection:text-primary-dark overflow-x-hidden">
+      <ScrollToTop />
+      
+      {/* Login Modal */}
+      <AnimatePresence>
+        {showLoginModal && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/60 backdrop-blur-md"
+          >
+            <motion.div 
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="w-full max-w-xs bg-[var(--card-bg)] rounded-[32px] p-8 shadow-2xl border border-[var(--card-border)] flex flex-col items-center gap-6 text-center"
+            >
+              <div className="bg-primary/10 size-16 rounded-3xl flex items-center justify-center text-primary">
+                <span className="material-symbols-outlined text-4xl font-bold">lock</span>
+              </div>
+              <div>
+                <h2 className="text-xl font-black text-[var(--text-main)] uppercase tracking-tight">Modo Desenvolvedor</h2>
+                <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">Insira a senha para habilitar edições</p>
+              </div>
+              
+              <form onSubmit={handleLogin} className="w-full space-y-4">
+                <input 
+                  autoFocus
+                  type="password"
+                  value={passInput}
+                  onChange={(e) => setPassInput(e.target.value)}
+                  placeholder="SENHA MESTRE"
+                  className="w-full bg-[var(--bg-app)] border border-[var(--card-border)] rounded-2xl p-4 text-center font-black text-[var(--text-main)] focus:ring-2 ring-primary/30 outline-none uppercase tracking-widest text-sm"
+                />
+                
+                <div className="flex flex-col gap-2">
+                    <button 
+                        type="submit"
+                        disabled={isLoggingIn}
+                        className="w-full bg-primary text-black h-12 rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+                    >
+                        {isLoggingIn ? 'PROCESSANDO...' : 'DESBLOQUEAR'}
+                    </button>
+                    <button 
+                        type="button"
+                        onClick={() => setShowLoginModal(false)}
+                        className="w-full text-slate-400 font-black uppercase tracking-widest text-[10px] h-10 hover:text-slate-600 transition-colors"
+                    >
+                        APENAS VISUALIZAR
+                    </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          <Link to="/novo" className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 ${path === '/novo' ? 'text-primary scale-110' : 'text-slate-400 hover:text-slate-600'}`}>
-            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${path === '/novo' ? 'bg-primary/20' : ''}`}>
-              <span className="material-symbols-outlined text-[26px]" style={{ fontVariationSettings: path === '/novo' ? "'FILL' 1" : "" }}>add_circle</span>
-            </div>
-            <p className="text-[9px] font-bold uppercase tracking-widest mt-1">Novo</p>
-          </Link>
+      <div className="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-[var(--bg-app)] shadow-2xl overflow-x-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            className="flex-1 flex flex-col"
+          >
+            <Routes location={location}>
+              <Route path="/" element={<React.Suspense fallback={<LoadingScreen />}><Home /></React.Suspense>} />
+              <Route path="/produtos" element={<React.Suspense fallback={<LoadingScreen />}><List /></React.Suspense>} />
+              <Route path="/novo" element={<React.Suspense fallback={<LoadingScreen />}><Form /></React.Suspense>} />
+              <Route path="/produto/:id" element={<React.Suspense fallback={<LoadingScreen />}><Edit /></React.Suspense>} />
+              <Route path="/analisador" element={<React.Suspense fallback={<LoadingScreen />}><Analyzer /></React.Suspense>} />
+              <Route path="/ajustes" element={<React.Suspense fallback={<LoadingScreen />}><Settings /></React.Suspense>} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
 
-          <Link to="/historico" className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 ${path === '/historico' ? 'text-primary scale-110' : 'text-slate-400 hover:text-slate-600'}`}>
-            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${path === '/historico' ? 'bg-primary/20' : ''}`}>
-              <span className="material-symbols-outlined text-[26px]" style={{ fontVariationSettings: path === '/historico' ? "'FILL' 1" : "" }}>history</span>
+        {/* Bottom Navigation */}
+        <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe">
+            <div className="relative flex w-full max-w-md items-center justify-around h-20 nav-blur px-2 shadow-[0_-10px_40px_rgba(0,0,0,0.03)] dark:shadow-none">
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                
+                if (item.isFab) {
+                  return (
+                    <div key={item.path} className="flex-1 flex justify-center items-center h-full -mt-6">
+                        <Link 
+                            to={item.path}
+                            className={`size-16 rounded-full flex items-center justify-center shadow-[0_12px_24px_rgba(109,240,22,0.4)] border-4 border-[var(--bg-app)] transition-all active:scale-90 bg-primary`}
+                        >
+                            <span className="material-symbols-outlined text-[32px] text-black font-bold">add</span>
+                        </Link>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className="flex flex-col items-center justify-center flex-1 h-full gap-1 transition-all active:scale-95 group"
+                  >
+                    <div className={`size-12 rounded-2xl flex items-center justify-center transition-all ${
+                        isActive ? 'bg-primary/20' : 'bg-transparent hover:bg-primary/5'
+                    }`}>
+                        <span 
+                            className={`material-symbols-outlined text-[24px] transition-all font-medium ${
+                                isActive 
+                                    ? 'text-primary fill-1' 
+                                    : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500'
+                            }`}
+                        >
+                            {item.icon === 'history' ? 'query_stats' : item.icon}
+                        </span>
+                    </div>
+                    <span 
+                        className={`text-[8px] font-black tracking-widest uppercase transition-all ${
+                            isActive 
+                                ? 'text-primary' 
+                                : 'text-slate-400 dark:text-slate-500'
+                        }`}
+                    >
+                      {item.label}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
-            <p className="text-[9px] font-bold uppercase tracking-widest mt-1">Histórico</p>
-          </Link>
-          
-          <Link to="/configuracoes" className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 ${path === '/configuracoes' ? 'text-primary scale-110' : 'text-slate-400 hover:text-slate-600'}`}>
-            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${path === '/configuracoes' ? 'bg-primary/20' : ''}`}>
-              <span className="material-symbols-outlined text-[26px]" style={{ fontVariationSettings: path === '/configuracoes' ? "'FILL' 1" : "" }}>settings</span>
-            </div>
-            <p className="text-[9px] font-bold uppercase tracking-widest mt-1">Ajustes</p>
-          </Link>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </div>
   );
-};
+}
 
-const AnimatedRoutes = () => {
-  const location = useLocation();
-  
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} transition={{ duration: 0.3 }}>
-            <Home />
-          </motion.div>
-        } />
-        <Route path="/produtos" element={
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-            <List />
-          </motion.div>
-        } />
-        <Route path="/historico" element={
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-            <List />
-          </motion.div>
-        } />
-        <Route path="/novo" element={
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
-            <Form />
-          </motion.div>
-        } />
-        <Route path="/produto/:id" element={
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} transition={{ duration: 0.3 }}>
-            <Edit />
-          </motion.div>
-        } />
-        <Route path="/configuracoes" element={
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} transition={{ duration: 0.3 }}>
-            <Settings />
-          </motion.div>
-        } />
-      </Routes>
-    </AnimatePresence>
-  );
-};
-
-const App = () => {
-  return (
-    <ProductProvider>
-      <Router>
-        <ScrollToTop />
-        <div className="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl overflow-x-hidden">
-          <AnimatedRoutes />
-          <BottomNav />
-        </div>
-      </Router>
-    </ProductProvider>
-  );
-};
+const App = () => (
+  <ProductProvider>
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  </ProductProvider>
+);
 
 export default App;

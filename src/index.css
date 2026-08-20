@@ -2,21 +2,83 @@
 
 @theme {
   --color-primary: #6df016;
-  --color-background-light: #f7f9f6;
-  --color-background-dark: #121411;
-  --font-sans: "Inter", sans-serif;
+  --color-background-light: #f8f9fa;
+  --color-background-dark: #0f100e;
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --shadow-active: 0 0 20px rgba(109, 240, 22, 0.4);
+}
+
+:root {
+  --bg-app: #f8f9fa;
+  --text-main: #000000;
+  --card-bg: #ffffff;
+  --card-bg-rgb: 255, 255, 255;
+  --card-border: rgba(0, 0, 0, 0.04);
+  --primary: #6df016;
+  --primary-dark: #58c710;
+}
+
+.dark {
+  --bg-app: #0f100e;
+  --text-main: #ffffff;
+  --card-bg: #161e2e;
+  --card-bg-rgb: 22, 30, 46;
+  --card-border: rgba(255, 255, 255, 0.05);
+  --primary: #6df016;
 }
 
 @layer base {
+  * {
+    @apply transition-colors duration-200;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-app) !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+
   body {
-    @apply bg-background-light text-slate-900 font-sans;
-    min-height: max(884px, 100dvh);
     position: relative !important;
     top: 0 !important;
   }
-  
-  .dark body {
-    @apply bg-background-dark text-slate-100;
+
+  /* System preferences */
+  @media (prefers-color-scheme: dark) {
+    /* No forced override to avoid confusion with user toggle */
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-primary/20;
+  }
+
+  /* Typography Refinements */
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+
+  /* Transitions for theme toggle */
+  .theme-transition {
+    @apply transition-all duration-500 ease-in-out;
   }
 
   /* Impede que o Google Translate quebre fontes e tamanhos */
@@ -32,5 +94,34 @@
   .skiptranslate iframe,
   .VIpgJd-Zvi9od-ORHb-OEVmcd {
     display: none !important;
+  }
+}
+
+@layer components {
+  .card-premium {
+    @apply bg-[var(--card-bg)] rounded-[24px] border border-[var(--card-border)] shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-300;
+  }
+  
+  .nav-blur {
+    @apply backdrop-blur-xl border-t border-[var(--card-border)];
+    background-color: rgba(var(--card-bg-rgb, 255, 255, 255), 0.8);
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes spin-reverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 2s linear infinite;
+  }
+
+  .animate-spin-reverse {
+    animation: spin-reverse 1s linear infinite;
   }
 }

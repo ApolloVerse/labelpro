@@ -1,4 +1,4 @@
-export const compressImage = (file: File, maxWidth = 800, quality = 0.7): Promise<string> => {
+export const compressImageToBlob = (file: File, maxWidth = 400, quality = 0.3): Promise<Blob> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -10,7 +10,6 @@ export const compressImage = (file: File, maxWidth = 800, quality = 0.7): Promis
         let width = img.width;
         let height = img.height;
 
-        // Calculate aspect ratio
         if (width > maxWidth) {
           height = Math.round((height * maxWidth) / width);
           width = maxWidth;
@@ -25,13 +24,27 @@ export const compressImage = (file: File, maxWidth = 800, quality = 0.7): Promis
         }
 
         ctx.drawImage(img, 0, 0, width, height);
-
-        // Convert to webp with given quality
-        const dataUrl = canvas.toDataURL('image/webp', quality);
-        resolve(dataUrl);
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('Blob creation failed'))),
+          'image/webp',
+          quality
+        );
       };
       img.onerror = (error) => reject(error);
     };
     reader.onerror = (error) => reject(error);
+  });
+};
+
+export const compressImage = (file: File, maxWidth = 400, quality = 0.3): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    compressImageToBlob(file, maxWidth, quality)
+      .then((blob) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(new Error('Failed to read blob'));
+        reader.readAsDataURL(blob);
+      })
+      .catch(reject);
   });
 };

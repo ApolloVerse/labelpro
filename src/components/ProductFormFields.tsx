@@ -1,0 +1,232 @@
+import React from 'react';
+import type { Product, Observation } from '../types';
+
+interface ProductFormFieldsProps {
+  formData: Partial<Product>;
+  isDeveloper: boolean;
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+  onImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onRemoveImage: () => void;
+}
+
+export function ProductFormFields({
+  formData,
+  isDeveloper,
+  onChange,
+  onImageChange,
+  onRemoveImage,
+}: ProductFormFieldsProps) {
+  return (
+    <>
+      <div className="card-premium p-4 space-y-4">
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Produto *</label>
+          <input readOnly={!isDeveloper} required type="text" name="name" value={formData.name || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+        </div>
+
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Foto do Produto</label>
+          <div className="space-y-3">
+            {formData.image ? (
+              <div className="relative size-40 mx-auto bg-primary/10 rounded-2xl overflow-hidden shadow-xl border-2 border-primary/20">
+                <img src={formData.image} alt="Preview" className="w-full h-full object-cover" />
+                {isDeveloper && (
+                  <button
+                    type="button"
+                    onClick={onRemoveImage}
+                    className="absolute top-2 right-2 size-8 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 shadow-md transition-all active:scale-90"
+                  >
+                    <span className="material-symbols-outlined text-sm">close</span>
+                  </button>
+                )}
+              </div>
+            ) : isDeveloper ? (
+              <div className="grid grid-cols-2 gap-3">
+                <label className="flex flex-col items-center justify-center gap-2 p-4 bg-[var(--card-bg)] border-2 border-dashed border-primary/20 rounded-2xl cursor-pointer hover:bg-primary/5 transition-colors">
+                  <span className="material-symbols-outlined text-primary text-3xl">photo_camera</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Tirar Foto</span>
+                  <input type="file" accept="image/*" capture="environment" onChange={onImageChange} className="hidden" />
+                </label>
+                <label className="flex flex-col items-center justify-center gap-2 p-4 bg-[var(--card-bg)] border-2 border-dashed border-primary/20 rounded-2xl cursor-pointer hover:bg-primary/5 transition-colors">
+                  <span className="material-symbols-outlined text-primary text-3xl">image</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Galeria</span>
+                  <input type="file" accept="image/*" onChange={onImageChange} className="hidden" />
+                </label>
+              </div>
+            ) : (
+              <div className="p-8 text-center bg-slate-100 dark:bg-black/20 rounded-2xl border border-dashed border-slate-200 dark:border-white/5">
+                <span className="material-symbols-outlined text-slate-300 dark:text-slate-700 text-4xl">block</span>
+                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-600 mt-2">Somente Visualização</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="card-premium p-4 space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Velocidade Nominal</label>
+            <input readOnly={!isDeveloper} type="text" name="nominalSpeed" value={formData.nominalSpeed || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+          </div>
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Velocidade Máx.</label>
+            <input readOnly={!isDeveloper} type="text" name="maxSpeed" value={formData.maxSpeed || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Repetição</label>
+            <input readOnly={!isDeveloper} type="text" name="repetition" value={formData.repetition || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+          </div>
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Alinhamento</label>
+            <select disabled={!isDeveloper} name="alignment" value={formData.alignment || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
+              <option value="">SELECIONE...</option>
+              <option value="ABERTO">ABERTO</option>
+              <option value="FECHADO">FECHADO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div className="card-premium p-4 space-y-4">
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Chagrim</label>
+          <select disabled={!isDeveloper} name="chagrim" value={formData.chagrim || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
+            <option value="">SELECIONE...</option>
+            <option value="SIM">SIM</option>
+            <option value="NÃO">NÃO</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Tipo de Papel</label>
+          <select disabled={!isDeveloper} name="paperType" value={formData.paperType || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
+            <option value="">SELECIONE...</option>
+            <option value="METALIZADO">METALIZADO</option>
+            <option value="COUCHÊ">COUCHÊ</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="card-premium p-4 grid grid-cols-2 gap-4">
+        <div className="col-span-1">
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Perímetro</label>
+          <input readOnly={!isDeveloper} type="text" name="perimeter" value={formData.perimeter || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+        </div>
+        <div className="col-span-1">
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Corte Atual</label>
+          <input readOnly={!isDeveloper} type="text" name="cut" value={formData.cut || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+          
+          {formData.cutHistory && formData.cutHistory.length > 0 && (
+            <div className="mt-2">
+              <label className="block text-[9px] font-black text-primary/70 uppercase tracking-widest mb-1">Histórico de Cortes</label>
+              <select disabled={!isDeveloper} value="" onChange={(e) => { if (e.target.value) onChange({ target: { name: 'cut', value: e.target.value } } as any); }} className="w-full bg-[var(--bg-app)] border border-primary/20 rounded-lg p-2 text-[var(--text-main)] focus:outline-none focus:border-primary text-xs">
+                <option value="">Selecione um anterior...</option>
+                {formData.cutHistory.map((c: any, i: number) => (
+                  <option key={i} value={c.value}>{c.value} ({c.date})</option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+interface ObservationsSectionProps {
+  observations: Observation[];
+  newObservation: string;
+  onNewObservationChange: (value: string) => void;
+  onAddObservation: () => void;
+  onRemoveObservation: (id: string) => void;
+  editingObsId?: string | null;
+  editingObsText?: string;
+  onEditingObsTextChange?: (value: string) => void;
+  onStartEditing?: (obs: Observation) => void;
+  onSaveEditing?: () => void;
+  onCancelEditing?: () => void;
+}
+
+export function ObservationsSection({
+  observations,
+  newObservation,
+  onNewObservationChange,
+  onAddObservation,
+  onRemoveObservation,
+  editingObsId,
+  editingObsText,
+  onEditingObsTextChange,
+  onStartEditing,
+  onSaveEditing,
+  onCancelEditing,
+}: ObservationsSectionProps) {
+  return (
+    <div className="card-premium p-4 space-y-4">
+      <h3 className="text-xs font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2">
+        <span className="material-symbols-outlined text-primary">chat_bubble</span>
+        Observações
+      </h3>
+      <div className="space-y-3">
+        {observations.map((obs) => (
+          <div key={obs.id} className="flex flex-col p-3 bg-primary/5 dark:bg-white/5 border border-primary/10 rounded-xl hover:border-primary/30 transition-all">
+            {editingObsId === obs.id ? (
+              <div className="flex flex-col gap-2">
+                <textarea
+                  autoFocus
+                  value={editingObsText || ''}
+                  onChange={(e) => onEditingObsTextChange?.(e.target.value.toUpperCase())}
+                  className="bg-[var(--bg-app)] border border-primary/30 rounded-lg p-2 text-xs font-bold text-[var(--text-main)] focus:ring-1 focus:ring-primary outline-none"
+                />
+                <div className="flex justify-end gap-2">
+                  <button type="button" onClick={onCancelEditing} className="text-[10px] font-black text-slate-500">CANCELAR</button>
+                  <button type="button" onClick={onSaveEditing} className="text-[10px] font-black text-primary">SALVAR</button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex justify-between items-start gap-3">
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 opacity-60">
+                    <span className="material-symbols-outlined text-[10px]">schedule</span>
+                    <span className="text-[9px] font-black tracking-widest text-primary uppercase">{obs.date}</span>
+                  </div>
+                  <p className="text-sm font-bold text-[var(--text-main)] uppercase tracking-tight leading-snug">{obs.text}</p>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  {onStartEditing && (
+                    <button type="button" onClick={() => onStartEditing(obs)} className="size-8 flex items-center justify-center text-slate-400 hover:text-primary transition-colors">
+                      <span className="material-symbols-outlined text-lg">edit</span>
+                    </button>
+                  )}
+                  <button type="button" onClick={() => onRemoveObservation(obs.id)} className="size-8 flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                    <span className="material-symbols-outlined text-lg">delete</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+        <div className="flex gap-2 pt-2">
+          <input
+            type="text"
+            value={newObservation}
+            onChange={(e) => onNewObservationChange(e.target.value.toUpperCase())}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                onAddObservation();
+              }
+            }}
+            className="flex-1 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary/50 uppercase font-bold text-sm"
+            placeholder="Nova observação..."
+          />
+          <button type="button" onClick={onAddObservation} className="flex items-center justify-center bg-primary text-black size-12 rounded-xl font-bold hover:brightness-110 shadow-lg shadow-primary/20 active:scale-95 transition-all">
+            <span className="material-symbols-outlined">add</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
