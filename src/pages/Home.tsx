@@ -100,10 +100,6 @@ const Home = () => {
                 <div className="bg-[#6DF016]/10 size-12 rounded-2xl flex items-center justify-center">
                   <span className="material-symbols-outlined text-[#6DF016] text-2xl font-bold fill-1">database</span>
                 </div>
-                <div className="flex items-center gap-1 text-[#10B981] font-black italic">
-                  <span className="material-symbols-outlined text-[14px]">trending_up</span>
-                  <span className="text-[12px]">5.2%</span>
-                </div>
               </div>
               <div className="mt-4">
                 <p className="text-[14px] font-medium text-slate-400 dark:text-slate-500 mb-1">Total Salvos</p>
@@ -118,10 +114,6 @@ const Home = () => {
               <div className="flex items-center justify-between mb-2">
                 <div className="bg-[#6DF016]/10 size-12 rounded-2xl flex items-center justify-center">
                   <span className="material-symbols-outlined text-[#6DF016] text-2xl font-bold fill-1">add_circle</span>
-                </div>
-                <div className="flex items-center gap-1 text-[#10B981] font-black italic">
-                  <span className="material-symbols-outlined text-[14px]">trending_up</span>
-                  <span className="text-[12px]">2.4%</span>
                 </div>
               </div>
               <div className="mt-4">

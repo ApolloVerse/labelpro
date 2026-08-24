@@ -2,33 +2,15 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, LabelList } from 'recharts';
-import type { Observation } from '../types';
 import { useProducts } from '../hooks/useProducts';
 
 const Analyzer = () => {
   const { products, isLoading, isDeveloper } = useProducts();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [obsSearchTerm, setObsSearchTerm] = useState('');
   const [rankingMode, setRankingMode] = useState<'top' | 'bottom'>('top');
 
-  // 1. Matched Observations (Knowledge Base)
-  const matchedObservations = useMemo(() => {
-    if (!obsSearchTerm.trim()) return [];
-    
-    const term = obsSearchTerm.toLowerCase();
-    const results: { productName: string, obs: Observation }[] = [];
-    
-    products.forEach(p => {
-       (p.observations || []).forEach(o => {
-          if (o.text?.toLowerCase().includes(term)) {
-             results.push({ productName: p.name || 'SEM NOME', obs: o });
-          }
-       });
-    });
-    
-    return results.sort((a,b) => b.obs.timestamp - a.obs.timestamp).slice(0, 20);
-  }, [products, obsSearchTerm]);
+
 
   // Helper to parse speed string to number
   const parseSpeed = (speedStr: string): number => {
@@ -46,7 +28,7 @@ const Analyzer = () => {
       count: number, 
       maxSpeed: number, 
       minSpeed: number,
-      history: { date: string, speed: number, timestamp: number, obs: Observation[] }[]
+      history: { date: string, speed: number, timestamp: number, obs: { id: string, text: string, timestamp: number, date: string }[] }[]
     }> = {};
 
     products.forEach(p => {
@@ -146,57 +128,12 @@ const Analyzer = () => {
                 />
             </div>
 
-            {isDeveloper && (
-                <div className="flex bg-primary p-1 rounded-2xl border border-white/10 shadow-lg group focus-within:ring-2 focus-within:ring-white/20 transition-all mt-4">
-                    <div className="flex items-center pl-3 pr-2 text-black">
-                        <span className="material-symbols-outlined text-xl">menu_book</span>
-                    </div>
-                    <input 
-                        type="text" 
-                        placeholder="BIBLIOTECA DE FALHAS (Digite o problema)..."
-                        className="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2 text-black placeholder:text-black/60 font-black uppercase"
-                        value={obsSearchTerm}
-                        onChange={(e) => setObsSearchTerm(e.target.value)}
-                    />
-                </div>
-            )}
         </div>
       </header>
 
       <main className="space-y-8">
         
-        {/* Knowledge Base Results */}
-        {isDeveloper && matchedObservations.length > 0 && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="card-premium p-6 border-2 border-primary/20 bg-primary/5 shadow-2xl shadow-primary/10"
-          >
-             <h3 className="text-sm font-black text-primary uppercase tracking-tight flex items-center gap-2 mb-6">
-                <span className="material-symbols-outlined">menu_book</span>
-                BIBLIOTECA DE FALHAS E SOLUÇÕES ({matchedObservations.length})
-            </h3>
-            <div className="space-y-4">
-               {matchedObservations.map((item, idx) => (
-                 <motion.div 
-                    initial={{ opacity: 0, x: -10 }} 
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    key={`${item.productName}-${idx}`} 
-                    className="p-4 bg-[var(--card-bg)] rounded-2xl border border-primary/10"
-                 >
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="text-[8px] font-black px-2 py-0.5 bg-primary text-black rounded uppercase tracking-widest">{item.productName}</span>
-                        <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">{item.obs.date || 'DATA S/D'}</span>
-                    </div>
-                    <p className="text-sm font-bold text-[var(--text-main)] uppercase leading-snug tracking-tight">
-                        {item.obs.text}
-                    </p>
-                 </motion.div>
-               ))}
-            </div>
-          </motion.div>
-        )}
+
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="card-premium p-6">
             <h3 className="text-xs font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2 mb-6">
@@ -323,7 +260,7 @@ const Analyzer = () => {
                 <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
             </div>
             <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.6</p>
-            <p className="text-[8px] font-black text-primary/40 uppercase tracking-[0.2em] mt-1">@corebuild</p>
+
         </div>
 
       </main>

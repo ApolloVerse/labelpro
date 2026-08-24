@@ -18,7 +18,43 @@ export function useProductForm(initial?: Partial<Product>) {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value.toUpperCase() }));
+    const upperValue = value.toUpperCase();
+    
+    setFormData(prev => {
+      const newData = { ...prev, [name]: upperValue };
+      
+      if (name === 'perimeter') {
+        const perim = parseFloat(upperValue.replace(',', '.'));
+        if (!isNaN(perim)) {
+          if (perim > 730) {
+            newData.nominalSpeed = '250';
+          } else if (perim < 700) {
+            newData.nominalSpeed = '170';
+          }
+        }
+      }
+
+      if (name === 'speed') {
+        const currentSpeedVal = parseFloat(upperValue.replace(',', '.'));
+        const currentMaxSpeedVal = parseFloat((prev.maxSpeed || '0').replace(',', '.'));
+        
+        if (!isNaN(currentSpeedVal)) {
+          if (isNaN(currentMaxSpeedVal) || currentSpeedVal > currentMaxSpeedVal) {
+            newData.maxSpeed = upperValue;
+          }
+        }
+      }
+
+      if (name === 'paperType') {
+        if (upperValue === 'METALIZADO') {
+          newData.alignment = 'FECHADO';
+        } else if (upperValue === 'COUCHÊ') {
+          newData.alignment = 'ABERTO';
+        }
+      }
+      
+      return newData;
+    });
   };
 
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {

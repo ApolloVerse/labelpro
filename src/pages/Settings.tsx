@@ -358,7 +358,7 @@ const Settings = () => {
             </span>
           </div>
           <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.6 • 2026</p>
-          <p className="text-[8px] font-black text-primary/40 uppercase tracking-[0.2em] mt-1">@corebuild</p>
+
         </div>
       </main>
     </>

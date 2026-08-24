@@ -4,126 +4,260 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Observation } from "../types";
 import { useProducts } from "../hooks/useProducts";
 
+const CATEGORIES = [
+  { label: "DESBOBINADOR", icon: "rotate_right",   keywords: ["DESBOBINADOR", "BOBINA", "DESENROLADOR"] },
+  { label: "CHAGRIM",      icon: "texture",         keywords: ["CHAGRIM"] },
+  { label: "ALINHADOR",    icon: "align_horizontal_center", keywords: ["ALINHADOR", "ALINHAMENTO", "ANGULO", "ÂNGULO"] },
+  { label: "FACA",         icon: "content_cut",     keywords: ["FACA", "CORTE", "FACA ROTATIVA"] },
+  { label: "FOLHADEIRA",   icon: "layers",          keywords: ["FOLHADEIRA", "FOLHA", "DOBRANDO", "DOBRAMENTO"] },
+  { label: "ELEVADOR",     icon: "elevator",        keywords: ["ELEVADOR", "LEVANTAMENTO", "ROLO AUXILIAR"] },
+  { label: "VELOCIDADE",   icon: "speed",           keywords: ["VELOCIDADE", "RODANDO", "DEVAGAR", "RAPIDO"] },
+  { label: "PAPEL",        icon: "description",     keywords: ["PAPEL", "FOLHA", "RUGAS", "ENROSCAMENTO"] },
+];
+
 const FaultLibrary = () => {
-  const { products, isLoading } = useProducts();
+  const { products, isLoading, isDeveloper, loginAsDeveloper } = useProducts();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+  
+  const [passInput, setPassInput] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    setLoginError(false);
+    const success = await loginAsDeveloper(passInput);
+    if (!success) {
+      setLoginError(true);
+      setTimeout(() => setLoginError(false), 3000);
+    }
+    setIsLoggingIn(false);
+  };
+
+  // Build the effective search keywords combining category + typed term
+  const effectiveTerms = useMemo(() => {
+    const terms: string[] = [];
+    if (activeCategory) {
+      const cat = CATEGORIES.find(c => c.label === activeCategory);
+      if (cat) cat.keywords.forEach(k => terms.push(k.toLowerCase()));
+    }
+    if (searchTerm.trim()) {
+      terms.push(searchTerm.trim().toLowerCase());
+    }
+    return terms;
+  }, [activeCategory, searchTerm]);
 
   const matchedObservations = useMemo(() => {
-    if (!searchTerm.trim()) return [];
-    const term = searchTerm.toLowerCase();
-    const results: { productName: string; productId: string; obs: Observation }[] = [];
+    if (effectiveTerms.length === 0) return [];
+    const results: { productName: string; productId: string; obs: Observation; matchedTerms: string[] }[] = [];
+
     products.forEach(p => {
       (p.observations || []).forEach(o => {
-        if (o.text?.toLowerCase().includes(term)) {
-          results.push({ productName: p.name || "SEM NOME", productId: p.id, obs: o });
+        const text = o.text?.toLowerCase() || "";
+        const matched = effectiveTerms.filter(t => text.includes(t));
+        if (matched.length > 0) {
+          results.push({ productName: p.name || "SEM NOME", productId: p.id, obs: o, matchedTerms: matched });
         }
       });
     });
-    return results.sort((a, b) => b.obs.timestamp - a.obs.timestamp);
-  }, [products, searchTerm]);
+
+    // Sort by relevance (number of matches) then by timestamp
+    return results
+      .sort((a, b) => b.matchedTerms.length - a.matchedTerms.length || b.obs.timestamp - a.obs.timestamp);
+  }, [products, effectiveTerms]);
+
+  const handleCategoryClick = (label: string) => {
+    if (activeCategory === label) {
+      setActiveCategory(null);
+    } else {
+      setActiveCategory(label);
+    }
+    setHasSearched(true);
+  };
+
+  const handleSearch = () => setHasSearched(true);
+  const handleClear = () => { setSearchTerm(""); setActiveCategory(null); setHasSearched(false); };
+
+  const isSearching = hasSearched || activeCategory !== null || searchTerm.trim().length > 0;
 
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-20 min-h-screen gap-4">
-        <span className="material-symbols-outlined animate-spin text-primary text-6xl">menu_book</span>
-        <p className="font-black text-slate-500 uppercase tracking-widest animate-pulse">Carregando Biblioteca...</p>
+        <span className="material-symbols-outlined text-primary text-6xl" style={{ animation: "spin 1s linear infinite" }}>menu_book</span>
+        <p className="font-black text-slate-500 uppercase tracking-widest">Carregando Biblioteca...</p>
+      </div>
+    );
+  }
+
+  if (!isDeveloper) {
+    return (
+      <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4 flex flex-col items-center justify-center min-h-[80vh]">
+        <motion.div 
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="w-full max-w-xs bg-[var(--card-bg)] rounded-[32px] p-8 shadow-2xl border border-[var(--card-border)] flex flex-col items-center gap-6 text-center"
+        >
+          <div className="bg-red-500/10 size-16 rounded-3xl flex items-center justify-center text-red-500">
+            <span className="material-symbols-outlined text-4xl font-bold">lock</span>
+          </div>
+          <div>
+            <h2 className="text-xl font-black text-[var(--text-main)] uppercase tracking-tight">Acesso Restrito</h2>
+            <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">Insira a senha de administrador para acessar as falhas</p>
+          </div>
+          
+          <form onSubmit={handleLogin} className="w-full space-y-4">
+            <input 
+              autoFocus
+              type="password"
+              value={passInput}
+              onChange={(e) => setPassInput(e.target.value)}
+              placeholder="SENHA ADMINISTRADOR"
+              className={`w-full bg-[var(--bg-app)] border ${loginError ? 'border-red-500/50' : 'border-[var(--card-border)]'} rounded-2xl p-4 text-center font-black text-[var(--text-main)] focus:ring-2 ring-primary/30 outline-none uppercase tracking-widest text-sm transition-colors`}
+            />
+            {loginError && <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">Senha Incorreta</p>}
+            
+            <div className="flex flex-col gap-2">
+                <button 
+                    type="submit"
+                    disabled={isLoggingIn || !passInput}
+                    className="w-full bg-primary text-black h-12 rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+                >
+                    {isLoggingIn ? 'VERIFICANDO...' : 'DESBLOQUEAR'}
+                </button>
+                <button 
+                    type="button"
+                    onClick={() => navigate("/")}
+                    className="w-full text-slate-400 font-black uppercase tracking-widest text-[10px] h-10 hover:text-slate-600 transition-colors mt-2"
+                >
+                    VOLTAR AO INÍCIO
+                </button>
+            </div>
+          </form>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4 selection:bg-primary/30">
-      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-6">
-        <div className="flex items-center justify-between mb-5">
+    <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-4">
+        <div className="flex items-center justify-between mb-4">
           <button onClick={() => navigate("/")} className="size-11 flex items-center justify-center rounded-2xl bg-[var(--card-bg)] shadow-premium border border-[var(--card-border)] active:scale-95 transition-all">
             <span className="material-symbols-outlined text-[var(--text-main)]">arrow_back</span>
           </button>
           <div className="flex flex-col items-center">
-            <h1 className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-slate-500 leading-none">APOLLO INTELLIGENCE</h1>
-            <h2 className="text-xl font-black text-[var(--text-main)] mt-1">Biblioteca de Falhas</h2>
+            <p className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 leading-none">APOLLO INTELLIGENCE</p>
+            <h1 className="text-xl font-black text-[var(--text-main)] mt-0.5">Biblioteca de Falhas</h1>
           </div>
           <div className="size-11 bg-primary/20 rounded-2xl flex items-center justify-center">
-            <span className="material-symbols-outlined text-primary font-bold">menu_book</span>
+            <span className="material-symbols-outlined text-primary">menu_book</span>
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl overflow-hidden shadow-inner focus-within:border-primary/50 transition-all">
-            <div className="flex items-center pl-4 pr-2 text-primary">
+        {/* Search bar */}
+        <div className="flex gap-2">
+          <div className="flex flex-1 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl overflow-hidden focus-within:border-primary/50 transition-all">
+            <div className="flex items-center pl-3 pr-2 text-primary">
               <span className="material-symbols-outlined text-xl">search</span>
             </div>
             <input
               type="text"
-              placeholder="Descreva o problema..."
-              className="flex-1 bg-transparent border-none focus:ring-0 text-sm py-3.5 text-[var(--text-main)] placeholder:text-slate-400 font-bold uppercase"
+              placeholder="Busca livre..."
+              className="flex-1 bg-transparent border-none focus:ring-0 text-sm py-3 text-[var(--text-main)] placeholder:text-slate-400 font-bold uppercase"
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value.toUpperCase()); setHasSearched(false); }}
-              onKeyDown={(e) => { if (e.key === "Enter") setHasSearched(true); }}
+              onKeyDown={(e) => { if (e.key === "Enter") handleSearch(); }}
             />
-            {searchTerm && (
-              <button onClick={() => { setSearchTerm(""); setHasSearched(false); }} className="pr-3 text-slate-400 hover:text-primary transition-colors">
+            {(searchTerm || activeCategory) && (
+              <button onClick={handleClear} className="pr-3 text-slate-400 hover:text-primary transition-colors">
                 <span className="material-symbols-outlined text-lg">close</span>
               </button>
             )}
           </div>
           <button
-            onClick={() => setHasSearched(true)}
-            disabled={!searchTerm.trim()}
-            className="w-full h-12 bg-primary text-black font-black uppercase tracking-widest text-sm rounded-2xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            onClick={handleSearch}
+            disabled={!searchTerm.trim() && !activeCategory}
+            className="h-12 px-4 bg-primary text-black font-black rounded-2xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
           >
             <span className="material-symbols-outlined text-lg">troubleshoot</span>
-            BUSCAR SOLUCOES
           </button>
+        </div>
+
+        {/* Category pills */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat.label}
+              onClick={() => handleCategoryClick(cat.label)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
+                activeCategory === cat.label
+                  ? "bg-primary text-black border-primary shadow-lg shadow-primary/20"
+                  : "bg-[var(--card-bg)] border-[var(--card-border)] text-slate-400 hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              <span className="material-symbols-outlined text-sm">{cat.icon}</span>
+              {cat.label}
+            </button>
+          ))}
         </div>
       </header>
 
-      <main className="space-y-6">
-        {!hasSearched && !searchTerm && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-            <div className="size-24 bg-primary/10 rounded-3xl flex items-center justify-center mb-2">
+      <main className="space-y-4">
+        {/* Empty state */}
+        {!isSearching && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center py-16 gap-4 text-center">
+            <div className="size-24 bg-primary/10 rounded-3xl flex items-center justify-center">
               <span className="material-symbols-outlined text-primary text-5xl">menu_book</span>
             </div>
-            <h3 className="text-lg font-black text-[var(--text-main)] uppercase tracking-tight">Base de Conhecimento</h3>
-            <p className="text-xs font-bold text-slate-400 dark:text-slate-500 max-w-xs leading-relaxed uppercase tracking-widest">
-              Digite o problema que voce esta enfrentando e o sistema ira buscar solucoes registradas nas observacoes de todos os produtos
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-2 w-full max-w-xs">
-              {["VELOCIDADE", "CORTE", "PAPEL", "CHAGRIM"].map(tag => (
-                <button key={tag} onClick={() => { setSearchTerm(tag); setHasSearched(true); }} className="px-4 py-2.5 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl text-xs font-black text-slate-500 hover:border-primary/40 hover:text-primary transition-all">
-                  {tag}
-                </button>
-              ))}
-            </div>
+            <h2 className="text-lg font-black text-[var(--text-main)] uppercase">Base de Conhecimento</h2>
+
           </motion.div>
         )}
 
+        {/* Results */}
         <AnimatePresence>
-          {(hasSearched || searchTerm) && matchedObservations.length > 0 && (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xs font-black text-primary uppercase tracking-tight flex items-center gap-2">
+          {isSearching && matchedObservations.length > 0 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-xs font-black text-primary uppercase tracking-tight flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-sm">check_circle</span>
-                  {matchedObservations.length} SOLUCOES ENCONTRADAS
-                </h3>
-                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">"{searchTerm}"</span>
+                  {matchedObservations.length} SOLUCOES
+                </p>
+                <div className="flex items-center gap-1 flex-wrap justify-end">
+                  {activeCategory && (
+                    <span className="text-[9px] font-black px-2 py-0.5 bg-primary/20 text-primary rounded-md uppercase">{activeCategory}</span>
+                  )}
+                  {searchTerm && (
+                    <span className="text-[9px] font-black px-2 py-0.5 bg-[var(--card-bg)] text-slate-400 rounded-md uppercase border border-[var(--card-border)]">"{searchTerm}"</span>
+                  )}
+                </div>
               </div>
+
               <div className="space-y-3">
                 {matchedObservations.map((item, idx) => (
                   <motion.div
-                    initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: idx * 0.04 }}
                     key={`${item.productId}-${idx}`}
-                    className="p-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] hover:border-primary/30 transition-all shadow-premium"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.03 }}
+                    className="p-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] hover:border-primary/30 transition-all"
                   >
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center gap-2 mb-2.5">
                       <span className="size-6 bg-primary/15 rounded-lg flex items-center justify-center shrink-0">
                         <span className="text-[10px] font-black text-primary">#{idx + 1}</span>
                       </span>
-                      <span className="text-[9px] font-black px-2 py-0.5 bg-primary text-black rounded-lg uppercase tracking-widest truncate max-w-[140px]">{item.productName}</span>
-                      <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-auto shrink-0">{item.obs.date || "S/DATA"}</span>
+                      <span className="text-[9px] font-black px-2 py-0.5 bg-primary text-black rounded-lg uppercase tracking-widest truncate max-w-[130px]">{item.productName}</span>
+                      {item.matchedTerms.length > 1 && (
+                        <span className="text-[8px] font-black px-1.5 py-0.5 bg-primary/20 text-primary rounded uppercase">{item.matchedTerms.length} MATCHES</span>
+                      )}
+                      <span className="text-[8px] font-bold text-slate-400 ml-auto shrink-0">{item.obs.date || "S/DATA"}</span>
                     </div>
-                    <p className="text-sm font-bold text-[var(--text-main)] uppercase leading-snug tracking-tight">{item.obs.text}</p>
+                    <p className="text-sm font-bold text-[var(--text-main)] uppercase leading-snug">{item.obs.text}</p>
                   </motion.div>
                 ))}
               </div>
@@ -131,14 +265,15 @@ const FaultLibrary = () => {
           )}
         </AnimatePresence>
 
-        {(hasSearched || searchTerm) && matchedObservations.length === 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center justify-center py-16 gap-4 text-center">
+        {/* No results */}
+        {isSearching && matchedObservations.length === 0 && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center py-16 gap-4 text-center">
             <div className="size-20 bg-slate-100 dark:bg-white/5 rounded-3xl flex items-center justify-center">
               <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-4xl">search_off</span>
             </div>
-            <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight">Nenhuma solucao encontrada</h3>
+            <h3 className="text-sm font-black text-[var(--text-main)] uppercase">Nenhuma solucao encontrada</h3>
             <p className="text-[10px] font-bold text-slate-400 max-w-xs leading-relaxed uppercase tracking-widest">
-              Nenhuma observacao contem o termo pesquisado. Tente palavras diferentes.
+              Nenhuma observacao encontrada para os filtros aplicados. Tente outros termos ou categorias.
             </p>
           </motion.div>
         )}

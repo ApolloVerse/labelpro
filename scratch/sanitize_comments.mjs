@@ -1,0 +1,86 @@
+const url = "https://dnmlpmwjvbnpgrxwimvp.supabase.co/rest/v1/products?select=id,name,observations";
+const key = "sb_publishable_C32nMmu0OZdzKfSJo384UQ_UFJpfsoN";
+
+const replacements = [
+  {
+    find: "FACA RASGANDO O PAPEL ,BATEDOR RUIM EM9ILHAMENTO RUIM , OPERADOR CHORANDO RUIM DE MAIS",
+    replace: "FACA RASGANDO O PAPEL, BATEDOR PRECISANDO DE AJUSTES, EMPILHAMENTO PRECISANDO DE AJUSTES. SITUAÇÃO COMPLEXA."
+  },
+  {
+    find: "DEPOIS DO PCM MAQUINA RUIM",
+    replace: "DEPOIS DO PCM MÁQUINA APRESENTOU INSTABILIDADE"
+  },
+  {
+    find: "ANTES 255 DEPOIS 235 CABAÇO TROCOU A FACA ",
+    replace: "ANTES 255 DEPOIS 235 TROCA DE FACA REALIZADA"
+  },
+  {
+    find: "PASSEI MUITA RAIVA HJ CARA NAO CHAMA QUANDO TA RUIM A MAQUINA AI FICOU UM TOCO QUE ELE TIROU DA MAQUINA E TIVE QUW RODAR DEPOIS EM OUTRA BOBINA",
+    replace: "MÁQUINA APRESENTOU INSTABILIDADE E FOI NECESSÁRIO RODAR DEPOIS EM OUTRA BOBINA"
+  },
+  {
+    find: "MATERIAL NÃO PERFORMOU COM LUIS , A TARDE AJUSTEI ANGULO GUIAS ,FACA , AJUSTEI A CHAPA DA FACA QUE ESTAVA TORTA POVO BURRO DEIXOU TORTA , DEPOIS QUE EU COLOQUEI A CHAPA NO LUGAR VOLTOU A RODAR BEM , POSSIVELMENTE FOI DEIXADA TORTA DEPOIS DO PCM QUE O OPERADOR TROCOU A FACA ",
+    replace: "MATERIAL NÃO PERFORMOU COM LUIS , A TARDE AJUSTEI ANGULO GUIAS ,FACA , AJUSTEI A CHAPA DA FACA QUE ESTAVA TORTA, DEPOIS QUE EU COLOQUEI A CHAPA NO LUGAR VOLTOU A RODAR BEM , POSSIVELMENTE FOI DEIXADA TORTA DEPOIS DO PCM QUE O OPERADOR TROCOU A FACA "
+  },
+  {
+    find: "DEPOIS DO PCM QUE TROCOU O ROLO DE BORRACHA E DEU ERRADO DE NOVO POVO BURRO ",
+    replace: "DEPOIS DO PCM QUE TROCOU O ROLO DE BORRACHA E NÃO FUNCIONOU COMO ESPERADO"
+  },
+  {
+    find: "MAQUINA RUIM DE MANHA DE NOVO ENROSCAMENTOS SEGUIDOS E NÃO BATEU O GLY,  A TARDE FEITO AJUSTE DO ÂNGULO DO MESMO GEITO DO ORIGINAL PRA NÃO DOBRAR AS FOLHAS PARAFUSO QUASE NO CENTRO CIMA E ROLO AUXILIAR UM POUCO BAIXO , FREIO E ROLDANAS TAMBÉM FOI AJUSTADO ,MAIS O PRINCIPAL MESMO A FACA BATENDO MUITO FOI FEITO O AJUSTE DA FACA E VUALA 250 DE NOVO OU PESSOAL E MUITO BURRO OU NOS SOMOS BONS DEMAIS ",
+    replace: "MÁQUINA INSTÁVEL DE MANHA COM ENROSCAMENTOS SEGUIDOS E NÃO BATEU O GLY, A TARDE FEITO AJUSTE DO ÂNGULO DO MESMO GEITO DO ORIGINAL PRA NÃO DOBRAR AS FOLHAS PARAFUSO QUASE NO CENTRO CIMA E ROLO AUXILIAR UM POUCO BAIXO , FREIO E ROLDANAS TAMBÉM FOI AJUSTADO ,MAIS O PRINCIPAL MESMO A FACA BATENDO MUITO FOI FEITO O AJUSTE DA FACA E VUALA 250 DE NOVO, AJUSTES BEM SUCEDIDOS"
+  },
+  {
+    find: "VOLTA DO PCM E TROCA DE FACA HOJE DIA 27.08.25 OPERADOR TROCOU A FACA RUIM TIVE QUE TROCAR NOVAMENTE, FACA FICOU BOA , PROBLEMA QUE SÓ CONSEGUI PUXAR A MÁQUINA A 80 PORQUE DAVA FALHA DE REGISTRO NÃO DAVA PRA PUXAR NEM A 100 NEM A 150 PUXA A 80 E SOBE AOS POUCOS AÍ VAI",
+    replace: "VOLTA DO PCM E TROCA DE FACA HOJE DIA 27.08.25 OPERADOR TROCOU A FACA, TIVE QUE TROCAR NOVAMENTE, FACA FICOU BOA , PROBLEMA QUE SÓ CONSEGUI PUXAR A MÁQUINA A 80 PORQUE DAVA FALHA DE REGISTRO NÃO DAVA PRA PUXAR NEM A 100 NEM A 150 PUXA A 80 E SOBE AOS POUCOS AÍ VAI"
+  },
+  {
+    find: "GERALMENTE RODA 248 MAIS HOJE RODEI 246, ANGULO PARAFUSO MEIO DIAGONAL PRA FRENTE MAIS ALTO O DA FRENTE QUE O DE TRAS POREM NAO NO MEIO DIAGONAL, FREIO E 27 O MAXIMO QUE DEIXAMOS ,O POVO E TAO BURRO QUE NAI SABE CONFIGURAR O F1 NO DESBOBINADOR",
+    replace: "GERALMENTE RODA 248 MAIS HOJE RODEI 246, ANGULO PARAFUSO MEIO DIAGONAL PRA FRENTE MAIS ALTO O DA FRENTE QUE O DE TRAS POREM NAO NO MEIO DIAGONAL, FREIO E 27 O MAXIMO QUE DEIXAMOS, FOI NECESSÁRIO CONFIGURAR O F1 NO DESBOBINADOR"
+  }
+];
+
+fetch(url, {
+  headers: {
+    "apikey": key,
+    "Authorization": `Bearer ${key}`
+  }
+}).then(res => res.json()).then(async data => {
+  let updatedCount = 0;
+  for (const p of data) {
+    if (!p.observations || p.observations.length === 0) continue;
+    let modified = false;
+    const newObs = p.observations.map(o => {
+      if (o.text) {
+        let newText = o.text;
+        for (const rep of replacements) {
+          if (newText === rep.find || newText.includes(rep.find)) {
+            newText = newText.replace(rep.find, rep.replace);
+          }
+        }
+        if (newText !== o.text) {
+          modified = true;
+          return { ...o, text: newText };
+        }
+      }
+      return o;
+    });
+
+    if (modified) {
+      updatedCount++;
+      const patchUrl = `https://dnmlpmwjvbnpgrxwimvp.supabase.co/rest/v1/products?id=eq.${p.id}`;
+      await fetch(patchUrl, {
+        method: 'PATCH',
+        headers: {
+          "apikey": key,
+          "Authorization": `Bearer ${key}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ observations: newObs })
+      });
+      console.log(`Updated product: ${p.name}`);
+    }
+  }
+  console.log(`Total products updated: ${updatedCount}`);
+});
