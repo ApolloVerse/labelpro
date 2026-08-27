@@ -170,55 +170,58 @@ const Analyzer = () => {
                 GRÁFICO DE PERFORMANCE (TODOS)
             </h3>
             
-            <div style={{ height: `${Math.max(500, (analysisData?.ranking.length || 0) * 35)}px` }} className="w-full mt-4">
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart 
-                        data={analysisData?.ranking} 
-                        layout="vertical" 
-                        margin={{ top: 0, right: 40, left: 10, bottom: 0 }}
-                    >
-                        <XAxis type="number" hide domain={[0, 250]} />
-                        <YAxis 
-                            dataKey="name" 
-                            type="category" 
-                            width={120} 
-                            tick={{ fontSize: 8, fontWeight: 900, fill: 'currentColor', opacity: 0.7 }} 
-                            axisLine={false} 
-                            tickLine={false} 
-                        />
-                        <Tooltip 
-                            cursor={{ fill: 'rgba(109, 240, 22, 0.05)' }} 
-                            contentStyle={{ 
-                                borderRadius: '16px', 
-                                border: 'none', 
-                                backgroundColor: 'var(--card-bg)', 
-                                color: 'var(--text-main)',
-                                fontSize: '12px',
-                                fontWeight: '900',
-                                boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'
-                            }} 
-                            labelStyle={{ color: '#6DF016' }}
-                        />
-                        <Bar 
-                            dataKey="avgSpeed" 
-                            radius={[0, 4, 4, 0]} 
-                            barSize={12}
+            <div className="w-full overflow-x-auto pb-4 custom-scrollbar">
+                <div style={{ width: `${Math.max(600, (analysisData?.ranking.length || 0) * 45)}px`, height: '300px' }} className="mt-4">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart 
+                            data={analysisData?.ranking} 
+                            margin={{ top: 20, right: 0, left: 0, bottom: 40 }}
                         >
-                            <LabelList 
-                                dataKey="avgSpeed" 
-                                position="right" 
-                                style={{ fill: 'currentColor', fontSize: '10px', fontWeight: '900', opacity: 0.9 }}
-                                offset={10}
+                            <XAxis 
+                                dataKey="name" 
+                                type="category" 
+                                tick={{ fontSize: 8, fontWeight: 900, fill: 'currentColor', opacity: 0.7 }} 
+                                axisLine={false} 
+                                tickLine={false}
+                                angle={-45}
+                                textAnchor="end"
+                                interval={0}
                             />
-                            {analysisData?.ranking.map((_entry, index) => (
-                                <Cell 
-                                    key={`cell-${index}`} 
-                                    fill={rankingMode === 'top' ? '#86EFAC' : '#EF4444'} 
+                            <YAxis type="number" hide domain={[0, 250]} />
+                            <Tooltip 
+                                cursor={{ fill: 'rgba(109, 240, 22, 0.05)' }} 
+                                contentStyle={{ 
+                                    borderRadius: '16px', 
+                                    border: 'none', 
+                                    backgroundColor: 'var(--card-bg)', 
+                                    color: 'var(--text-main)',
+                                    fontSize: '12px',
+                                    fontWeight: '900',
+                                    boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'
+                                }} 
+                                labelStyle={{ color: '#6DF016' }}
+                            />
+                            <Bar 
+                                dataKey="avgSpeed" 
+                                radius={[4, 4, 0, 0]} 
+                                barSize={16}
+                            >
+                                <LabelList 
+                                    dataKey="avgSpeed" 
+                                    position="top" 
+                                    style={{ fill: 'currentColor', fontSize: '10px', fontWeight: '900', opacity: 0.9 }}
+                                    offset={8}
                                 />
-                            ))}
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
+                                {analysisData?.ranking.map((_entry, index) => (
+                                    <Cell 
+                                        key={`cell-${index}`} 
+                                        fill={rankingMode === 'top' ? '#86EFAC' : '#EF4444'} 
+                                    />
+                                ))}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
             </div>
             
             <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-4 text-center">Velocidade Média em metros/minuto</p>
@@ -338,7 +341,7 @@ const Analyzer = () => {
                 <div className="size-1.5 bg-primary rounded-full animate-pulse" />
                 <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
             </div>
-            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.10</p>
+            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.11</p>
 
         </div>
 
