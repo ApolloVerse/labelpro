@@ -69,8 +69,37 @@ const Analyzer = () => {
       }))
       .sort((a, b) => rankingMode === 'top' ? b.avgSpeed - a.avgSpeed : a.avgSpeed - b.avgSpeed);
 
+    // 2. Análise de Perímetro vs Velocidade Permitida
+    const limitAnalysis = products
+      .filter(p => p.perimeter && (p.maxSpeed || p.speed))
+      .map(p => {
+        const perim = parseFloat(p.perimeter!.replace(',', '.'));
+        const speed = parseSpeed(p.maxSpeed || p.speed || '');
+        let limit = 0;
+        
+        if (!isNaN(perim)) {
+          if (perim < 700) limit = 170;
+          else if (perim <= 730) limit = 220;
+          else limit = 250;
+        }
+
+        const isOverLimit = limit > 0 && speed > limit;
+
+        return {
+          id: p.id,
+          name: p.name,
+          perimeter: perim,
+          speed,
+          limit,
+          isOverLimit
+        };
+      })
+      .filter(item => !isNaN(item.perimeter) && item.limit > 0)
+      .sort((a, b) => (b.isOverLimit === a.isOverLimit ? b.speed - a.speed : b.isOverLimit ? 1 : -1)); // Sort by over limit first, then speed
+
     return { 
-      ranking, 
+      ranking,
+      limitAnalysis,
       globalStats: {
         avg: products.length > 0 ? Math.round(products.reduce((acc, p) => acc + parseSpeed(p.maxSpeed || p.speed || ''), 0) / products.length) : 0,
         total: products.length
@@ -250,6 +279,56 @@ const Analyzer = () => {
                 )}
               </motion.div>
             ))}
+           </div>
+        </div>
+
+        {/* Análise de Limite de Velocidade por Perímetro */}
+        <div className="card-premium overflow-hidden">
+           <div className="p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)]">
+              <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary">speed</span>
+                Auditoria de Velocidade vs Perímetro
+              </h3>
+              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-2">
+                Regras: &lt; 700 (Até 170) | 700 a 730 (Até 220) | &gt; 730 (Até 250)
+              </p>
+           </div>
+           
+           <div className="divide-y divide-[var(--card-border)]">
+              {analysisData?.limitAnalysis.map((item, i) => (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: i * 0.05 }}
+                  key={item.id}
+                  className={`p-5 transition-colors cursor-default ${item.isOverLimit ? 'bg-red-500/5 hover:bg-red-500/10' : 'hover:bg-primary/5'}`}
+                >
+                  <div className="flex justify-between items-center">
+                    <div className="flex flex-col min-w-0 flex-1">
+                      <p className="font-black text-[14px] uppercase text-[var(--text-main)] truncate tracking-tight">{item.name}</p>
+                      <div className="flex items-center gap-3 mt-1">
+                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Perímetro: <span className="text-[var(--text-main)]">{item.perimeter}</span></span>
+                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Limite: <span className="text-[var(--text-main)]">{item.limit}</span></span>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-end ml-4">
+                      <div className={`text-xl font-black tabular-nums flex items-center gap-1 ${item.isOverLimit ? 'text-red-500' : 'text-primary'}`}>
+                        {item.speed}
+                        {item.isOverLimit && <span className="material-symbols-outlined text-sm">warning</span>}
+                      </div>
+                      <span className={`text-[8px] font-black uppercase tracking-widest mt-0.5 ${item.isOverLimit ? 'text-red-500/70' : 'text-primary/70'}`}>
+                        {item.isOverLimit ? 'Acima do Limite' : 'Dentro do Limite'}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+              
+              {(!analysisData?.limitAnalysis || analysisData.limitAnalysis.length === 0) && (
+                <div className="p-8 text-center text-slate-400 dark:text-slate-500 font-bold text-xs uppercase tracking-widest">
+                  Nenhum dado com perímetro e velocidade para auditar
+                </div>
+              )}
            </div>
         </div>
 
