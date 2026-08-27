@@ -47,6 +47,10 @@
     overflow-x: hidden;
   }
 
+  input[type="text"], input[type="search"], textarea {
+    text-transform: uppercase;
+  }
+
   body {
     position: relative !important;
     top: 0 !important;
