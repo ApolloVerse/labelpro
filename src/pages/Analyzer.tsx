@@ -9,6 +9,8 @@ const Analyzer = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [rankingMode, setRankingMode] = useState<'top' | 'bottom'>('top');
+  const [isMetricsOpen, setIsMetricsOpen] = useState(false);
+  const [isAuditOpen, setIsAuditOpen] = useState(false);
 
 
 
@@ -229,12 +231,21 @@ const Analyzer = () => {
 
         {/* Detailed Ranking List */}
         <div className="card-premium overflow-hidden">
-           <div className="p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)] flex items-center justify-between">
+           <button 
+              onClick={() => setIsMetricsOpen(!isMetricsOpen)}
+              className="w-full p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)] flex items-center justify-between hover:bg-[var(--bg-app)] transition-colors text-left"
+           >
               <div>
-                  <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight">Métricas por Produto</h3>
-                  <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-1">Comparativo de Médias</p>
+                  <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2">
+                    <span className={`material-symbols-outlined transition-transform duration-300 ${isMetricsOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                    Métricas por Produto
+                  </h3>
+                  <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-1 ml-8">Comparativo de Médias</p>
               </div>
-              <div className="flex bg-[var(--card-bg)] p-1 rounded-xl shadow-inner border border-[var(--card-border)]">
+              <div 
+                className="flex bg-[var(--card-bg)] p-1 rounded-xl shadow-inner border border-[var(--card-border)]"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <button 
                     onClick={() => setRankingMode('top')}
                     className={`text-[9px] font-black px-4 py-2 rounded-lg transition-all ${rankingMode === 'top' ? 'bg-primary text-black shadow-lg shadow-primary/20' : 'text-slate-500 dark:text-slate-400'}`}
@@ -248,9 +259,10 @@ const Analyzer = () => {
                     MAIS LENTOS
                 </button>
               </div>
-           </div>
+           </button>
 
-           <div className="divide-y divide-[var(--card-border)]">
+           {isMetricsOpen && (
+             <div className="divide-y divide-[var(--card-border)]">
             {analysisData?.ranking.map((p, i) => (
               <motion.div 
                 initial={{ opacity: 0 }} 
@@ -282,22 +294,28 @@ const Analyzer = () => {
                 )}
               </motion.div>
             ))}
-           </div>
+             </div>
+           )}
         </div>
 
         {/* Análise de Limite de Velocidade por Perímetro */}
         <div className="card-premium overflow-hidden">
-           <div className="p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)]">
+           <button 
+              onClick={() => setIsAuditOpen(!isAuditOpen)}
+              className="w-full p-6 bg-[var(--card-bg)] border-b border-[var(--card-border)] hover:bg-[var(--bg-app)] transition-colors text-left"
+           >
               <h3 className="text-sm font-black text-[var(--text-main)] uppercase tracking-tight flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary">speed</span>
+                <span className={`material-symbols-outlined transition-transform duration-300 ${isAuditOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                <span className="material-symbols-outlined text-primary ml-1">speed</span>
                 Auditoria de Velocidade vs Perímetro
               </h3>
-              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-2">
+              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mt-2 ml-10">
                 Regras: &lt; 700 (Até 170) | 700 a 730 (Até 220) | &gt; 730 (Até 250)
               </p>
-           </div>
+           </button>
            
-           <div className="divide-y divide-[var(--card-border)]">
+           {isAuditOpen && (
+             <div className="divide-y divide-[var(--card-border)]">
               {analysisData?.limitAnalysis.map((item, i) => (
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -332,7 +350,8 @@ const Analyzer = () => {
                   Nenhum dado com perímetro e velocidade para auditar
                 </div>
               )}
-           </div>
+             </div>
+           )}
         </div>
 
         {/* Sync Status Footer */}
@@ -341,7 +360,7 @@ const Analyzer = () => {
                 <div className="size-1.5 bg-primary rounded-full animate-pulse" />
                 <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
             </div>
-            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.11</p>
+            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.12</p>
 
         </div>
 
