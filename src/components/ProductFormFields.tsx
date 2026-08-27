@@ -116,26 +116,105 @@ export function ProductFormFields({
         </div>
       </div>
 
-      <div className="card-premium p-4 grid grid-cols-2 gap-4">
-        <div className="col-span-1">
-          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Perímetro</label>
-          <input readOnly={!isDeveloper} type="text" name="perimeter" value={formData.perimeter || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+      <div className="card-premium p-4 space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Perimetro</label>
+            <input readOnly={!isDeveloper} type="text" name="perimeter" value={formData.perimeter || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+          </div>
+          <div className="col-span-1">
+            <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Corte Atual</label>
+            <input readOnly={!isDeveloper} type="text" name="cut" value={formData.cut || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
+            
+            {formData.cutHistory && formData.cutHistory.length > 0 && (
+              <div className="mt-2">
+                <label className="block text-[9px] font-black text-primary/70 uppercase tracking-widest mb-1">Historico de Cortes</label>
+                <select disabled={!isDeveloper} value="" onChange={(e) => { if (e.target.value) onChange({ target: { name: 'cut', value: e.target.value } } as any); }} className="w-full bg-[var(--bg-app)] border border-primary/20 rounded-lg p-2 text-[var(--text-main)] focus:outline-none focus:border-primary text-xs">
+                  <option value="">Selecione um anterior...</option>
+                  {formData.cutHistory.map((c: any, i: number) => (
+                    <option key={i} value={c.value}>{c.value} ({c.date})</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
         </div>
-        <div className="col-span-1">
-          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Corte Atual</label>
-          <input readOnly={!isDeveloper} type="text" name="cut" value={formData.cut || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm" />
-          
-          {formData.cutHistory && formData.cutHistory.length > 0 && (
-            <div className="mt-2">
-              <label className="block text-[9px] font-black text-primary/70 uppercase tracking-widest mb-1">Histórico de Cortes</label>
-              <select disabled={!isDeveloper} value="" onChange={(e) => { if (e.target.value) onChange({ target: { name: 'cut', value: e.target.value } } as any); }} className="w-full bg-[var(--bg-app)] border border-primary/20 rounded-lg p-2 text-[var(--text-main)] focus:outline-none focus:border-primary text-xs">
-                <option value="">Selecione um anterior...</option>
-                {formData.cutHistory.map((c: any, i: number) => (
-                  <option key={i} value={c.value}>{c.value} ({c.date})</option>
-                ))}
-              </select>
-            </div>
-          )}
+
+        {/* ── Luz do Sensor de Corte ── */}
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[14px] text-primary">sensors</span>
+              Luz do Sensor de Corte
+            </span>
+          </label>
+          <div className="grid grid-cols-3 gap-2">
+            {/* BRANCA */}
+            <button
+              type="button"
+              disabled={!isDeveloper}
+              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'BRANCA' ? '' : 'BRANCA' } } as any)}
+              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-all active:scale-95 ${
+                formData.cutSensorLight === 'BRANCA'
+                  ? 'border-white bg-white/20 shadow-lg shadow-white/20'
+                  : 'border-white/20 bg-white/5 hover:border-white/40'
+              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
+            >
+              <div className={`size-5 rounded-full border-2 transition-all ${
+                formData.cutSensorLight === 'BRANCA'
+                  ? 'bg-white border-white shadow-[0_0_12px_4px_rgba(255,255,255,0.6)]'
+                  : 'bg-white/30 border-white/40'
+              }`} />
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-300 dark:text-slate-400">Branca</span>
+              {formData.cutSensorLight === 'BRANCA' && (
+                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-white">check_circle</span>
+              )}
+            </button>
+
+            {/* AZUL */}
+            <button
+              type="button"
+              disabled={!isDeveloper}
+              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'AZUL' ? '' : 'AZUL' } } as any)}
+              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-all active:scale-95 ${
+                formData.cutSensorLight === 'AZUL'
+                  ? 'border-blue-400 bg-blue-500/20 shadow-lg shadow-blue-400/20'
+                  : 'border-blue-400/20 bg-blue-500/5 hover:border-blue-400/40'
+              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
+            >
+              <div className={`size-5 rounded-full border-2 transition-all ${
+                formData.cutSensorLight === 'AZUL'
+                  ? 'bg-blue-400 border-blue-300 shadow-[0_0_12px_4px_rgba(96,165,250,0.7)]'
+                  : 'bg-blue-400/30 border-blue-400/40'
+              }`} />
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-300 dark:text-slate-400">Azul</span>
+              {formData.cutSensorLight === 'AZUL' && (
+                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-blue-400">check_circle</span>
+              )}
+            </button>
+
+            {/* VERMELHA */}
+            <button
+              type="button"
+              disabled={!isDeveloper}
+              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'VERMELHA' ? '' : 'VERMELHA' } } as any)}
+              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-all active:scale-95 ${
+                formData.cutSensorLight === 'VERMELHA'
+                  ? 'border-red-400 bg-red-500/20 shadow-lg shadow-red-400/20'
+                  : 'border-red-400/20 bg-red-500/5 hover:border-red-400/40'
+              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
+            >
+              <div className={`size-5 rounded-full border-2 transition-all ${
+                formData.cutSensorLight === 'VERMELHA'
+                  ? 'bg-red-400 border-red-300 shadow-[0_0_12px_4px_rgba(248,113,113,0.7)]'
+                  : 'bg-red-400/30 border-red-400/40'
+              }`} />
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-300 dark:text-slate-400">Vermelha</span>
+              {formData.cutSensorLight === 'VERMELHA' && (
+                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-red-400">check_circle</span>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </>

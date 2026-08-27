@@ -67,7 +67,8 @@ function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
     nominalSpeed: product.nominalSpeed,
     maxSpeed: product.maxSpeed,
     alignment: product.alignment,
-    cutHistory: product.cutHistory
+    cutHistory: product.cutHistory,
+    cutSensorLight: product.cutSensorLight
   };
   Object.keys(meta).forEach(key => (meta as any)[key] === undefined && delete (meta as any)[key]);
 
