@@ -10,13 +10,13 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'APOLLO - Gestão Industrial',
+        name: 'APOLLO',
         short_name: 'APOLLO',
         description: 'Gerenciamento de rótulos e produção Apollo',
-        theme_color: '#f29e0d',
-        background_color: '#221b10',
+        theme_color: '#081119',
+        background_color: '#081119',
         display: 'standalone',
         orientation: 'portrait',
         icons: [
