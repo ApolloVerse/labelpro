@@ -25,7 +25,7 @@ export interface Product {
   cut?: string; // Corte
   cutHistory?: CutHistoryItem[]; // Historico de cortes
   alignment?: string; // Alinhamento (Aberto/Fechado)
-  cutSensorLight?: string; // Luz do sensor de corte (BRANCA/AZUL/VERMELHA)
+  cutSensorLight?: string; // Luz do sensor de corte (BRANCA/AZUL/VERMELHA/VERDE)
   observations?: Observation[]; // Múltiplas observações com timestamp
   createdAt: number;
   updatedAt: number;
