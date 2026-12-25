@@ -49,10 +49,10 @@ const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Cálculo de produtos adicionados "recentemente" (ex: últimas 24h)
-  const newRegistriesCount = useMemo(() => {
+  // Cálculo de produtos adicionados ou atualizados nas últimas 24h
+  const updatedRegistriesCount = useMemo(() => {
     const oneDayAgo = now - 24 * 60 * 60 * 1000;
-    return products.filter(p => (p.createdAt || 0) > oneDayAgo).length;
+    return products.filter(p => Math.max(p.updatedAt || 0, p.createdAt || 0) > oneDayAgo).length;
   }, [products, now]);
 
   const getRelativeTime = (time: number) => {
@@ -111,17 +111,17 @@ const Home = () => {
               </div>
             </motion.div>
 
-            {/* Card 2 - Novo Registro */}
+            {/* Card 2 - Registros Atualizados */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card-premium p-6 flex flex-col justify-between min-h-[160px]">
               <div className="flex items-center justify-between mb-2">
                 <div className="bg-[#6DF016]/10 size-12 rounded-2xl flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[#6DF016] text-2xl font-bold fill-1">add_circle</span>
+                  <span className="material-symbols-outlined text-[#6DF016] text-2xl font-bold fill-1">update</span>
                 </div>
               </div>
               <div className="mt-4">
-                <p className="text-[14px] font-medium text-slate-400 dark:text-slate-500 mb-1">Novo Registro</p>
+                <p className="text-[14px] font-medium text-slate-400 dark:text-slate-500 mb-1">Registros Atualizados</p>
                 <p className="text-[36px] font-black text-[var(--text-main)] leading-none tabular-nums tracking-tighter">
-                    +{newRegistriesCount || '0'}
+                    {updatedRegistriesCount}
                 </p>
               </div>
             </motion.div>
