@@ -4,15 +4,46 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Observation } from "../types";
 import { useProducts } from "../hooks/useProducts";
 
+const normalizeText = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+const RELATED_GROUPS: string[][] = [
+  ["enroscamento", "enroscamentos", "enroscando", "enroscar", "enroscou", "enrosca"],
+  ["angulo", "angulos", "parafuso", "parafusos", "diagonal", "vertical", "horizontal"],
+  ["dobrando", "dobrar", "dobrada", "dobradas", "dobramento", "dobra"],
+  ["amassada", "amassadas", "amassando", "amassar"],
+  ["correia", "correias", "frouxa", "frouxas", "esticado", "esticar"],
+  ["bobina", "bobinas", "segregada", "segregadas"],
+  ["folha", "folhas"],
+  ["calco", "calcos", "causo"],
+  ["soprador", "abaixador", "levantador", "barra de ar", "vacuo"],
+  ["estatica", "grudando"],
+  ["ruga", "rugas"],
+  ["encanoando", "encanoar"],
+  ["faca", "faca rotativa"],
+  ["roldana", "guia"],
+  ["acrilico", "rolo do acrilico"],
+];
+
 const CATEGORIES = [
-  { label: "DESBOBINADOR", icon: "rotate_right",   keywords: ["DESBOBINADOR", "BOBINA", "DESENROLADOR"] },
-  { label: "CHAGRIM",      icon: "texture",         keywords: ["CHAGRIM"] },
-  { label: "ALINHADOR",    icon: "align_horizontal_center", keywords: ["ALINHADOR", "ALINHAMENTO", "ANGULO", "ÂNGULO"] },
-  { label: "FACA",         icon: "content_cut",     keywords: ["FACA", "CORTE", "FACA ROTATIVA"] },
-  { label: "FOLHADEIRA",   icon: "layers",          keywords: ["FOLHADEIRA", "FOLHA", "DOBRANDO", "DOBRAMENTO"] },
-  { label: "ELEVADOR",     icon: "elevator",        keywords: ["ELEVADOR", "LEVANTAMENTO", "ROLO AUXILIAR"] },
-  { label: "VELOCIDADE",   icon: "speed",           keywords: ["VELOCIDADE", "RODANDO", "DEVAGAR", "RAPIDO"] },
-  { label: "PAPEL",        icon: "description",     keywords: ["PAPEL", "FOLHA", "RUGAS", "ENROSCAMENTO"] },
+  { label: "ENROSCAMENTO",      icon: "warning",                 keywords: ["ENROSCAMENTO", "ENROSCAMENTOS", "ENROSCANDO", "ENROSCAR", "ENROSCOU"] },
+  { label: "ALINHADOR",         icon: "align_horizontal_center", keywords: ["ALINHADOR", "ALINHAMENTO", "ANGULO", "PARAFUSO", "PARAFUSOS", "DIAGONAL", "VERTICAL", "HORIZONTAL", "LATERAL", "ROLDANA", "GUIA"] },
+  { label: "FACA",              icon: "content_cut",             keywords: ["FACA", "CORTE", "FACA ROTATIVA", "BARRA DE AR", "TOQUE", "PERIMETRO", "PELOS"] },
+  { label: "CORREIAS",          icon: "settings_ethernet",       keywords: ["CORREIA", "CORREIAS", "LENTAS", "FROUXAS", "ESTICADO", "ESTICAR", "CHAPA DE VACUO"] },
+  { label: "ACRÍLICO",          icon: "view_agenda",             keywords: ["ACRILICO", "ROLO DO ACRILICO", "ROLO"] },
+  { label: "SOPRADOR / AR",     icon: "air",                     keywords: ["SOPRADOR", "ABAIXADOR", "LEVANTADOR", "BARRA DE AR", "VACUO", "MANCAL"] },
+  { label: "OVERLAP",           icon: "tune",                    keywords: ["OVERLAP"] },
+  { label: "FOLHADEIRA",        icon: "layers",                  keywords: ["FOLHADEIRA", "FOLHA", "FOLHAS", "DOBRANDO", "DOBRAMENTO", "DOBRAR", "DOBRADAS", "AMASSADAS", "ENCANOANDO", "MESA"] },
+  { label: "ELEVADOR",          icon: "elevator",                keywords: ["ELEVADOR", "LEVANTAMENTO", "ROLO AUXILIAR", "AUXILIAR", "DESNIVELADO", "CALCO", "CALCOS", "CAUSO", "PILHA"] },
+  { label: "DESBOBINADOR",      icon: "rotate_right",            keywords: ["DESBOBINADOR", "BOBINA", "BOBINAS", "DESENROLADOR", "FREIO", "DESCANSO", "UMIDADE", "SEGREGADA", "SEGREGADAS"] },
+  { label: "CHAGRIM",           icon: "texture",                 keywords: ["CHAGRIM", "VERNIZ", "LIMPANDO"] },
+  { label: "SENSOR / FREIO",    icon: "sensors",                 keywords: ["SENSOR", "FREIO", "NUMERADOR"] },
+  { label: "ROTOMEC / CERUTTI", icon: "precision_manufacturing", keywords: ["ROTOMEC", "CERUTTI", "ROLDANA", "GUIA"] },
+  { label: "VELOCIDADE",        icon: "speed",                   keywords: ["VELOCIDADE", "RODANDO", "DEVAGAR", "RAPIDO", "INSTABILIDADE", "NOMINAL"] },
+  { label: "PAPEL",             icon: "description",             keywords: ["PAPEL", "RUGAS", "MATERIAL", "DEFEITOS", "ESTATICA", "GRUDANDO", "UMIDADE", "DESCANSO"] },
 ];
 
 const FaultLibrary = () => {
@@ -38,17 +69,27 @@ const FaultLibrary = () => {
     setIsLoggingIn(false);
   };
 
-  // Build the effective search keywords combining category + typed term
+  // Build the effective search keywords combining category + typed term (accent-insensitive + synonyms)
   const effectiveTerms = useMemo(() => {
-    const terms: string[] = [];
+    const termSet = new Set<string>();
     if (activeCategory) {
       const cat = CATEGORIES.find(c => c.label === activeCategory);
-      if (cat) cat.keywords.forEach(k => terms.push(k.toLowerCase()));
+      if (cat) cat.keywords.forEach(k => termSet.add(normalizeText(k)));
     }
     if (searchTerm.trim()) {
-      terms.push(searchTerm.trim().toLowerCase());
+      const normalizedQuery = normalizeText(searchTerm.trim());
+      termSet.add(normalizedQuery);
+      const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
+      for (const word of queryWords) {
+        termSet.add(word);
+        for (const group of RELATED_GROUPS) {
+          if (group.some(g => g === word || (word.length >= 4 && g.includes(word)))) {
+            group.forEach(g => termSet.add(g));
+          }
+        }
+      }
     }
-    return terms;
+    return Array.from(termSet);
   }, [activeCategory, searchTerm]);
 
   const matchedObservations = useMemo(() => {
@@ -57,7 +98,7 @@ const FaultLibrary = () => {
 
     products.forEach(p => {
       (p.observations || []).forEach(o => {
-        const text = o.text?.toLowerCase() || "";
+        const text = normalizeText(o.text || "");
         const matched = effectiveTerms.filter(t => text.includes(t));
         if (matched.length > 0) {
           results.push({ productName: p.name || "SEM NOME", productId: p.id, obs: o, matchedTerms: matched });
@@ -215,7 +256,9 @@ const FaultLibrary = () => {
               <span className="material-symbols-outlined text-primary text-5xl">menu_book</span>
             </div>
             <h2 className="text-lg font-black text-[var(--text-main)] uppercase">Base de Conhecimento</h2>
-
+            <p className="text-[10px] font-bold text-slate-400 max-w-xs leading-relaxed uppercase tracking-widest">
+              Busque por termos como ENROSCAMENTO, ANGULO, CORREIAS, ACRILICO, SOPRADOR ou OVERLAP para encontrar resolucoes registradas.
+            </p>
           </motion.div>
         )}
 
