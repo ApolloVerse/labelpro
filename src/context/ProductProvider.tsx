@@ -204,6 +204,8 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
           localCache = saved ? JSON.parse(saved) : [];
         } catch { /* ignore */ }
 
+        const pendingLocalUploads: { id: string; base64: string }[] = [];
+
         const normalized = data
           .filter(p => {
             const rec = p as Record<string, unknown>;
@@ -211,10 +213,15 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
           })
           .map(p => {
           const norm = normalizeProduct(p as Record<string, unknown>);
-          // If Supabase has no image, keep the local base64 image
+          // If Supabase has no image, keep the local base64 image and queue it for automatic upload
           if (!norm.image) {
             const local = localCache.find(lp => lp.id === norm.id);
-            if (local?.image) norm.image = local.image;
+            if (local?.image) {
+              norm.image = local.image;
+              if (local.image.startsWith('data:image')) {
+                pendingLocalUploads.push({ id: norm.id, base64: local.image });
+              }
+            }
           }
           return norm;
         });
@@ -222,6 +229,38 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
         setProducts(sorted);
         saveToLocal(sorted);
         setIsOnline(true);
+
+        // Automatically upload any local base64 photos that were previously trapped on this device
+        if (pendingLocalUploads.length > 0) {
+          void (async () => {
+            let anyUpdated = false;
+            const updatedProducts = [...sorted];
+            for (const item of pendingLocalUploads) {
+              try {
+                const uploadedUrl = await tryUploadImage(item.base64);
+                if (uploadedUrl && uploadedUrl.startsWith('http')) {
+                  const { error: imgErr } = await supabase
+                    .from('products')
+                    .update({ image: uploadedUrl })
+                    .eq('id', item.id);
+                  if (!imgErr) {
+                    const idx = updatedProducts.findIndex(p => p.id === item.id);
+                    if (idx !== -1) {
+                      updatedProducts[idx] = { ...updatedProducts[idx], image: uploadedUrl };
+                      anyUpdated = true;
+                    }
+                  }
+                }
+              } catch (err) {
+                console.warn('Auto-upload pending image failed:', err);
+              }
+            }
+            if (anyUpdated) {
+              setProducts(updatedProducts);
+              saveToLocal(updatedProducts);
+            }
+          })();
+        }
       } else {
         if (error) console.warn('Sync error (using local data):', error.message);
         setIsOnline(navigator.onLine);

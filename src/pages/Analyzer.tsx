@@ -360,7 +360,7 @@ const Analyzer = () => {
                 <div className="size-1.5 bg-primary rounded-full animate-pulse" />
                 <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
             </div>
-            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.23</p>
+            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.24</p>
 
         </div>
 
