@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../lib/supabase';
 import { useProducts } from '../hooks/useProducts';
 
-const STORAGE_ID = '__APOLLO_KNIFE_HISTORY__';
+const STORAGE_ID = '00000000-0000-0000-0000-00000000faca';
 const LOCAL_KEY = 'apollo_knife_history_v1';
 
 interface KnifeMeasure {
@@ -245,16 +245,28 @@ const Knife = () => {
 
     if (error) {
       console.warn('Erro ao sincronizar histórico da faca:', error.message);
-      showFeedback('SALVO LOCALMENTE (OFFLINE)');
+      showFeedback(`ERRO DE SYNC: ${error.message}`);
+      return false;
     }
+    return true;
   };
 
   useEffect(() => {
     const loadRemote = async () => {
+      let localList: KnifeRecord[] = [];
+      try {
+        const saved = localStorage.getItem(LOCAL_KEY);
+        localList = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(localList)) localList = [];
+      } catch {
+        localList = [];
+      }
+
       if (!navigator.onLine) {
         setIsSyncing(false);
         return;
       }
+
       try {
         const { data, error } = await supabase
           .from('products')
@@ -262,18 +274,36 @@ const Knife = () => {
           .eq('id', STORAGE_ID)
           .maybeSingle();
 
+        let remoteList: KnifeRecord[] = [];
         if (!error && data && Array.isArray(data.observations)) {
           const entry = data.observations.find((o: any) => o?.id === 'KNIFE_HISTORY');
           if (entry?.text) {
             const parsed = JSON.parse(entry.text) as KnifeRecord[];
-            if (Array.isArray(parsed)) {
-              const sorted = sortRecords(parsed);
-              setRecords(sorted);
-              try {
-                localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted));
-              } catch { /* ignore */ }
-            }
+            if (Array.isArray(parsed)) remoteList = parsed;
           }
+        }
+
+        // Merge local and remote by id (keep newest updatedAt) so nothing saved offline/before fix is lost
+        const mergedMap = new Map<string, KnifeRecord>();
+        for (const r of remoteList) mergedMap.set(r.id, r);
+        let hasLocalNewer = false;
+        for (const l of localList) {
+          const existing = mergedMap.get(l.id);
+          if (!existing || (l.updatedAt || 0) > (existing.updatedAt || 0)) {
+            mergedMap.set(l.id, l);
+            hasLocalNewer = true;
+          }
+        }
+
+        const merged = sortRecords(Array.from(mergedMap.values()));
+        setRecords(merged);
+        try {
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+        } catch { /* ignore */ }
+
+        // Automatically upload local records that were missing or newer than Supabase
+        if (hasLocalNewer && merged.length > 0) {
+          await persistRecords(merged);
         }
       } catch (e) {
         console.warn('Erro ao carregar histórico da faca:', e);
@@ -308,11 +338,13 @@ const Knife = () => {
       ? records.map((r) => (r.id === savedRecord.id ? savedRecord : r))
       : [savedRecord, ...records];
 
-    await persistRecords(nextRecords);
+    const ok = await persistRecords(nextRecords);
     setDraft(savedRecord);
     setIsEditing(false);
     setIsSaving(false);
-    showFeedback(isExisting ? 'REGISTRO ATUALIZADO!' : 'SALVO NO HISTÓRICO!');
+    if (ok !== false) {
+      showFeedback(isExisting ? 'REGISTRO ATUALIZADO E SINCRONIZADO!' : 'SALVO E SINCRONIZADO!');
+    }
   };
 
   const handleEditClick = () => {

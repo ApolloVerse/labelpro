@@ -205,7 +205,10 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
         } catch { /* ignore */ }
 
         const normalized = data
-          .filter(p => (p as Record<string, unknown>).id !== '__APOLLO_KNIFE_HISTORY__')
+          .filter(p => {
+            const rec = p as Record<string, unknown>;
+            return rec.id !== '00000000-0000-0000-0000-00000000faca' && rec.name !== '__APOLLO_KNIFE_HISTORY__';
+          })
           .map(p => {
           const norm = normalizeProduct(p as Record<string, unknown>);
           // If Supabase has no image, keep the local base64 image
