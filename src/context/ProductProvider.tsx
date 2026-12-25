@@ -289,18 +289,33 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
       syncData();
     };
     const handleOffline = () => setIsOnline(false);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        syncData();
+      }
+    };
+    const handleFocus = () => {
+      if (navigator.onLine) syncData();
+    };
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
+    const isSystemRow = (rec: Record<string, unknown> | undefined) =>
+      rec?.id === '00000000-0000-0000-0000-00000000faca' || rec?.name === '__APOLLO_KNIFE_HISTORY__';
+
     const channel = supabase
       .channel('products_realtime_v2')
       .on(
@@ -308,16 +323,17 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
         { event: '*', schema: 'public', table: 'products' },
         (payload) => {
           if (payload.eventType === 'INSERT') {
+            if (isSystemRow(payload.new as Record<string, unknown>)) return;
             const incoming = normalizeProduct(payload.new as Record<string, unknown>);
             setProducts(prev => {
               if (prev.some(p => p.id === incoming.id)) return prev;
-              // Preserve local image if Supabase version has none
               const image = incoming.image || '';
               const next = sortByDate([...prev, { ...incoming, image }]);
               saveToLocal(next);
               return next;
             });
           } else if (payload.eventType === 'UPDATE') {
+            if (isSystemRow(payload.new as Record<string, unknown>)) return;
             const incoming = normalizeProduct(payload.new as Record<string, unknown>);
             setProducts(prev => {
               const next = sortByDate(prev.map(p => {

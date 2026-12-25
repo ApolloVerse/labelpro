@@ -289,36 +289,22 @@ const Knife = () => {
           .eq('id', STORAGE_ID)
           .maybeSingle();
 
-        let remoteList: KnifeRecord[] = [];
         if (!error && data && Array.isArray(data.observations)) {
+          // Supabase row exists: it is the single source of truth so deletions sync cleanly across PC & mobile
           const entry = data.observations.find((o: any) => o?.id === 'KNIFE_HISTORY');
+          let remoteList: KnifeRecord[] = [];
           if (entry?.text) {
             const parsed = JSON.parse(entry.text) as KnifeRecord[];
             if (Array.isArray(parsed)) remoteList = parsed;
           }
-        }
-
-        // Merge local and remote by id (keep newest updatedAt) so nothing saved offline/before fix is lost
-        const mergedMap = new Map<string, KnifeRecord>();
-        for (const r of remoteList) mergedMap.set(r.id, r);
-        let hasLocalNewer = false;
-        for (const l of localList) {
-          const existing = mergedMap.get(l.id);
-          if (!existing || (l.updatedAt || 0) > (existing.updatedAt || 0)) {
-            mergedMap.set(l.id, l);
-            hasLocalNewer = true;
-          }
-        }
-
-        const merged = sortRecords(Array.from(mergedMap.values()));
-        setRecords(merged);
-        try {
-          localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
-        } catch { /* ignore */ }
-
-        // Automatically upload local records that were missing or newer than Supabase
-        if (hasLocalNewer && merged.length > 0) {
-          await persistRecords(merged);
+          const sorted = sortRecords(remoteList);
+          setRecords(sorted);
+          try {
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted));
+          } catch { /* ignore */ }
+        } else if (!error && !data && localList.length > 0) {
+          // First-time migration only: remote row doesn't exist yet, upload local records
+          await persistRecords(localList);
         }
       } catch (e) {
         console.warn('Erro ao carregar histórico da faca:', e);
@@ -327,6 +313,40 @@ const Knife = () => {
       }
     };
     loadRemote();
+
+    // Real-time sync between mobile & PC for knife history
+    const channel = supabase
+      .channel('knife_history_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'products', filter: `id=eq.${STORAGE_ID}` },
+        (payload) => {
+          if (payload.eventType === 'DELETE') {
+            setRecords([]);
+            try { localStorage.setItem(LOCAL_KEY, '[]'); } catch { /* ignore */ }
+            return;
+          }
+          const obs = (payload.new as { observations?: any[] })?.observations;
+          if (Array.isArray(obs)) {
+            const entry = obs.find((o: any) => o?.id === 'KNIFE_HISTORY');
+            if (entry?.text) {
+              try {
+                const parsed = JSON.parse(entry.text) as KnifeRecord[];
+                if (Array.isArray(parsed)) {
+                  const sorted = sortRecords(parsed);
+                  setRecords(sorted);
+                  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted)); } catch { /* ignore */ }
+                }
+              } catch { /* ignore */ }
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const handleSave = async () => {
