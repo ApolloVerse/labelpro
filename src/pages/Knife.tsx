@@ -450,7 +450,7 @@ const Knife = () => {
   }
 
   return (
-    <div className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full pb-32 lg:pb-12 px-4 lg:px-8">
+    <div className="flex-1 max-w-2xl lg:max-w-7xl mx-auto w-full pb-32 lg:pb-12 px-4 lg:px-8">
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-4">
         <div className="flex items-center justify-between">
           <button
@@ -486,122 +486,127 @@ const Knife = () => {
           )}
         </AnimatePresence>
 
-        {/* Dia da troca de faca */}
-        <div className="card-premium p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-primary/15 flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-xl">calendar_today</span>
+        {/* Two-column PC Layout: Form (left) + Histórico (right) */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          {/* Coluna Esquerda — Formulário */}
+          <div className="xl:col-span-8 space-y-4">
+            {/* Dia da troca de faca */}
+            <div className="card-premium p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="size-10 rounded-xl bg-primary/15 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-xl">calendar_today</span>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                    Dia da troca de faca *
+                  </label>
+                  <p className="text-[10px] font-bold text-slate-400 mt-0.5">
+                    {draft.id ? `Editando registro de ${formatDateBR(draft.changeDate)}` : 'Novo registro de troca'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="date"
+                  disabled={inputsDisabled}
+                  value={draft.changeDate}
+                  onChange={(e) => setDraft({ ...draft, changeDate: e.target.value })}
+                  className="bg-[var(--bg-app)] border border-[var(--card-border)] rounded-xl py-2.5 px-3 font-black text-sm text-[var(--text-main)] focus:outline-none focus:border-primary disabled:opacity-60"
+                />
+                {draft.id && (
+                  <button
+                    type="button"
+                    onClick={handleNewRecord}
+                    className="h-10 px-3 rounded-xl border border-[var(--card-border)] text-[10px] font-black uppercase tracking-wider text-slate-400 hover:border-primary hover:text-primary transition-all"
+                  >
+                    Novo
+                  </button>
+                )}
+              </div>
             </div>
-            <div>
-              <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-                Dia da troca de faca *
+
+            {/* Antes & Depois side by side */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <MeasureBlock
+                title="Antes"
+                badgeColor="bg-amber-500/20 text-amber-400"
+                measure={draft.before}
+                disabled={inputsDisabled}
+                onChange={(next) => setDraft({ ...draft, before: next })}
+              />
+              <MeasureBlock
+                title="Depois"
+                badgeColor="bg-emerald-500/20 text-emerald-400"
+                measure={draft.after}
+                disabled={inputsDisabled}
+                onChange={(next) => setDraft({ ...draft, after: next })}
+              />
+            </div>
+
+            {/* Comentário / Observação */}
+            <div className="card-premium p-4 md:p-5 space-y-2">
+              <label className="flex items-center gap-2 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                <span className="material-symbols-outlined text-base text-primary">notes</span>
+                Comentário / Observação
               </label>
-              <p className="text-[10px] font-bold text-slate-400 mt-0.5">
-                {draft.id ? `Editando registro de ${formatDateBR(draft.changeDate)}` : 'Novo registro de troca'}
-              </p>
+              <textarea
+                rows={3}
+                disabled={inputsDisabled}
+                placeholder="Registre detalhes, motivo da troca ou observações para consulta futura..."
+                value={draft.comment || ''}
+                onChange={(e) => setDraft({ ...draft, comment: e.target.value.toUpperCase() })}
+                className="w-full bg-[var(--bg-app)] border border-[var(--card-border)] rounded-xl p-3 text-sm font-bold text-[var(--text-main)] focus:outline-none focus:border-primary uppercase resize-y disabled:opacity-60"
+              />
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <input
-              type="date"
-              disabled={inputsDisabled}
-              value={draft.changeDate}
-              onChange={(e) => setDraft({ ...draft, changeDate: e.target.value })}
-              className="bg-[var(--bg-app)] border border-[var(--card-border)] rounded-xl py-2.5 px-3 font-black text-sm text-[var(--text-main)] focus:outline-none focus:border-primary disabled:opacity-60"
-            />
-            {draft.id && (
+
+            {/* Botões Salvar e Editar */}
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={handleNewRecord}
-                className="h-10 px-3 rounded-xl border border-[var(--card-border)] text-[10px] font-black uppercase tracking-wider text-slate-400 hover:border-primary hover:text-primary transition-all"
+                disabled={!isDeveloper || isSaving || !isEditing}
+                onClick={handleSave}
+                className="h-13 rounded-2xl bg-primary text-black font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Novo
+                <span className="material-symbols-outlined text-xl">save</span>
+                {isSaving ? 'Salvando...' : 'Salvar'}
               </button>
-            )}
-          </div>
-        </div>
-
-        {/* Antes & Depois side by side on PC */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <MeasureBlock
-            title="Antes"
-            badgeColor="bg-amber-500/20 text-amber-400"
-            measure={draft.before}
-            disabled={inputsDisabled}
-            onChange={(next) => setDraft({ ...draft, before: next })}
-          />
-          <MeasureBlock
-            title="Depois"
-            badgeColor="bg-emerald-500/20 text-emerald-400"
-            measure={draft.after}
-            disabled={inputsDisabled}
-            onChange={(next) => setDraft({ ...draft, after: next })}
-          />
-        </div>
-
-        {/* Comentário / Observação */}
-        <div className="card-premium p-4 md:p-5 space-y-2">
-          <label className="flex items-center gap-2 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-            <span className="material-symbols-outlined text-base text-primary">notes</span>
-            Comentário / Observação
-          </label>
-          <textarea
-            rows={3}
-            disabled={inputsDisabled}
-            placeholder="Registre detalhes, motivo da troca ou observações para consulta futura..."
-            value={draft.comment || ''}
-            onChange={(e) => setDraft({ ...draft, comment: e.target.value.toUpperCase() })}
-            className="w-full bg-[var(--bg-app)] border border-[var(--card-border)] rounded-xl p-3 text-sm font-bold text-[var(--text-main)] focus:outline-none focus:border-primary uppercase resize-y disabled:opacity-60"
-          />
-        </div>
-
-        {/* Botões Salvar e Editar */}
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            disabled={!isDeveloper || isSaving || !isEditing}
-            onClick={handleSave}
-            className="h-13 rounded-2xl bg-primary text-black font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <span className="material-symbols-outlined text-xl">save</span>
-            {isSaving ? 'Salvando...' : 'Salvar'}
-          </button>
-          <button
-            type="button"
-            disabled={!isDeveloper || isEditing}
-            onClick={handleEditClick}
-            className="h-13 rounded-2xl bg-[var(--card-bg)] border-2 border-[var(--card-border)] text-[var(--text-main)] font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 hover:border-primary hover:text-primary active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <span className="material-symbols-outlined text-xl">edit</span>
-            Editar
-          </button>
-        </div>
-
-        {/* Histórico */}
-        <section className="pt-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
-              <span className="material-symbols-outlined text-base text-primary">history</span>
-              Histórico de Trocas ({records.length})
-            </h2>
-            {isSyncing && (
-              <span className="text-[10px] font-bold text-primary uppercase tracking-wider animate-pulse">
-                Sincronizando...
-              </span>
-            )}
-          </div>
-
-          {records.length === 0 ? (
-            <div className="card-premium p-8 text-center">
-              <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-600 mb-2">
-                content_cut
-              </span>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest">
-                Nenhum registro salvo ainda
-              </p>
+              <button
+                type="button"
+                disabled={!isDeveloper || isEditing}
+                onClick={handleEditClick}
+                className="h-13 rounded-2xl bg-[var(--card-bg)] border-2 border-[var(--card-border)] text-[var(--text-main)] font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 hover:border-primary hover:text-primary active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span className="material-symbols-outlined text-xl">edit</span>
+                Editar
+              </button>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          </div>
+
+          {/* Coluna Direita — Histórico de Trocas */}
+          <section className="xl:col-span-4 space-y-3 xl:sticky xl:top-24">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
+                <span className="material-symbols-outlined text-base text-primary">history</span>
+                Histórico de Trocas ({records.length})
+              </h2>
+              {isSyncing && (
+                <span className="text-[10px] font-bold text-primary uppercase tracking-wider animate-pulse">
+                  Sincronizando...
+                </span>
+              )}
+            </div>
+
+            {records.length === 0 ? (
+              <div className="card-premium p-8 text-center">
+                <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-600 mb-2">
+                  content_cut
+                </span>
+                <p className="text-xs font-black text-slate-400 uppercase tracking-widest">
+                  Nenhum registro salvo ainda
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-3 xl:max-h-[calc(100vh-180px)] xl:overflow-y-auto xl:pr-1">
               {records.map((rec) => {
                 const isSelected = draft.id === rec.id;
                 return (
@@ -683,9 +688,10 @@ const Knife = () => {
                   </motion.div>
                 );
               })}
-            </div>
-          )}
-        </section>
+              </div>
+            )}
+          </section>
+        </div>
       </main>
     </div>
   );
