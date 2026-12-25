@@ -279,7 +279,7 @@ export function AnglePickerModal({
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.94, y: 16 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md max-h-[92vh] overflow-y-auto bg-[#191d27] border border-[#2d3444] rounded-3xl p-4 shadow-2xl text-slate-100 space-y-3"
+            className="w-full max-w-md md:max-w-3xl lg:max-w-4xl max-h-[92vh] overflow-y-auto bg-[#191d27] border border-[#2d3444] rounded-3xl p-4 md:p-6 shadow-2xl text-slate-100 space-y-3"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-2">

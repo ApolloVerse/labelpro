@@ -29,21 +29,21 @@ const RELATED_GROUPS: string[][] = [
 ];
 
 const CATEGORIES = [
-  { label: "ENROSCAMENTO",      icon: "warning",                 keywords: ["ENROSCAMENTO", "ENROSCAMENTOS", "ENROSCANDO", "ENROSCAR", "ENROSCOU"] },
-  { label: "ALINHADOR",         icon: "align_horizontal_center", keywords: ["ALINHADOR", "ALINHAMENTO", "ANGULO", "PARAFUSO", "PARAFUSOS", "DIAGONAL", "VERTICAL", "HORIZONTAL", "LATERAL", "ROLDANA", "GUIA"] },
-  { label: "FACA",              icon: "content_cut",             keywords: ["FACA", "CORTE", "FACA ROTATIVA", "BARRA DE AR", "TOQUE", "PERIMETRO", "PELOS"] },
-  { label: "CORREIAS",          icon: "settings_ethernet",       keywords: ["CORREIA", "CORREIAS", "LENTAS", "FROUXAS", "ESTICADO", "ESTICAR", "CHAPA DE VACUO"] },
-  { label: "ACRÍLICO",          icon: "view_agenda",             keywords: ["ACRILICO", "ROLO DO ACRILICO", "ROLO"] },
-  { label: "SOPRADOR / AR",     icon: "air",                     keywords: ["SOPRADOR", "ABAIXADOR", "LEVANTADOR", "BARRA DE AR", "VACUO", "MANCAL"] },
-  { label: "OVERLAP",           icon: "tune",                    keywords: ["OVERLAP"] },
-  { label: "FOLHADEIRA",        icon: "layers",                  keywords: ["FOLHADEIRA", "FOLHA", "FOLHAS", "DOBRANDO", "DOBRAMENTO", "DOBRAR", "DOBRADAS", "AMASSADAS", "ENCANOANDO", "MESA"] },
-  { label: "ELEVADOR",          icon: "elevator",                keywords: ["ELEVADOR", "LEVANTAMENTO", "ROLO AUXILIAR", "AUXILIAR", "DESNIVELADO", "CALCO", "CALCOS", "CAUSO", "PILHA"] },
-  { label: "DESBOBINADOR",      icon: "rotate_right",            keywords: ["DESBOBINADOR", "BOBINA", "BOBINAS", "DESENROLADOR", "FREIO", "DESCANSO", "UMIDADE", "SEGREGADA", "SEGREGADAS"] },
-  { label: "CHAGRIM",           icon: "texture",                 keywords: ["CHAGRIM", "VERNIZ", "LIMPANDO"] },
-  { label: "SENSOR / FREIO",    icon: "sensors",                 keywords: ["SENSOR", "FREIO", "NUMERADOR"] },
+  { label: "ENROSCAMENTO", icon: "warning", keywords: ["ENROSCAMENTO", "ENROSCAMENTOS", "ENROSCANDO", "ENROSCAR", "ENROSCOU"] },
+  { label: "ALINHADOR", icon: "align_horizontal_center", keywords: ["ALINHADOR", "ALINHAMENTO", "ANGULO", "PARAFUSO", "PARAFUSOS", "DIAGONAL", "VERTICAL", "HORIZONTAL", "LATERAL", "ROLDANA", "GUIA"] },
+  { label: "FACA", icon: "content_cut", keywords: ["FACA", "CORTE", "FACA ROTATIVA", "BARRA DE AR", "TOQUE", "PERIMETRO", "PELOS"] },
+  { label: "CORREIAS", icon: "settings_ethernet", keywords: ["CORREIA", "CORREIAS", "LENTAS", "FROUXAS", "ESTICADO", "ESTICAR", "CHAPA DE VACUO"] },
+  { label: "ACRÍLICO", icon: "view_agenda", keywords: ["ACRILICO", "ROLO DO ACRILICO", "ROLO"] },
+  { label: "SOPRADOR / AR", icon: "air", keywords: ["SOPRADOR", "ABAIXADOR", "LEVANTADOR", "BARRA DE AR", "VACUO", "MANCAL"] },
+  { label: "OVERLAP", icon: "tune", keywords: ["OVERLAP"] },
+  { label: "FOLHADEIRA", icon: "layers", keywords: ["FOLHADEIRA", "FOLHA", "FOLHAS", "DOBRANDO", "DOBRAMENTO", "DOBRAR", "DOBRADAS", "AMASSADAS", "ENCANOANDO", "MESA"] },
+  { label: "ELEVADOR", icon: "elevator", keywords: ["ELEVADOR", "LEVANTAMENTO", "ROLO AUXILIAR", "AUXILIAR", "DESNIVELADO", "CALCO", "CALCOS", "CAUSO", "PILHA"] },
+  { label: "DESBOBINADOR", icon: "rotate_right", keywords: ["DESBOBINADOR", "BOBINA", "BOBINAS", "DESENROLADOR", "FREIO", "DESCANSO", "UMIDADE", "SEGREGADA", "SEGREGADAS"] },
+  { label: "CHAGRIM", icon: "texture", keywords: ["CHAGRIM", "VERNIZ", "LIMPANDO"] },
+  { label: "SENSOR / FREIO", icon: "sensors", keywords: ["SENSOR", "FREIO", "NUMERADOR"] },
   { label: "ROTOMEC / CERUTTI", icon: "precision_manufacturing", keywords: ["ROTOMEC", "CERUTTI", "ROLDANA", "GUIA"] },
-  { label: "VELOCIDADE",        icon: "speed",                   keywords: ["VELOCIDADE", "RODANDO", "DEVAGAR", "RAPIDO", "INSTABILIDADE", "NOMINAL"] },
-  { label: "PAPEL",             icon: "description",             keywords: ["PAPEL", "RUGAS", "MATERIAL", "DEFEITOS", "ESTATICA", "GRUDANDO", "UMIDADE", "DESCANSO"] },
+  { label: "VELOCIDADE", icon: "speed", keywords: ["VELOCIDADE", "RODANDO", "DEVAGAR", "RAPIDO", "INSTABILIDADE", "NOMINAL"] },
+  { label: "PAPEL", icon: "description", keywords: ["PAPEL", "RUGAS", "MATERIAL", "DEFEITOS", "ESTATICA", "GRUDANDO", "UMIDADE", "DESCANSO"] },
 ];
 
 const FaultLibrary = () => {
@@ -52,7 +52,7 @@ const FaultLibrary = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
-  
+
   const [passInput, setPassInput] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState(false);
@@ -136,8 +136,8 @@ const FaultLibrary = () => {
 
   if (!isDeveloper) {
     return (
-      <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4 flex flex-col items-center justify-center min-h-[80vh]">
-        <motion.div 
+      <div className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full pb-32 lg:pb-12 px-4 flex flex-col items-center justify-center min-h-[80vh]">
+        <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           className="w-full max-w-xs bg-[var(--card-bg)] rounded-[32px] p-8 shadow-2xl border border-[var(--card-border)] flex flex-col items-center gap-6 text-center"
@@ -149,9 +149,9 @@ const FaultLibrary = () => {
             <h2 className="text-xl font-black text-[var(--text-main)] uppercase tracking-tight">Acesso Restrito</h2>
             <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">Insira a senha de administrador para acessar as falhas</p>
           </div>
-          
+
           <form onSubmit={handleLogin} className="w-full space-y-4">
-            <input 
+            <input
               autoFocus
               type="password"
               value={passInput}
@@ -160,22 +160,22 @@ const FaultLibrary = () => {
               className={`w-full bg-[var(--bg-app)] border ${loginError ? 'border-red-500/50' : 'border-[var(--card-border)]'} rounded-2xl p-4 text-center font-black text-[var(--text-main)] focus:ring-2 ring-primary/30 outline-none uppercase tracking-widest text-sm transition-colors`}
             />
             {loginError && <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">Senha Incorreta</p>}
-            
+
             <div className="flex flex-col gap-2">
-                <button 
-                    type="submit"
-                    disabled={isLoggingIn || !passInput}
-                    className="w-full bg-primary text-black h-12 rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
-                >
-                    {isLoggingIn ? 'VERIFICANDO...' : 'DESBLOQUEAR'}
-                </button>
-                <button 
-                    type="button"
-                    onClick={() => navigate("/")}
-                    className="w-full text-slate-400 font-black uppercase tracking-widest text-[10px] h-10 hover:text-slate-600 transition-colors mt-2"
-                >
-                    VOLTAR AO INÍCIO
-                </button>
+              <button
+                type="submit"
+                disabled={isLoggingIn || !passInput}
+                className="w-full bg-primary text-black h-12 rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+              >
+                {isLoggingIn ? 'VERIFICANDO...' : 'DESBLOQUEAR'}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className="w-full text-slate-400 font-black uppercase tracking-widest text-[10px] h-10 hover:text-slate-600 transition-colors mt-2"
+              >
+                VOLTAR AO INÍCIO
+              </button>
             </div>
           </form>
         </motion.div>
@@ -184,7 +184,7 @@ const FaultLibrary = () => {
   }
 
   return (
-    <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4">
+    <div className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full pb-32 lg:pb-12 px-4 lg:px-8">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-4">
         <div className="flex items-center justify-between mb-4">
@@ -235,11 +235,10 @@ const FaultLibrary = () => {
             <button
               key={cat.label}
               onClick={() => handleCategoryClick(cat.label)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
-                activeCategory === cat.label
-                  ? "bg-primary text-black border-primary shadow-lg shadow-primary/20"
-                  : "bg-[var(--card-bg)] border-[var(--card-border)] text-slate-400 hover:border-primary/40 hover:text-primary"
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${activeCategory === cat.label
+                ? "bg-primary text-black border-primary shadow-lg shadow-primary/20"
+                : "bg-[var(--card-bg)] border-[var(--card-border)] text-slate-400 hover:border-primary/40 hover:text-primary"
+                }`}
             >
               <span className="material-symbols-outlined text-sm">{cat.icon}</span>
               {cat.label}

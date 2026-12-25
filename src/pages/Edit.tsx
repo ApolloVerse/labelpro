@@ -92,7 +92,7 @@ const Edit = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/80 backdrop-blur-md border-b border-[var(--card-border)]">
-        <div className="flex items-center p-4 justify-between max-w-2xl mx-auto w-full">
+        <div className="flex items-center p-4 justify-between max-w-2xl lg:max-w-4xl mx-auto w-full">
           <Link to="/produtos" className="text-[var(--text-main)] flex size-10 shrink-0 items-center justify-center cursor-pointer hover:bg-primary/10 rounded-full transition-colors">
             <span className="material-symbols-outlined">arrow_back</span>
           </Link>
@@ -101,7 +101,7 @@ const Edit = () => {
         </div>
       </header>
 
-      <main className="flex-1 max-w-md mx-auto w-full pb-24">
+      <main className="flex-1 max-w-md md:max-w-3xl lg:max-w-4xl mx-auto w-full pb-24 lg:pb-12">
         <form onSubmit={handleSubmit} className="p-4 space-y-6">
           <ProductFormFields
             formData={formData}

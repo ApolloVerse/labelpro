@@ -35,7 +35,7 @@ const Settings = () => {
     
     const a = document.createElement('a');
     a.href = url;
-    a.download = `apollo-v2.4.15-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `apollo-v2.4.16-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     
@@ -200,7 +200,7 @@ const Settings = () => {
       </AnimatePresence>
 
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/80 backdrop-blur-md border-b border-black/5 dark:border-white/5">
-        <div className="flex items-center p-6 justify-between max-w-md mx-auto w-full">
+        <div className="flex items-center p-6 justify-between max-w-md md:max-w-3xl lg:max-w-4xl mx-auto w-full">
           <Link to="/" className="text-[var(--text-main)] flex size-11 shrink-0 items-center justify-center cursor-pointer bg-[var(--card-bg)] rounded-2xl shadow-sm border border-[var(--card-border)] active:scale-95 transition-all">
             <span className="material-symbols-outlined">arrow_back</span>
           </Link>
@@ -214,7 +214,7 @@ const Settings = () => {
         </div>
       </header>
 
-      <main className="flex-1 max-w-md mx-auto w-full p-6 pb-32 space-y-10">
+      <main className="flex-1 max-w-md md:max-w-3xl lg:max-w-4xl mx-auto w-full p-6 pb-32 lg:pb-12 space-y-10">
         <section className="space-y-4">
           <div className="flex items-center gap-3">
              <div className="bg-primary size-8 rounded-lg flex items-center justify-center">
@@ -357,7 +357,7 @@ const Settings = () => {
               {isOnline ? 'Nuvem Sincronizada' : 'Offline'}
             </span>
           </div>
-          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.15 • 2026</p>
+          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.16 • 2026</p>
 
         </div>
       </main>

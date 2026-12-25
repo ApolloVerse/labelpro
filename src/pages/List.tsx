@@ -45,7 +45,7 @@ const List = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/80 backdrop-blur-md border-b border-[var(--card-border)]">
-        <div className="flex items-center p-4 justify-between max-w-2xl mx-auto w-full">
+        <div className="flex items-center p-4 justify-between max-w-2xl lg:max-w-5xl mx-auto w-full">
           <button onClick={() => navigate('/')} className="text-[var(--text-main)] flex size-10 shrink-0 items-center justify-center cursor-pointer hover:bg-primary/10 rounded-full transition-colors">
             <span className="material-symbols-outlined">arrow_back</span>
           </button>
@@ -66,7 +66,7 @@ const List = () => {
           </div>
         </div>
 
-        <div className="px-4 py-3 max-w-2xl mx-auto w-full">
+        <div className="px-4 py-3 max-w-2xl lg:max-w-5xl mx-auto w-full">
           <label className="flex flex-col min-w-40 h-12 w-full">
             <div className="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
               <div className="text-primary flex bg-[var(--card-bg)] items-center justify-center pl-4 rounded-l-xl">
@@ -83,7 +83,7 @@ const List = () => {
         </div>
       </header>
 
-      <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-4 space-y-3 pb-24">
+      <main className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full px-4 py-4 pb-24 lg:pb-12">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center p-10 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] gap-4 mt-10">
             <span className="material-symbols-outlined animate-spin text-primary text-5xl">sync</span>
@@ -92,6 +92,7 @@ const List = () => {
         ) : filteredProducts.length === 0 ? (
           <div className="text-center py-10 text-slate-500">Nenhum produto encontrado.</div>
         ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <AnimatePresence>
             {filteredProducts.map((product, index) => (
               <motion.div
@@ -139,6 +140,7 @@ const List = () => {
               </motion.div>
             ))}
           </AnimatePresence>
+          </div>
         )}
       </main>
     </>

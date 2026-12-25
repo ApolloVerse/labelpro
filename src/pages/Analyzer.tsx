@@ -119,7 +119,7 @@ const Analyzer = () => {
   }
 
   return (
-    <div className="flex-1 max-w-2xl mx-auto w-full pb-32 px-4 selection:bg-primary/30">
+    <div className="flex-1 max-w-2xl lg:max-w-6xl mx-auto w-full pb-32 lg:pb-12 px-4 lg:px-8 selection:bg-primary/30">
       <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-md py-4 mb-6">
         <div className="flex items-center justify-between mb-4">
           <button onClick={() => navigate('/')} className="size-11 flex items-center justify-center rounded-2xl bg-[var(--card-bg)] shadow-premium border border-[var(--card-border)] active:scale-95 transition-all">
@@ -360,7 +360,7 @@ const Analyzer = () => {
                 <div className="size-1.5 bg-primary rounded-full animate-pulse" />
                 <span className="text-[7px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dados Sincronizados em Tempo Real</span>
             </div>
-            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.15</p>
+            <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.16</p>
 
         </div>
 

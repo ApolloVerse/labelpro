@@ -121,7 +121,57 @@ function AppContent() {
         )}
       </AnimatePresence>
 
-      <div className="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-[var(--bg-app)] shadow-2xl overflow-x-hidden">
+      {/* Desktop Sidebar (lg+) */}
+      <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 z-50 bg-[var(--card-bg)] border-r border-[var(--card-border)] p-6 justify-between">
+        <div className="space-y-8">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="bg-primary size-11 rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(109,240,22,0.3)] group-hover:scale-105 transition-transform">
+              <span className="material-symbols-outlined text-[24px] text-black font-bold">rocket_launch</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 leading-none">APOLLO</span>
+              <span className="text-sm font-black text-[var(--text-main)] mt-1">Gestão Industrial</span>
+            </div>
+          </Link>
+
+          <nav className="flex flex-col gap-2">
+            {navItems.filter(i => !i.isFab).map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all ${
+                    isActive
+                      ? 'bg-primary/20 text-primary'
+                      : 'text-slate-400 hover:bg-primary/5 hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  <span className={`material-symbols-outlined text-[22px] ${isActive ? 'fill-1 text-primary' : ''}`}>
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="space-y-4">
+          <Link
+            to="/novo"
+            className="w-full h-12 bg-primary text-black rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(109,240,22,0.3)] hover:brightness-110 active:scale-95 transition-all"
+          >
+            <span className="material-symbols-outlined text-[20px] font-bold">add</span>
+            Novo Produto
+          </Link>
+          <p className="text-[9px] font-black text-center text-slate-400/70 uppercase tracking-[0.2em]">
+            Modo PC • Responsivo
+          </p>
+        </div>
+      </aside>
+
+      <div className="relative flex min-h-screen w-full flex-col max-w-md md:max-w-3xl lg:max-w-none lg:pl-64 mx-auto bg-[var(--bg-app)] shadow-2xl lg:shadow-none overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -129,7 +179,7 @@ function AppContent() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.02 }}
             transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="flex-1 flex flex-col"
+            className="flex-1 flex flex-col w-full"
           >
             <Routes location={location}>
               <Route path="/" element={<React.Suspense fallback={<LoadingScreen />}><Home /></React.Suspense>} />
@@ -143,9 +193,9 @@ function AppContent() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe">
-            <div className="relative flex w-full max-w-md items-center justify-around h-20 nav-blur px-2 shadow-[0_-10px_40px_rgba(0,0,0,0.03)] dark:shadow-none">
+        {/* Bottom Navigation (Mobile / Tablet) */}
+        <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe lg:hidden">
+            <div className="relative flex w-full max-w-md md:max-w-3xl items-center justify-around h-20 nav-blur px-2 shadow-[0_-10px_40px_rgba(0,0,0,0.03)] dark:shadow-none">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.path;
                 

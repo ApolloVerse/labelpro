@@ -67,7 +67,8 @@ const Home = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-xl flex items-center p-6 justify-between transition-all">
+      <header className="sticky top-0 z-40 bg-[var(--bg-app)]/95 backdrop-blur-xl transition-all">
+        <div className="flex items-center p-6 justify-between max-w-5xl mx-auto w-full">
         <div className="flex items-center gap-4">
           <div className="bg-primary size-12 rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(109,240,22,0.3)]">
             <span className="material-symbols-outlined text-[28px] text-black font-bold">rocket_launch</span>
@@ -87,9 +88,10 @@ const Home = () => {
                 )}
             </div>
         </div>
+        </div>
       </header>
 
-      <main className="flex-1 pb-32">
+      <main className="flex-1 pb-32 lg:pb-12 max-w-5xl mx-auto w-full">
         {/* Painel Inicial (Cards) - Precisely matching the image */}
         <section className="px-6 py-4">
           <div className="grid grid-cols-2 gap-4">
