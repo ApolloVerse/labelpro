@@ -187,7 +187,22 @@ function MeasureBlock({ title, badgeColor, measure, disabled, onChange }: Measur
 
 const Knife = () => {
   const navigate = useNavigate();
-  const { isDeveloper } = useProducts();
+  const { isDeveloper, loginAsDeveloper } = useProducts();
+  const [passInput, setPassInput] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    setLoginError(false);
+    const success = await loginAsDeveloper(passInput);
+    if (!success) {
+      setLoginError(true);
+      setTimeout(() => setLoginError(false), 3000);
+    }
+    setIsLoggingIn(false);
+  };
 
   const [records, setRecords] = useState<KnifeRecord[]>(() => {
     try {
@@ -382,6 +397,57 @@ const Knife = () => {
 
   const formatTriple = (arr: [string, string, string]) =>
     arr.map((v) => v || '—').join(' | ');
+
+  if (!isDeveloper) {
+    return (
+      <div className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full pb-32 lg:pb-12 px-4 flex flex-col items-center justify-center min-h-[80vh]">
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="w-full max-w-xs bg-[var(--card-bg)] rounded-[32px] p-8 shadow-2xl border border-[var(--card-border)] flex flex-col items-center gap-6 text-center"
+        >
+          <div className="bg-red-500/10 size-16 rounded-3xl flex items-center justify-center text-red-500">
+            <span className="material-symbols-outlined text-4xl font-bold">lock</span>
+          </div>
+          <div>
+            <h2 className="text-xl font-black text-[var(--text-main)] uppercase tracking-tight">Acesso Restrito</h2>
+            <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">
+              Insira a senha de administrador para acessar a aba Faca
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="w-full space-y-4">
+            <input
+              autoFocus
+              type="password"
+              value={passInput}
+              onChange={(e) => setPassInput(e.target.value)}
+              placeholder="SENHA ADMINISTRADOR"
+              className={`w-full bg-[var(--bg-app)] border ${loginError ? 'border-red-500/50' : 'border-[var(--card-border)]'} rounded-2xl p-4 text-center font-black text-[var(--text-main)] focus:ring-2 ring-primary/30 outline-none uppercase tracking-widest text-sm transition-colors`}
+            />
+            {loginError && <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">Senha Incorreta</p>}
+
+            <div className="flex flex-col gap-2">
+              <button
+                type="submit"
+                disabled={isLoggingIn || !passInput}
+                className="w-full bg-primary text-black h-12 rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+              >
+                {isLoggingIn ? 'VERIFICANDO...' : 'DESBLOQUEAR'}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="w-full text-slate-400 font-black uppercase tracking-widest text-[10px] h-10 hover:text-slate-600 transition-colors mt-2"
+              >
+                VOLTAR AO INÍCIO
+              </button>
+            </div>
+          </form>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 max-w-2xl lg:max-w-5xl mx-auto w-full pb-32 lg:pb-12 px-4 lg:px-8">

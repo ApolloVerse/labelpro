@@ -71,7 +71,7 @@ function AppContent() {
   ];
 
   const drawerPaths = ['/biblioteca', '/faca', '/ajustes'];
-  const drawerItems = navItems.filter(item => drawerPaths.includes(item.path));
+  const drawerItems = navItems.filter(item => drawerPaths.includes(item.path) && (item.path !== '/faca' || isDeveloper));
   const isDrawerRouteActive = drawerPaths.includes(location.pathname);
 
   return (
@@ -143,7 +143,7 @@ function AppContent() {
           </Link>
 
           <nav className="flex flex-col gap-2">
-            {navItems.filter(i => !i.isFab).map((item) => {
+            {navItems.filter(i => !i.isFab && (i.path !== '/faca' || isDeveloper)).map((item) => {
               const isActive = location.pathname === item.path;
               return (
                 <Link
