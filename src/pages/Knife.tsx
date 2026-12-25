@@ -19,6 +19,7 @@ export interface KnifeRecord {
   changeDate: string; // YYYY-MM-DD
   before: KnifeMeasure;
   after: KnifeMeasure;
+  comment?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -68,6 +69,7 @@ function createEmptyDraft(): KnifeRecord {
     changeDate: todayISO(),
     before: emptyMeasure(),
     after: emptyMeasure(),
+    comment: '',
     createdAt: now,
     updatedAt: now,
   };
@@ -439,6 +441,22 @@ const Knife = () => {
           />
         </div>
 
+        {/* Comentário / Observação */}
+        <div className="card-premium p-4 md:p-5 space-y-2">
+          <label className="flex items-center gap-2 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+            <span className="material-symbols-outlined text-base text-primary">notes</span>
+            Comentário / Observação
+          </label>
+          <textarea
+            rows={3}
+            disabled={inputsDisabled}
+            placeholder="Registre detalhes, motivo da troca ou observações para consulta futura..."
+            value={draft.comment || ''}
+            onChange={(e) => setDraft({ ...draft, comment: e.target.value.toUpperCase() })}
+            className="w-full bg-[var(--bg-app)] border border-[var(--card-border)] rounded-xl p-3 text-sm font-bold text-[var(--text-main)] focus:outline-none focus:border-primary uppercase resize-y disabled:opacity-60"
+          />
+        </div>
+
         {/* Botões Salvar e Editar */}
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -552,6 +570,18 @@ const Knife = () => {
                         <p className="text-slate-400 font-bold">Alt: {rec.after.lowerHeight || '—'}</p>
                       </div>
                     </div>
+
+                    {rec.comment && (
+                      <div className="bg-[var(--bg-app)] rounded-xl p-2.5 border border-[var(--card-border)]/70">
+                        <p className="text-[9px] font-black text-primary uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[12px]">notes</span>
+                          Comentário
+                        </p>
+                        <p className="text-[11px] font-bold text-[var(--text-main)] uppercase leading-snug break-words">
+                          {rec.comment}
+                        </p>
+                      </div>
+                    )}
                   </motion.div>
                 );
               })}
