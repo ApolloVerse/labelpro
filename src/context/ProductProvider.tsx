@@ -67,6 +67,7 @@ function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
     nominalSpeed: product.nominalSpeed,
     maxSpeed: product.maxSpeed,
     alignment: product.alignment,
+    alignmentAngle: product.alignmentAngle,
     cutHistory: product.cutHistory,
     cutSensorLight: product.cutSensorLight
   };

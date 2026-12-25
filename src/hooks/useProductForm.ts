@@ -18,6 +18,16 @@ export function useProductForm(initial?: Partial<Product>) {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+
+    if (name === 'alignmentAngle') {
+      const parsed = parseFloat(value);
+      setFormData(prev => ({
+        ...prev,
+        alignmentAngle: isNaN(parsed) ? undefined : parsed,
+      }));
+      return;
+    }
+
     const upperValue = value.toUpperCase();
     
     setFormData(prev => {
@@ -42,14 +52,6 @@ export function useProductForm(initial?: Partial<Product>) {
           if (isNaN(currentMaxSpeedVal) || currentSpeedVal > currentMaxSpeedVal) {
             newData.maxSpeed = upperValue;
           }
-        }
-      }
-
-      if (name === 'paperType') {
-        if (upperValue === 'METALIZADO') {
-          newData.alignment = 'FECHADO';
-        } else if (upperValue === 'COUCHÊ') {
-          newData.alignment = 'ABERTO';
         }
       }
       

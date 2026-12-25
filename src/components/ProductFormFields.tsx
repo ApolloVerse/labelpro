@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Product, Observation } from '../types';
+import { AnglePickerModal, getAngleStatusLabel } from './AnglePickerModal';
 
 interface ProductFormFieldsProps {
   formData: Partial<Product>;
@@ -16,6 +17,26 @@ export function ProductFormFields({
   onImageChange,
   onRemoveImage,
 }: ProductFormFieldsProps) {
+  const [showAngleModal, setShowAngleModal] = useState(false);
+
+  const hasSavedAngle = typeof formData.alignmentAngle === 'number' && !isNaN(formData.alignmentAngle);
+  const initialModalAngle = hasSavedAngle
+    ? (formData.alignmentAngle as number)
+    : formData.alignment === 'ABERTO' || formData.alignment === 'MAIS ABERTO'
+      ? 90
+      : 0;
+  const displayedAngleLabel = hasSavedAngle
+    ? `${(formData.alignmentAngle as number).toFixed((formData.alignmentAngle as number) % 1 === 0 ? 0 : 1).replace('.', ',')}° • ${(formData.alignment || getAngleStatusLabel(formData.alignmentAngle as number)).toUpperCase()}`
+    : formData.alignment
+      ? `${formData.alignment.toUpperCase()} (AJUSTAR)`
+      : 'DEFINIR POSIÇÃO';
+
+  const handleSaveAngle = (angle: number, statusLabel: string) => {
+    onChange({ target: { name: 'alignmentAngle', value: String(angle) } } as React.ChangeEvent<HTMLInputElement>);
+    onChange({ target: { name: 'alignment', value: statusLabel } } as React.ChangeEvent<HTMLInputElement>);
+    setShowAngleModal(false);
+  };
+
   return (
     <>
       <div className="card-premium p-4 space-y-4">
@@ -88,11 +109,22 @@ export function ProductFormFields({
           </div>
           <div className="col-span-1">
             <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Ângulo</label>
-            <select disabled={!isDeveloper} name="alignment" value={formData.alignment || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
-              <option value="">SELECIONE...</option>
-              <option value="ABERTO">ABERTO</option>
-              <option value="FECHADO">FECHADO</option>
-            </select>
+            <button
+              type="button"
+              onClick={() => setShowAngleModal(true)}
+              className={`w-full bg-[var(--card-bg)] border rounded-xl p-3 text-left flex items-center justify-between gap-2 transition-all active:scale-[0.98] cursor-pointer ${
+                hasSavedAngle
+                  ? 'border-orange-400/60 hover:border-orange-400'
+                  : 'border-[var(--card-border)] hover:border-primary'
+              }`}
+            >
+              <span className={`font-bold text-xs uppercase truncate ${hasSavedAngle ? 'text-orange-400' : 'text-[var(--text-main)]'}`}>
+                {displayedAngleLabel}
+              </span>
+              <span className={`material-symbols-outlined text-[18px] shrink-0 ${hasSavedAngle ? 'text-orange-400' : 'text-primary'}`}>
+                settings
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -239,6 +271,13 @@ export function ProductFormFields({
           </div>
         </div>
       </div>
+      <AnglePickerModal
+        isOpen={showAngleModal}
+        initialAngle={initialModalAngle}
+        readOnly={!isDeveloper}
+        onClose={() => setShowAngleModal(false)}
+        onSave={handleSaveAngle}
+      />
     </>
   );
 }
