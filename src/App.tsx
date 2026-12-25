@@ -11,6 +11,7 @@ const Edit = lazy(() => import('./pages/Edit'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Analyzer = lazy(() => import('./pages/Analyzer'));
 const FaultLibrary = lazy(() => import('./pages/FaultLibrary'));
+const Knife = lazy(() => import('./pages/Knife'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,6 +61,7 @@ function AppContent() {
     { path: '/novo', label: 'NOVO', icon: 'add', isFab: true },
     { path: '/analisador', label: 'ANÁLISE', icon: 'query_stats' },
     { path: '/biblioteca', label: 'FALHAS', icon: 'menu_book' },
+    { path: '/faca', label: 'FACA', icon: 'content_cut' },
     { path: '/ajustes', label: 'AJUSTES', icon: 'settings' }
   ];
 
@@ -188,6 +190,7 @@ function AppContent() {
               <Route path="/produto/:id" element={<React.Suspense fallback={<LoadingScreen />}><Edit /></React.Suspense>} />
               <Route path="/analisador" element={<React.Suspense fallback={<LoadingScreen />}><Analyzer /></React.Suspense>} />
               <Route path="/biblioteca" element={<React.Suspense fallback={<LoadingScreen />}><FaultLibrary /></React.Suspense>} />
+              <Route path="/faca" element={<React.Suspense fallback={<LoadingScreen />}><Knife /></React.Suspense>} />
               <Route path="/ajustes" element={<React.Suspense fallback={<LoadingScreen />}><Settings /></React.Suspense>} />
             </Routes>
           </motion.div>
@@ -218,11 +221,11 @@ function AppContent() {
                     to={item.path}
                     className="flex flex-col items-center justify-center flex-1 h-full gap-1 transition-all active:scale-95 group"
                   >
-                    <div className={`size-12 rounded-2xl flex items-center justify-center transition-all ${
+                    <div className={`size-10 sm:size-12 rounded-2xl flex items-center justify-center transition-all ${
                         isActive ? 'bg-primary/20' : 'bg-transparent hover:bg-primary/5'
                     }`}>
                         <span 
-                            className={`material-symbols-outlined text-[24px] transition-all font-medium ${
+                            className={`material-symbols-outlined text-[22px] sm:text-[24px] transition-all font-medium ${
                                 isActive 
                                     ? 'text-primary fill-1' 
                                     : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500'

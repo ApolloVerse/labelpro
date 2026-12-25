@@ -35,7 +35,7 @@ const Settings = () => {
     
     const a = document.createElement('a');
     a.href = url;
-    a.download = `apollo-v2.4.16-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `apollo-v2.4.17-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     
@@ -357,7 +357,7 @@ const Settings = () => {
               {isOnline ? 'Nuvem Sincronizada' : 'Offline'}
             </span>
           </div>
-          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.16 • 2026</p>
+          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.17 • 2026</p>
 
         </div>
       </main>
