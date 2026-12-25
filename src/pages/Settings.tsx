@@ -5,7 +5,7 @@ import type { Product, Observation } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Settings = () => {
-   const { products, importProducts, clearProducts, updateProduct, isOnline, theme, setTheme, isDeveloper } = useProducts();
+   const { products, importProducts, clearProducts, updateProduct, isOnline, theme, setTheme, isDeveloper, logoutDeveloper } = useProducts();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isOptimizing, setIsOptimizing] = useState(false);
@@ -35,7 +35,7 @@ const Settings = () => {
     
     const a = document.createElement('a');
     a.href = url;
-    a.download = `apollo-v2.4.26-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `apollo-v2.4.27-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     
@@ -331,6 +331,16 @@ const Settings = () => {
                <h3 className="text-[14px] font-black text-red-500/60 uppercase tracking-widest">Zona Crítica</h3>
             </div>
             
+            <button
+              onClick={async () => {
+                await logoutDeveloper();
+              }}
+              className="w-full flex items-center justify-center gap-3 p-4 bg-[var(--card-bg)] border border-[var(--card-border)] text-[var(--text-main)] rounded-[24px] font-black uppercase tracking-widest text-xs hover:border-primary hover:text-primary transition-all active:scale-95"
+            >
+              <span className="material-symbols-outlined">logout</span>
+              Sair do Modo Administrador
+            </button>
+
             <button 
               onClick={async () => {
                 const confirm1 = window.confirm('TEM CERTEZA? Isso deletará todos os registros salvos na nuvem e localmente.');
@@ -357,7 +367,7 @@ const Settings = () => {
               {isOnline ? 'Nuvem Sincronizada' : 'Offline'}
             </span>
           </div>
-          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.26 • 2026</p>
+          <p className="text-[8px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.4em]">Apollo Intelligence v2.4.27 • 2026</p>
 
         </div>
       </main>

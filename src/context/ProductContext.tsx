@@ -22,6 +22,7 @@ export interface ProductContextType {
   syncData: () => Promise<void>;
   isDeveloper: boolean;
   loginAsDeveloper: (password: string) => Promise<boolean>;
+  logoutDeveloper: () => Promise<void>;
   syncPendingImages: () => Promise<{ success: number; failed: number }>;
 }
 

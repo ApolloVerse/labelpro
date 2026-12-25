@@ -234,28 +234,12 @@ const Knife = () => {
 
     const payload = {
       id: STORAGE_ID,
-      name: '__APOLLO_KNIFE_HISTORY__',
-      speed: '',
-      repetition: '',
-      perimeter: '',
-      cut: '',
-      chagrim: '',
-      paperType: '',
-      image: '',
-      observations: [
-        {
-          id: 'KNIFE_HISTORY',
-          text: JSON.stringify(sorted),
-          timestamp: Date.now(),
-          date: new Date().toLocaleDateString('pt-BR'),
-        },
-      ],
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
+      records: sorted,
+      updated_at: Date.now(),
     };
 
     const { error } = await supabase
-      .from('products')
+      .from('knife_history')
       .upsert([payload], { onConflict: 'id' });
 
     if (error) {
@@ -267,16 +251,12 @@ const Knife = () => {
   };
 
   useEffect(() => {
-    const loadRemote = async () => {
-      let localList: KnifeRecord[] = [];
-      try {
-        const saved = localStorage.getItem(LOCAL_KEY);
-        localList = saved ? JSON.parse(saved) : [];
-        if (!Array.isArray(localList)) localList = [];
-      } catch {
-        localList = [];
-      }
+    if (!isDeveloper) {
+      setIsSyncing(false);
+      return;
+    }
 
+    const loadRemote = async () => {
       if (!navigator.onLine) {
         setIsSyncing(false);
         return;
@@ -284,27 +264,17 @@ const Knife = () => {
 
       try {
         const { data, error } = await supabase
-          .from('products')
-          .select('observations')
+          .from('knife_history')
+          .select('records')
           .eq('id', STORAGE_ID)
           .maybeSingle();
 
-        if (!error && data && Array.isArray(data.observations)) {
-          // Supabase row exists: it is the single source of truth so deletions sync cleanly across PC & mobile
-          const entry = data.observations.find((o: any) => o?.id === 'KNIFE_HISTORY');
-          let remoteList: KnifeRecord[] = [];
-          if (entry?.text) {
-            const parsed = JSON.parse(entry.text) as KnifeRecord[];
-            if (Array.isArray(parsed)) remoteList = parsed;
-          }
-          const sorted = sortRecords(remoteList);
+        if (!error && data && Array.isArray(data.records)) {
+          const sorted = sortRecords(data.records as KnifeRecord[]);
           setRecords(sorted);
           try {
             localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted));
           } catch { /* ignore */ }
-        } else if (!error && !data && localList.length > 0) {
-          // First-time migration only: remote row doesn't exist yet, upload local records
-          await persistRecords(localList);
         }
       } catch (e) {
         console.warn('Erro ao carregar histórico da faca:', e);
@@ -314,31 +284,23 @@ const Knife = () => {
     };
     loadRemote();
 
-    // Real-time sync between mobile & PC for knife history
+    // Real-time sync between mobile & PC on private knife_history table
     const channel = supabase
       .channel('knife_history_realtime')
       .on(
         'postgres_changes',
-        { event: '*', schema: 'public', table: 'products', filter: `id=eq.${STORAGE_ID}` },
+        { event: '*', schema: 'public', table: 'knife_history', filter: `id=eq.${STORAGE_ID}` },
         (payload) => {
           if (payload.eventType === 'DELETE') {
             setRecords([]);
             try { localStorage.setItem(LOCAL_KEY, '[]'); } catch { /* ignore */ }
             return;
           }
-          const obs = (payload.new as { observations?: any[] })?.observations;
-          if (Array.isArray(obs)) {
-            const entry = obs.find((o: any) => o?.id === 'KNIFE_HISTORY');
-            if (entry?.text) {
-              try {
-                const parsed = JSON.parse(entry.text) as KnifeRecord[];
-                if (Array.isArray(parsed)) {
-                  const sorted = sortRecords(parsed);
-                  setRecords(sorted);
-                  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted)); } catch { /* ignore */ }
-                }
-              } catch { /* ignore */ }
-            }
+          const incoming = (payload.new as { records?: KnifeRecord[] })?.records;
+          if (Array.isArray(incoming)) {
+            const sorted = sortRecords(incoming);
+            setRecords(sorted);
+            try { localStorage.setItem(LOCAL_KEY, JSON.stringify(sorted)); } catch { /* ignore */ }
           }
         }
       )
@@ -347,7 +309,7 @@ const Knife = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [isDeveloper]);
 
   const handleSave = async () => {
     if (!isDeveloper) {

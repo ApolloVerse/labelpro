@@ -52,11 +52,15 @@ function normalizeProduct(p: Record<string, unknown>): Product {
   } as Product;
 }
 
-// Sanitize a product object for Supabase DB insertion/update.
-// Only includes columns that exist in the 'products' table.
+const ADMIN_EMAIL = 'linobotelho2020@gmail.com';
+const KNIFE_HISTORY_ID = '00000000-0000-0000-0000-00000000faca';
+
+// Sanitize a product object for public 'products' table.
+// IMPORTANT: Private user comments are stored ONLY in 'product_observations' (RLS-protected).
+// Only SYS_METADATA (angles, sensor light, speeds, cutHistory) stays in public 'products.observations'.
 function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
   const clean: Record<string, unknown> = {};
-  const allowedKeys = ['id', 'name', 'speed', 'repetition', 'perimeter', 'cut', 'chagrim', 'paperType', 'image', 'observations', 'createdAt', 'updatedAt'];
+  const allowedKeys = ['id', 'name', 'speed', 'repetition', 'perimeter', 'cut', 'chagrim', 'paperType', 'image', 'createdAt', 'updatedAt'];
   for (const key of allowedKeys) {
     if (key in product) {
       clean[key] = product[key as keyof Product];
@@ -74,8 +78,9 @@ function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
   Object.keys(meta).forEach(key => (meta as any)[key] === undefined && delete (meta as any)[key]);
 
   if (Object.keys(meta).length > 0) {
-    const sysObs = { id: 'SYS_METADATA', text: JSON.stringify(meta), timestamp: Date.now(), date: '' };
-    clean.observations = [...(clean.observations as any[] || []), sysObs];
+    clean.observations = [{ id: 'SYS_METADATA', text: JSON.stringify(meta), timestamp: Date.now(), date: '' }];
+  } else if ('observations' in product || 'nominalSpeed' in product || 'alignment' in product || 'alignmentAngle' in product || 'cutSensorLight' in product) {
+    clean.observations = [];
   }
 
   // Never send base64 images to the DB (too large for Supabase row limit)
@@ -83,6 +88,11 @@ function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
     clean.image = '';
   }
   return clean;
+}
+
+function stripPrivateObservations(obs: Product['observations']): Product['observations'] {
+  if (!Array.isArray(obs)) return [];
+  return obs.filter(o => o && o.id !== 'SYS_METADATA');
 }
 
 function b64ToBlob(dataUrl: string): File | null {
@@ -121,33 +131,67 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
-  const [isDeveloper, setIsDeveloper] = useState(() => {
-    try {
-      return sessionStorage.getItem('is_developer_apollo') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [isDeveloper, setIsDeveloper] = useState(false);
 
-  const DEVELOPER_HASH = import.meta.env.VITE_DEV_HASH || '';
+  // Real Supabase Auth session listener (replaces old frontend hash lock)
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!active) return;
+      const isAdmin = session?.user?.email?.toLowerCase() === ADMIN_EMAIL;
+      setIsDeveloper(isAdmin);
+    });
 
-  const hashPassword = async (password: string) => {
-    const msgUint8 = new TextEncoder().encode(password);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
-    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-  };
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const isAdmin = session?.user?.email?.toLowerCase() === ADMIN_EMAIL;
+      setIsDeveloper(isAdmin);
+      if (!isAdmin) {
+        try { localStorage.removeItem('apollo_knife_history_v1'); } catch { /* ignore */ }
+      }
+      // Refresh data when auth state changes so private observations load/clear immediately
+      void syncData();
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const loginAsDeveloper = async (password: string) => {
-    if (!DEVELOPER_HASH) return false;
-    const inputHash = await hashPassword(password);
-    if (inputHash === DEVELOPER_HASH) {
-      setIsDeveloper(true);
-      sessionStorage.setItem('is_developer_apollo', 'true');
-      return true;
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: ADMIN_EMAIL,
+        password,
+      });
+      if (error || !data.session) {
+        setIsDeveloper(false);
+        return false;
+      }
+      const isAdmin = data.session.user?.email?.toLowerCase() === ADMIN_EMAIL;
+      setIsDeveloper(isAdmin);
+      if (isAdmin) {
+        await syncData();
+      }
+      return isAdmin;
+    } catch {
+      setIsDeveloper(false);
+      return false;
     }
+  };
+
+  const logoutDeveloper = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch { /* ignore */ }
     setIsDeveloper(false);
-    sessionStorage.removeItem('is_developer_apollo');
-    return false;
+    try { localStorage.removeItem('apollo_knife_history_v1'); } catch { /* ignore */ }
+    setProducts(prev => {
+      const cleared = prev.map(p => ({ ...p, observations: [] }));
+      saveToLocal(cleared);
+      return cleared;
+    });
   };
 
   const setTheme = (newTheme: 'light' | 'dark') => {
@@ -191,12 +235,31 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const isAdmin = sessionData?.session?.user?.email?.toLowerCase() === ADMIN_EMAIL;
+
       const { data, error } = await supabase
         .from('products')
         .select('*')
         .order('updatedAt', { ascending: false });
 
       if (!error && data) {
+        // Load private observations ONLY when authenticated as admin (enforced by RLS on Supabase too)
+        const privateObsMap = new Map<string, Product['observations']>();
+        if (isAdmin) {
+          const { data: obsData, error: obsError } = await supabase
+            .from('product_observations')
+            .select('product_id, observations');
+          if (!obsError && obsData) {
+            for (const row of obsData) {
+              privateObsMap.set(
+                row.product_id as string,
+                Array.isArray(row.observations) ? row.observations : []
+              );
+            }
+          }
+        }
+
         // Read local cache to preserve base64 images that are stripped from Supabase
         let localCache: Product[] = [];
         try {
@@ -209,16 +272,18 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
         const normalized = data
           .filter(p => {
             const rec = p as Record<string, unknown>;
-            return rec.id !== '00000000-0000-0000-0000-00000000faca' && rec.name !== '__APOLLO_KNIFE_HISTORY__';
+            return rec.id !== KNIFE_HISTORY_ID && rec.name !== '__APOLLO_KNIFE_HISTORY__';
           })
           .map(p => {
           const norm = normalizeProduct(p as Record<string, unknown>);
+          // Merge private observations for admin; always empty for visitors
+          norm.observations = isAdmin ? (privateObsMap.get(norm.id) || []) : [];
           // If Supabase has no image, keep the local base64 image and queue it for automatic upload
           if (!norm.image) {
             const local = localCache.find(lp => lp.id === norm.id);
             if (local?.image) {
               norm.image = local.image;
-              if (local.image.startsWith('data:image')) {
+              if (local.image.startsWith('data:image') && isAdmin) {
                 pendingLocalUploads.push({ id: norm.id, base64: local.image });
               }
             }
@@ -401,13 +466,22 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
 
-    // Insert into Supabase with sanitized payload
+    // Insert into Supabase: public specs in 'products', private comments in 'product_observations'
     try {
       const dbPayload = sanitizeForDb(newProduct);
       const { error } = await supabase.from('products').insert([dbPayload]);
-      if (error) console.warn('DB insert failed (saved locally):', error.message);
+      if (error) {
+        console.warn('DB insert failed:', error.message);
+      } else {
+        const privateObs = stripPrivateObservations(newProduct.observations);
+        await supabase.from('product_observations').upsert([{
+          product_id: newProduct.id,
+          observations: privateObs,
+          updated_at: now,
+        }], { onConflict: 'product_id' });
+      }
     } catch (e) {
-      console.warn('DB insert exception (saved locally):', e);
+      console.warn('DB insert exception:', e);
     }
 
     // Bulk update cut for all products with same perimeter
@@ -444,13 +518,23 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
 
-    // Send ALL fields to Supabase (including perimeter and cut)
+    // Send public fields to 'products' and private comments to 'product_observations'
     try {
-      const dbPayload = sanitizeForDb({ ...updates, image: imageUrl, updatedAt: now });
+      const dbPayload = sanitizeForDb({ ...product, ...updates, image: imageUrl, updatedAt: now });
       const { error } = await supabase.from('products').update(dbPayload).eq('id', id);
-      if (error) console.warn('DB update failed (saved locally):', error.message);
+      if (error) {
+        console.warn('DB update failed:', error.message);
+      } else if ('observations' in updates) {
+        const privateObs = stripPrivateObservations(updates.observations);
+        const { error: obsErr } = await supabase.from('product_observations').upsert([{
+          product_id: id,
+          observations: privateObs,
+          updated_at: now,
+        }], { onConflict: 'product_id' });
+        if (obsErr) console.warn('DB private observations update failed:', obsErr.message);
+      }
     } catch (e) {
-      console.warn('DB update exception (saved locally):', e);
+      console.warn('DB update exception:', e);
     }
 
     // Delete old image from storage if replaced
@@ -604,7 +688,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
     <ProductContext.Provider value={{
       products, isLoading, theme, setTheme, addProduct, updateProduct,
       deleteProduct, importProducts, clearProducts, isOnline, syncData,
-      isDeveloper, loginAsDeveloper, syncPendingImages
+      isDeveloper, loginAsDeveloper, logoutDeveloper, syncPendingImages
     }}>
       {children}
     </ProductContext.Provider>
