@@ -46,6 +46,11 @@ function AppContent() {
   }, [showLoginModal]);
 
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
+  useEffect(() => {
+    setShowMobileMenu(false);
+  }, [location.pathname]);
 
   const handleLogin = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -56,14 +61,18 @@ function AppContent() {
   };
 
   const navItems = [
-    { path: '/', label: 'INÍCIO', icon: 'home_app_logo' },
-    { path: '/produtos', label: 'PRODUTOS', icon: 'inventory_2' },
-    { path: '/novo', label: 'NOVO', icon: 'add', isFab: true },
-    { path: '/analisador', label: 'ANÁLISE', icon: 'query_stats' },
-    { path: '/biblioteca', label: 'FALHAS', icon: 'menu_book' },
-    { path: '/faca', label: 'FACA', icon: 'content_cut' },
-    { path: '/ajustes', label: 'AJUSTES', icon: 'settings' }
+    { path: '/', label: 'INÍCIO', icon: 'home', desc: 'Resumo geral do app' },
+    { path: '/produtos', label: 'PRODUTOS', icon: 'grid_view', desc: 'Lista e busca de produtos' },
+    { path: '/novo', label: 'NOVO', icon: 'add', isFab: true, desc: 'Cadastrar novo produto' },
+    { path: '/analisador', label: 'ANÁLISE', icon: 'bar_chart', desc: 'Gráficos e velocidades' },
+    { path: '/biblioteca', label: 'FALHAS', icon: 'handyman', desc: 'Problemas e soluções' },
+    { path: '/faca', label: 'FACA', icon: 'content_cut', desc: 'Trocas, medições e histórico' },
+    { path: '/ajustes', label: 'AJUSTES', icon: 'tune', desc: 'Tema, backup e admin' }
   ];
+
+  const drawerPaths = ['/biblioteca', '/faca', '/ajustes'];
+  const drawerItems = navItems.filter(item => drawerPaths.includes(item.path));
+  const isDrawerRouteActive = drawerPaths.includes(location.pathname);
 
   return (
     <div className="min-h-screen bg-[var(--bg-app)] font-sans text-[var(--text-main)] selection:bg-primary/30 selection:text-primary-dark overflow-x-hidden">
@@ -130,10 +139,7 @@ function AppContent() {
             <div className="bg-primary size-11 rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(109,240,22,0.3)] group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[24px] text-black font-bold">rocket_launch</span>
             </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 leading-none">APOLLO</span>
-              <span className="text-sm font-black text-[var(--text-main)] mt-1">Gestão Industrial</span>
-            </div>
+            <span className="text-lg font-black tracking-[0.18em] uppercase text-[var(--text-main)]">APOLLO</span>
           </Link>
 
           <nav className="flex flex-col gap-2">
@@ -196,57 +202,168 @@ function AppContent() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Navigation (Mobile / Tablet) */}
-        <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe lg:hidden">
-            <div className="relative flex w-full max-w-md md:max-w-3xl items-center justify-around h-20 nav-blur px-2 shadow-[0_-10px_40px_rgba(0,0,0,0.03)] dark:shadow-none">
-              {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
-                
-                if (item.isFab) {
-                  return (
-                    <div key={item.path} className="flex-1 flex justify-center items-center h-full -mt-6">
-                        <Link 
-                            to={item.path}
-                            className={`size-16 rounded-full flex items-center justify-center shadow-[0_12px_24px_rgba(109,240,22,0.4)] border-4 border-[var(--bg-app)] transition-all active:scale-90 bg-primary`}
-                        >
-                            <span className="material-symbols-outlined text-[32px] text-black font-bold">add</span>
-                        </Link>
-                    </div>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className="flex flex-col items-center justify-center flex-1 h-full gap-1 transition-all active:scale-95 group"
+        {/* Mobile Hamburger Drawer */}
+        <AnimatePresence>
+          {showMobileMenu && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowMobileMenu(false)}
+              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm lg:hidden flex items-end justify-center"
+            >
+              <motion.div
+                initial={{ y: '100%' }}
+                animate={{ y: 0 }}
+                exit={{ y: '100%' }}
+                transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-md md:max-w-3xl bg-[var(--card-bg)] border-t border-[var(--card-border)] rounded-t-[28px] p-5 pb-8 shadow-2xl space-y-4"
+              >
+                <div className="w-10 h-1 rounded-full bg-slate-500/30 mx-auto" />
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] font-black tracking-[0.2em] uppercase text-primary leading-none">APOLLO</p>
+                    <h3 className="text-base font-black text-[var(--text-main)] uppercase mt-0.5">Mais Opções</h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowMobileMenu(false)}
+                    className="size-9 rounded-xl bg-[var(--bg-app)] border border-[var(--card-border)] flex items-center justify-center text-slate-400 active:scale-95 transition-all"
+                    aria-label="Fechar menu"
                   >
-                    <div className={`size-10 sm:size-12 rounded-2xl flex items-center justify-center transition-all ${
-                        isActive ? 'bg-primary/20' : 'bg-transparent hover:bg-primary/5'
-                    }`}>
-                        <span 
-                            className={`material-symbols-outlined text-[22px] sm:text-[24px] transition-all font-medium ${
-                                isActive 
-                                    ? 'text-primary fill-1' 
-                                    : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500'
-                            }`}
-                        >
-                            {item.icon}
-                        </span>
-                    </div>
-                    <span 
-                        className={`text-[8px] font-black tracking-widest uppercase transition-all ${
-                            isActive 
-                                ? 'text-primary' 
-                                : 'text-slate-400 dark:text-slate-500'
+                    <span className="material-symbols-outlined text-lg">close</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2">
+                  {drawerItems.map((item) => {
+                    const isActive = location.pathname === item.path;
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        onClick={() => setShowMobileMenu(false)}
+                        className={`flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all active:scale-[0.98] ${
+                          isActive
+                            ? 'bg-primary/15 border-primary/40 text-primary'
+                            : 'bg-[var(--bg-app)] border-[var(--card-border)] text-[var(--text-main)] hover:border-primary/30'
                         }`}
-                    >
-                      {item.label}
+                      >
+                        <div className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${
+                          isActive ? 'bg-primary text-black' : 'bg-primary/10 text-primary'
+                        }`}>
+                          <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-black uppercase tracking-wider">{item.label}</p>
+                          <p className="text-[10px] font-semibold text-slate-400 truncate mt-0.5">{item.desc}</p>
+                        </div>
+                        <span className="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Bottom Navigation (Mobile / Tablet — 5 balanced items) */}
+        <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe lg:hidden">
+          <div className="relative grid grid-cols-5 w-full max-w-md md:max-w-3xl items-center h-[72px] nav-blur px-2 border-t border-black/5 dark:border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.08)]">
+            {[
+              { path: '/', label: 'Início', icon: 'home' },
+              { path: '/produtos', label: 'Produtos', icon: 'grid_view' },
+            ].map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className="flex flex-col items-center justify-center h-full gap-1 transition-all active:scale-95"
+                >
+                  <div className={`h-8 w-12 rounded-full flex items-center justify-center transition-all ${
+                    isActive ? 'bg-primary/20' : 'bg-transparent'
+                  }`}>
+                    <span className={`material-symbols-outlined text-[22px] transition-all ${
+                      isActive ? 'text-primary fill-1' : 'text-slate-400 dark:text-slate-500'
+                    }`}>
+                      {item.icon}
                     </span>
-                  </Link>
-                );
-              })}
+                  </div>
+                  <span className={`text-[9px] font-black tracking-wider uppercase ${
+                    isActive ? 'text-primary' : 'text-slate-400 dark:text-slate-500'
+                  }`}>
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+
+            {/* Centered Add Button */}
+            <div className="flex flex-col items-center justify-center h-full">
+              <Link
+                to="/novo"
+                className="size-12 rounded-2xl flex items-center justify-center bg-primary text-black shadow-[0_6px_18px_rgba(109,240,22,0.35)] active:scale-90 transition-all"
+                aria-label="Novo Produto"
+              >
+                <span className="material-symbols-outlined text-[28px] font-bold">add</span>
+              </Link>
             </div>
+
+            {/* Análise */}
+            {(() => {
+              const isActive = location.pathname === '/analisador';
+              return (
+                <Link
+                  to="/analisador"
+                  className="flex flex-col items-center justify-center h-full gap-1 transition-all active:scale-95"
+                >
+                  <div className={`h-8 w-12 rounded-full flex items-center justify-center transition-all ${
+                    isActive ? 'bg-primary/20' : 'bg-transparent'
+                  }`}>
+                    <span className={`material-symbols-outlined text-[22px] transition-all ${
+                      isActive ? 'text-primary fill-1' : 'text-slate-400 dark:text-slate-500'
+                    }`}>
+                      bar_chart
+                    </span>
+                  </div>
+                  <span className={`text-[9px] font-black tracking-wider uppercase ${
+                    isActive ? 'text-primary' : 'text-slate-400 dark:text-slate-500'
+                  }`}>
+                    Análise
+                  </span>
+                </Link>
+              );
+            })()}
+
+            {/* Menu Hamburguer */}
+            <button
+              type="button"
+              onClick={() => setShowMobileMenu(prev => !prev)}
+              className="flex flex-col items-center justify-center h-full gap-1 transition-all active:scale-95 relative"
+              aria-label="Abrir menu"
+            >
+              <div className={`relative h-8 w-12 rounded-full flex items-center justify-center transition-all ${
+                showMobileMenu || isDrawerRouteActive ? 'bg-primary/20' : 'bg-transparent'
+              }`}>
+                <span className={`material-symbols-outlined text-[22px] transition-all ${
+                  showMobileMenu || isDrawerRouteActive ? 'text-primary' : 'text-slate-400 dark:text-slate-500'
+                }`}>
+                  {showMobileMenu ? 'close' : 'menu'}
+                </span>
+                {isDrawerRouteActive && !showMobileMenu && (
+                  <span className="absolute top-1 right-2.5 size-2 rounded-full bg-primary" />
+                )}
+              </div>
+              <span className={`text-[9px] font-black tracking-wider uppercase ${
+                showMobileMenu || isDrawerRouteActive ? 'text-primary' : 'text-slate-400 dark:text-slate-500'
+              }`}>
+                Menu
+              </span>
+            </button>
+          </div>
         </nav>
       </div>
     </div>
