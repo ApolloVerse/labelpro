@@ -73,10 +73,11 @@ const List = () => {
                 <span className="material-symbols-outlined">search</span>
               </div>
               <input
-                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-[var(--text-main)] focus:outline-none focus:ring-1 focus:ring-primary border-none bg-[var(--card-bg)] h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal"
-                placeholder="Pesquisar registros salvos..."
+                type="search"
+                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-[var(--text-main)] focus:outline-none focus:ring-1 focus:ring-primary border-none bg-[var(--card-bg)] h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal uppercase"
+                placeholder="PESQUISAR REGISTROS SALVOS..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => setSearchTerm(e.target.value.toUpperCase())}
               />
             </div>
           </label>

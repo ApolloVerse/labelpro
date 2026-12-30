@@ -146,6 +146,14 @@ export function ProductFormFields({
             <option value="COUCHÊ">COUCHÊ</option>
           </select>
         </div>
+        <div>
+          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Largura de Papel</label>
+          <select disabled={!isDeveloper} name="paperWidth" value={formData.paperWidth || ''} onChange={onChange} className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--text-main)] focus:outline-none focus:border-primary uppercase font-bold text-sm">
+            <option value="">SELECIONE...</option>
+            <option value="1085">1085</option>
+            <option value="1065">1065</option>
+          </select>
+        </div>
       </div>
 
       <div className="card-premium p-4 space-y-4">
@@ -172,104 +180,100 @@ export function ProductFormFields({
           </div>
         </div>
 
-        {/* ── Luz do Sensor de Corte ── */}
-        <div>
-          <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[14px] text-primary">sensors</span>
-              Luz do Sensor de Corte
-            </span>
-          </label>
-          <div className="grid grid-cols-4 gap-1.5">
-            {/* BRANCA */}
-            <button
-              type="button"
-              disabled={!isDeveloper}
-              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'BRANCA' ? '' : 'BRANCA' } } as any)}
-              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border-2 transition-all active:scale-95 ${
-                formData.cutSensorLight === 'BRANCA'
-                  ? 'border-white bg-white/20 shadow-lg shadow-white/20'
-                  : 'border-white/20 bg-white/5 hover:border-white/40'
-              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
-            >
-              <div className={`size-5 rounded-full border-2 transition-all ${
-                formData.cutSensorLight === 'BRANCA'
-                  ? 'bg-white border-white shadow-[0_0_12px_4px_rgba(255,255,255,0.6)]'
-                  : 'bg-white/30 border-white/40'
-              }`} />
-              <span className="text-[9px] font-black uppercase tracking-wider text-slate-300 dark:text-slate-400">Branca</span>
-              {formData.cutSensorLight === 'BRANCA' && (
-                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-white">check_circle</span>
-              )}
-            </button>
+        {/* ── Luz do Sensor de Corte (Multi-seleção) ── */}
+        {(() => {
+          const selectedColors = (formData.cutSensorLight || '')
+            .split(',')
+            .map((s) => s.trim().toUpperCase())
+            .filter(Boolean);
 
-            {/* AZUL */}
-            <button
-              type="button"
-              disabled={!isDeveloper}
-              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'AZUL' ? '' : 'AZUL' } } as any)}
-              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border-2 transition-all active:scale-95 ${
-                formData.cutSensorLight === 'AZUL'
-                  ? 'border-blue-400 bg-blue-500/20 shadow-lg shadow-blue-400/20'
-                  : 'border-blue-400/20 bg-blue-500/5 hover:border-blue-400/40'
-              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
-            >
-              <div className={`size-5 rounded-full border-2 transition-all ${
-                formData.cutSensorLight === 'AZUL'
-                  ? 'bg-blue-400 border-blue-300 shadow-[0_0_12px_4px_rgba(96,165,250,0.7)]'
-                  : 'bg-blue-400/30 border-blue-400/40'
-              }`} />
-              <span className="text-[9px] font-black uppercase tracking-wider text-slate-300 dark:text-slate-400">Azul</span>
-              {formData.cutSensorLight === 'AZUL' && (
-                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-blue-400">check_circle</span>
-              )}
-            </button>
+          const toggleColor = (color: string) => {
+            const exists = selectedColors.includes(color);
+            const next = exists
+              ? selectedColors.filter((c) => c !== color)
+              : [...selectedColors, color];
+            onChange({ target: { name: 'cutSensorLight', value: next.join(', ') } } as any);
+          };
 
-            {/* VERMELHA */}
-            <button
-              type="button"
-              disabled={!isDeveloper}
-              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'VERMELHA' ? '' : 'VERMELHA' } } as any)}
-              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border-2 transition-all active:scale-95 ${
-                formData.cutSensorLight === 'VERMELHA'
-                  ? 'border-red-400 bg-red-500/20 shadow-lg shadow-red-400/20'
-                  : 'border-red-400/20 bg-red-500/5 hover:border-red-400/40'
-              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
-            >
-              <div className={`size-5 rounded-full border-2 transition-all ${
-                formData.cutSensorLight === 'VERMELHA'
-                  ? 'bg-red-400 border-red-300 shadow-[0_0_12px_4px_rgba(248,113,113,0.7)]'
-                  : 'bg-red-400/30 border-red-400/40'
-              }`} />
-              <span className="text-[9px] font-black uppercase tracking-wider text-slate-300 dark:text-slate-400">Vermelha</span>
-              {formData.cutSensorLight === 'VERMELHA' && (
-                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-red-400">check_circle</span>
-              )}
-            </button>
+          const sensorOptions = [
+            {
+              key: 'BRANCA',
+              label: 'Branca',
+              activeCard: 'border-white bg-white/20 shadow-lg shadow-white/20',
+              idleCard: 'border-white/20 bg-white/5 hover:border-white/40',
+              activeDot: 'bg-white border-white shadow-[0_0_12px_4px_rgba(255,255,255,0.6)]',
+              idleDot: 'bg-white/30 border-white/40',
+              checkColor: 'text-white',
+            },
+            {
+              key: 'AZUL',
+              label: 'Azul',
+              activeCard: 'border-blue-400 bg-blue-500/20 shadow-lg shadow-blue-400/20',
+              idleCard: 'border-blue-400/20 bg-blue-500/5 hover:border-blue-400/40',
+              activeDot: 'bg-blue-400 border-blue-300 shadow-[0_0_12px_4px_rgba(96,165,250,0.7)]',
+              idleDot: 'bg-blue-400/30 border-blue-400/40',
+              checkColor: 'text-blue-400',
+            },
+            {
+              key: 'VERMELHA',
+              label: 'Vermelha',
+              activeCard: 'border-red-400 bg-red-500/20 shadow-lg shadow-red-400/20',
+              idleCard: 'border-red-400/20 bg-red-500/5 hover:border-red-400/40',
+              activeDot: 'bg-red-400 border-red-300 shadow-[0_0_12px_4px_rgba(248,113,113,0.7)]',
+              idleDot: 'bg-red-400/30 border-red-400/40',
+              checkColor: 'text-red-400',
+            },
+            {
+              key: 'VERDE',
+              label: 'Verde',
+              activeCard: 'border-green-400 bg-green-500/20 shadow-lg shadow-green-400/20',
+              idleCard: 'border-green-400/20 bg-green-500/5 hover:border-green-400/40',
+              activeDot: 'bg-green-400 border-green-300 shadow-[0_0_12px_4px_rgba(74,222,128,0.7)]',
+              idleDot: 'bg-green-400/30 border-green-400/40',
+              checkColor: 'text-green-400',
+            },
+          ];
 
-            {/* VERDE */}
-            <button
-              type="button"
-              disabled={!isDeveloper}
-              onClick={() => onChange({ target: { name: 'cutSensorLight', value: formData.cutSensorLight === 'VERDE' ? '' : 'VERDE' } } as any)}
-              className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border-2 transition-all active:scale-95 ${
-                formData.cutSensorLight === 'VERDE'
-                  ? 'border-green-400 bg-green-500/20 shadow-lg shadow-green-400/20'
-                  : 'border-green-400/20 bg-green-500/5 hover:border-green-400/40'
-              } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
-            >
-              <div className={`size-5 rounded-full border-2 transition-all ${
-                formData.cutSensorLight === 'VERDE'
-                  ? 'bg-green-400 border-green-300 shadow-[0_0_12px_4px_rgba(74,222,128,0.7)]'
-                  : 'bg-green-400/30 border-green-400/40'
-              }`} />
-              <span className="text-[9px] font-black uppercase tracking-wider text-slate-300 dark:text-slate-400">Verde</span>
-              {formData.cutSensorLight === 'VERDE' && (
-                <span className="absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] text-green-400">check_circle</span>
-              )}
-            </button>
-          </div>
-        </div>
+          return (
+            <div>
+              <label className="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
+                <span className="inline-flex items-center gap-1.5 flex-wrap">
+                  <span className="material-symbols-outlined text-[14px] text-primary">sensors</span>
+                  Luz do Sensor de Corte
+                  <span className="text-[8px] font-bold text-slate-400/70 tracking-wider">(selecione uma ou mais)</span>
+                </span>
+              </label>
+              <div className="grid grid-cols-4 gap-1.5">
+                {sensorOptions.map((opt) => {
+                  const isSelected = selectedColors.includes(opt.key);
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      disabled={!isDeveloper}
+                      onClick={() => toggleColor(opt.key)}
+                      className={`relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border-2 transition-all active:scale-95 ${
+                        isSelected ? opt.activeCard : opt.idleCard
+                      } ${!isDeveloper ? 'opacity-60 cursor-default' : 'cursor-pointer'}`}
+                    >
+                      <div className={`size-5 rounded-full border-2 transition-all ${
+                        isSelected ? opt.activeDot : opt.idleDot
+                      }`} />
+                      <span className="text-[9px] font-black uppercase tracking-wider text-slate-300 dark:text-slate-400">
+                        {opt.label}
+                      </span>
+                      {isSelected && (
+                        <span className={`absolute top-1.5 right-1.5 material-symbols-outlined text-[10px] ${opt.checkColor}`}>
+                          check_circle
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
       </div>
       <AnglePickerModal
         isOpen={showAngleModal}

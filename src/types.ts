@@ -21,12 +21,13 @@ export interface Product {
   repetition?: string; // Repetição
   chagrim?: string; // Chagrim (sim/não)
   paperType?: string; // Metal ou Couché
+  paperWidth?: string; // Largura do papel (1085 / 1065)
   perimeter?: string; // Perimetro
   cut?: string; // Corte
   cutHistory?: CutHistoryItem[]; // Historico de cortes
   alignment?: string; // Alinhamento / abertura calculada (Mais Fechado/Fechado/Aberto/Mais Aberto)
   alignmentAngle?: number; // Ângulo exato da engrenagem P1 (0° a 360°)
-  cutSensorLight?: string; // Luz do sensor de corte (BRANCA/AZUL/VERMELHA/VERDE)
+  cutSensorLight?: string; // Luz do sensor de corte (multi-seleção: BRANCA, AZUL, VERMELHA, VERDE)
   observations?: Observation[]; // Múltiplas observações com timestamp
   createdAt: number;
   updatedAt: number;

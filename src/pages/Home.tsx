@@ -151,9 +151,9 @@ const Home = () => {
                 type="text" 
                 inputMode="decimal"
                 value={searchPerimeter}
-                onChange={(e) => setSearchPerimeter(e.target.value)}
-                placeholder="Ex: 177.80"
-                className="w-full h-14 bg-[var(--card-bg)] rounded-2xl px-5 pr-12 text-[var(--text-main)] font-black text-xl placeholder:text-slate-300 dark:placeholder:text-slate-700 focus:ring-2 ring-primary/30 outline-none transition-all border border-[var(--card-border)] shadow-inner"
+                onChange={(e) => setSearchPerimeter(e.target.value.toUpperCase())}
+                placeholder="EX: 177.80"
+                className="w-full h-14 bg-[var(--card-bg)] rounded-2xl px-5 pr-12 text-[var(--text-main)] font-black text-xl uppercase placeholder:text-slate-300 dark:placeholder:text-slate-700 focus:ring-2 ring-primary/30 outline-none transition-all border border-[var(--card-border)] shadow-inner"
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 {searchPerimeter && (
@@ -173,21 +173,36 @@ const Home = () => {
                     animate={{ opacity: 1, x: 0 }}
                     key={p.id}
                    >
-                    <Link 
-                        to={`/produto/${p.id}`}
-                        className="p-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] flex items-center justify-between shadow-sm hover:shadow-lg hover:shadow-primary/5 hover:border-primary/20 transition-all active:scale-[0.98] group"
-                    >
-                        <div className="flex flex-col gap-0.5">
-                            <p className="text-[10px] uppercase font-black text-slate-400 dark:text-slate-500 tracking-widest truncate max-w-[150px]">{p.name}</p>
-                            <div className="flex items-center gap-2">
-                                <span className="text-[13px] font-bold text-[var(--text-main)]">P: {p.perimeter}</span>
-                            </div>
-                        </div>
-                        <div className="flex flex-col items-end">
-                            <span className="text-[10px] uppercase font-black text-primary tracking-widest">Corte Encontrado</span>
-                            <span className="text-[22px] font-black text-primary leading-none mt-0.5 group-hover:scale-110 transition-transform origin-right">{p.cut || 'S/D'}</span>
-                        </div>
-                    </Link>
+                    {isDeveloper ? (
+                      <Link 
+                          to={`/produto/${p.id}`}
+                          className="p-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] flex items-center justify-between shadow-sm hover:shadow-lg hover:shadow-primary/5 hover:border-primary/20 transition-all active:scale-[0.98] group"
+                      >
+                          <div className="flex flex-col gap-0.5">
+                              <p className="text-[10px] uppercase font-black text-slate-400 dark:text-slate-500 tracking-widest truncate max-w-[150px]">{p.name}</p>
+                              <div className="flex items-center gap-2">
+                                  <span className="text-[13px] font-bold text-[var(--text-main)]">P: {p.perimeter}</span>
+                              </div>
+                          </div>
+                          <div className="flex flex-col items-end">
+                              <span className="text-[10px] uppercase font-black text-primary tracking-widest">Corte Encontrado</span>
+                              <span className="text-[22px] font-black text-primary leading-none mt-0.5 group-hover:scale-110 transition-transform origin-right">{p.cut || 'S/D'}</span>
+                          </div>
+                      </Link>
+                    ) : (
+                      <div className="p-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] flex items-center justify-between shadow-sm">
+                          <div className="flex flex-col gap-0.5">
+                              <p className="text-[10px] uppercase font-black text-slate-400 dark:text-slate-500 tracking-widest truncate max-w-[150px]">{p.name}</p>
+                              <div className="flex items-center gap-2">
+                                  <span className="text-[13px] font-bold text-[var(--text-main)]">P: {p.perimeter}</span>
+                              </div>
+                          </div>
+                          <div className="flex flex-col items-end">
+                              <span className="text-[10px] uppercase font-black text-primary tracking-widest">Corte Encontrado</span>
+                              <span className="text-[22px] font-black text-primary leading-none mt-0.5">{p.cut || 'S/D'}</span>
+                          </div>
+                      </div>
+                    )}
                    </motion.div>
                 ))}
               </div>
@@ -199,7 +214,8 @@ const Home = () => {
           </motion.div>
         </section>
 
-        {/* Mais Recentes Section */}
+        {/* Mais Recentes Section (Admin only) */}
+        {isDeveloper && (
         <section className="px-6 mt-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-[20px] font-black text-[var(--text-main)] tracking-tight">Mais Recentes</h3>
@@ -249,6 +265,7 @@ const Home = () => {
             )}
           </div>
         </section>
+        )}
 
       </main>
     </>

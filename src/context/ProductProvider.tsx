@@ -73,13 +73,14 @@ function sanitizeForDb(product: Partial<Product>): Record<string, unknown> {
     alignment: product.alignment,
     alignmentAngle: product.alignmentAngle,
     cutHistory: product.cutHistory,
-    cutSensorLight: product.cutSensorLight
+    cutSensorLight: product.cutSensorLight,
+    paperWidth: product.paperWidth
   };
   Object.keys(meta).forEach(key => (meta as any)[key] === undefined && delete (meta as any)[key]);
 
   if (Object.keys(meta).length > 0) {
     clean.observations = [{ id: 'SYS_METADATA', text: JSON.stringify(meta), timestamp: Date.now(), date: '' }];
-  } else if ('observations' in product || 'nominalSpeed' in product || 'alignment' in product || 'alignmentAngle' in product || 'cutSensorLight' in product) {
+  } else if ('observations' in product || 'nominalSpeed' in product || 'alignment' in product || 'alignmentAngle' in product || 'cutSensorLight' in product || 'paperWidth' in product) {
     clean.observations = [];
   }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ProductProvider } from './context/ProductProvider';
 import { useProducts } from './hooks/useProducts';
@@ -143,7 +143,10 @@ function AppContent() {
           </Link>
 
           <nav className="flex flex-col gap-2">
-            {navItems.filter(i => !i.isFab && (i.path !== '/faca' || isDeveloper)).map((item) => {
+            {(isDeveloper
+              ? navItems.filter(i => !i.isFab)
+              : navItems.filter(i => i.path === '/')
+            ).map((item) => {
               const isActive = location.pathname === item.path;
               return (
                 <Link
@@ -166,15 +169,26 @@ function AppContent() {
         </div>
 
         <div className="space-y-4">
-          <Link
-            to="/novo"
-            className="w-full h-12 bg-primary text-black rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(109,240,22,0.3)] hover:brightness-110 active:scale-95 transition-all"
-          >
-            <span className="material-symbols-outlined text-[20px] font-bold">add</span>
-            Novo Produto
-          </Link>
+          {isDeveloper ? (
+            <Link
+              to="/novo"
+              className="w-full h-12 bg-primary text-black rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(109,240,22,0.3)] hover:brightness-110 active:scale-95 transition-all"
+            >
+              <span className="material-symbols-outlined text-[20px] font-bold">add</span>
+              Novo Produto
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowLoginModal(true)}
+              className="w-full h-12 bg-primary/15 border border-primary/40 text-primary rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-primary hover:text-black active:scale-95 transition-all"
+            >
+              <span className="material-symbols-outlined text-[20px] font-bold">lock_open</span>
+              Entrar (Admin)
+            </button>
+          )}
           <p className="text-[9px] font-black text-center text-slate-400/70 uppercase tracking-[0.2em]">
-            Modo PC • Responsivo
+            {isDeveloper ? 'Modo PC • Admin' : 'Somente Consulta'}
           </p>
         </div>
       </aside>
@@ -191,13 +205,14 @@ function AppContent() {
           >
             <Routes location={location}>
               <Route path="/" element={<React.Suspense fallback={<LoadingScreen />}><Home /></React.Suspense>} />
-              <Route path="/produtos" element={<React.Suspense fallback={<LoadingScreen />}><List /></React.Suspense>} />
-              <Route path="/novo" element={<React.Suspense fallback={<LoadingScreen />}><Form /></React.Suspense>} />
-              <Route path="/produto/:id" element={<React.Suspense fallback={<LoadingScreen />}><Edit /></React.Suspense>} />
-              <Route path="/analisador" element={<React.Suspense fallback={<LoadingScreen />}><Analyzer /></React.Suspense>} />
-              <Route path="/biblioteca" element={<React.Suspense fallback={<LoadingScreen />}><FaultLibrary /></React.Suspense>} />
-              <Route path="/faca" element={<React.Suspense fallback={<LoadingScreen />}><Knife /></React.Suspense>} />
-              <Route path="/ajustes" element={<React.Suspense fallback={<LoadingScreen />}><Settings /></React.Suspense>} />
+              <Route path="/produtos" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><List /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/novo" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><Form /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/produto/:id" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><Edit /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/analisador" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><Analyzer /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/biblioteca" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><FaultLibrary /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/faca" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><Knife /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="/ajustes" element={isDeveloper ? <React.Suspense fallback={<LoadingScreen />}><Settings /></React.Suspense> : <Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
@@ -269,8 +284,31 @@ function AppContent() {
           )}
         </AnimatePresence>
 
-        {/* Bottom Navigation (Mobile / Tablet — 5 balanced items) */}
+        {/* Bottom Navigation (Mobile / Tablet) */}
         <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe lg:hidden">
+          {!isDeveloper ? (
+            <div className="relative grid grid-cols-2 w-full max-w-md md:max-w-3xl items-center h-[72px] nav-blur px-4 border-t border-black/5 dark:border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.08)]">
+              <Link
+                to="/"
+                className="flex flex-col items-center justify-center h-full gap-1 transition-all active:scale-95"
+              >
+                <div className="h-8 w-12 rounded-full flex items-center justify-center bg-primary/20">
+                  <span className="material-symbols-outlined text-[22px] text-primary fill-1">home</span>
+                </div>
+                <span className="text-[9px] font-black tracking-wider uppercase text-primary">Início</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowLoginModal(true)}
+                className="flex flex-col items-center justify-center h-full gap-1 transition-all active:scale-95"
+              >
+                <div className="h-8 w-12 rounded-full flex items-center justify-center bg-transparent">
+                  <span className="material-symbols-outlined text-[22px] text-slate-400 dark:text-slate-500">lock_open</span>
+                </div>
+                <span className="text-[9px] font-black tracking-wider uppercase text-slate-400 dark:text-slate-500">Entrar</span>
+              </button>
+            </div>
+          ) : (
           <div className="relative grid grid-cols-5 w-full max-w-md md:max-w-3xl items-center h-[72px] nav-blur px-2 border-t border-black/5 dark:border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.08)]">
             {[
               { path: '/', label: 'Início', icon: 'home' },
@@ -364,6 +402,7 @@ function AppContent() {
               </span>
             </button>
           </div>
+          )}
         </nav>
       </div>
     </div>
